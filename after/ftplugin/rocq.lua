@@ -1,0 +1,12 @@
+-- A buffer whose filetype is `rocq` gets everything a `coq` one does.
+--
+-- Nothing sets that filetype today: Neovim and Coqtail still call the
+-- language by its former name, and lua/jwa/lsp/init.lua maps `.rocq` to
+-- `coq` for that reason. This file is for the day the editor's own name
+-- follows - the window options, the commands and the Rocq themes then
+-- apply without anything else having to change.
+--
+-- Chaining to the sibling ftplugin rather than repeating its body is the
+-- runtime's own idiom for related filetypes, and keeps all of it in one
+-- file.
+vim.cmd("runtime after/ftplugin/coq.lua")
