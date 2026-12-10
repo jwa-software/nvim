@@ -70,6 +70,10 @@ return {
   word([[\iff]], 0x2194),
   word([[\mapsto]], 0x27FC),
   word([[\Biconditional]], 0x2194),
+  word([[\Conditional]], 0x2192),
+  -- The abjunction, "does not imply", is the struck-out arrow; its ASCII
+  -- spelling `-/>` is recoloured but not drawn (coqtail.lua).
+  word([[\Abjunction]], 0x219B),
 
   -- LaTeX's arrows under their LaTeX names. The long ones (`\longrightarrow`
   -- and the rest) are left out on purpose; so are the vertical harpoons,
