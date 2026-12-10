@@ -77,6 +77,14 @@ function M.not_followed_by_word(text)
   return [[\%(]] .. M.literal(text) .. [['*\k\@!\)\@!]]
 end
 
+-- An operator drawn only with whitespace, or a line edge, on BOTH sides:
+-- `A [[ B` is drawn, `A[[B` and the `]]` closing `f [g [x]]` are not. Each
+-- lookaround reads one character, and the lookbehind is bounded to one byte,
+-- which keeps Vim on its fast engine.
+function M.spaced(text)
+  return [[\%(^\|\s\)\@1<=]] .. M.literal(text) .. [[\%(\s\|$\)\@=]]
+end
+
 -- A name that begins with a backslash, such as `\infty`. The backslash is its
 -- leading guard - nothing else in the tables starts with one followed by a
 -- letter - and the end of the word its trailing one, which keeps a longer name

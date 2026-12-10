@@ -10,49 +10,38 @@
 -- following equals, which keeps it out of `~=` and `~==`, and a following
 -- dot, because `~.` is a spelling of its own that a not sign with a stray dot
 -- beside it would misrepresent; `~=` refuses a second equals, which keeps it
--- out of `~==`; and `==` refuses a tilde, an equals or a less-than before it
--- and an equals or a greater-than after it - the spellings a reader would
--- otherwise meet half-drawn: `~==`, `===`, `==>` and `<==`. `=/=` negates
--- `==` and refuses an equals on either side, so neither can start inside the
+-- out of `~==`; and `==` is drawn only with whitespace on both sides
+-- (pattern.spaced), which keeps it out of every spelling a reader would
+-- otherwise meet half-drawn: `~==`, `===`, `==>`, `<==`. `=/=` negates `==`
+-- and refuses an equals on either side, so neither can start inside the
 -- other.
 --
 -- `_\/_` contains `\/` and starts a column earlier, so the scan settles that
 -- pair the way it settles `||-` against `|-`; the lookbehind on `\/` keeps the
 -- outcome independent of this list's order.
 --
--- `||-` and `|-` overlap, and the scan settles it: it runs left to right, so
--- at the first bar only `||-` can match and it consumes all three characters;
--- the lookbehind on `|-` makes that independent of the order anyway. Both
--- refuse a following `>`: `|->` is the maps-to arrow (arrows.lua), and
--- `||->` stays entirely ASCII. The two triangles keep their guards for the
--- same reason: `<|` refuses a following bar and `|>` a preceding one, so
--- `<||` and `||>` stay ASCII.
+-- The turnstiles `|-` and `|=` and the triangles `<|` and `|>` are drawn
+-- only with whitespace on both sides (pattern.spaced), like an infix relation
+-- is written: `G |- A`, `a <| b`. That one condition keeps `||-`, `|->`,
+-- `<||`, `||>` and a match branch's `|` beside its pattern out of them.
+-- `||-` refuses a following `>` itself, so `||->` stays entirely ASCII
+-- rather than a forces sign beside a stray `>`.
 --
--- `[=` is drawn only where it can be an infix relation, because the same two
--- characters open two other things: Rocq's injection intro pattern,
--- `intros [= H]`, and a coqdoc inline quote of anything starting with an
--- equals - `[=]`, `[=?]`, `[==>]`. In both a bracket closes what this one
--- opened, so the rule refuses a `]` that arrives before any other bracket on
--- the line. The price is a relation inside a one-line list or a coqdoc quote,
--- `[a [= b]`, which stays ASCII - the wrong guess in the harmless direction.
+-- The six bracket spellings `[[` `]]` `[=` `=]` `(=` `=)` are drawn only as
+-- an infix relation is written, with whitespace on both sides (pattern.spaced):
+-- `A [[ B`, never `A[[B`. Each of them is also a pair of brackets around
+-- something else - a nested list or intro pattern `[[x y] z]`, the `]]` that
+-- closes `f [g [x]]`, `(=)`, `[=]`, `(<=)`, `[==]`, a coqdoc quote - and in
+-- all of those a bracket touches its neighbour, so the one condition keeps
+-- them as written without a guard per spelling.
+--
+-- `[=` keeps one guard more, for the case where both sides ARE spaces:
+-- Rocq's injection intro pattern, `intros [= H1 H2]`. There a bracket closes
+-- what this one opened, so the rule refuses a `]` that arrives before any
+-- other bracket on the line. The price is a relation inside a one-line list,
+-- `[ a [= b ]`, which stays ASCII - the wrong guess in the harmless direction.
 -- The collection is spelled `[^][]` because a backslash before `[` inside a
--- collection is a literal backslash, not an escape. It also refuses a
--- following `=` or `>`, leaving `[=>` ASCII and the equals signs of `[==` to
--- the `==` row.
---
--- `[[` and `]]` are the strict forms of `[=` and `=]` and carry no guard at
--- all, deliberately: a nested intro pattern `[[x y] z]`, a nested list or a
--- coqdoc block is drawn too, and a space between the brackets, `[ [x y] z]`,
--- keeps one as written and leaves the choice visible in the source.
---
--- `(=`, `=)` and `=]` complete the set, and none can carry `[=`'s guard: for
--- round brackets a closing bracket further along is the ordinary case. `(=`
--- refuses only what can never be an infix relation: a following `=`, `>` or
--- `/`, and a following `)`. The two closers must stay out of the tail of
--- ANOTHER operator in front of a bracket - `(<=)`, `[>=]`, `[==]`, `(:=)`,
--- `(~=)`, `(|=)`, `(=/=)`, the bare `(=)` and `[=]` - and refuse those
--- characters before their equals. A section, `(= x)` or `(x =)`, cannot be
--- told apart and is drawn as a relation sign beside an unmatched bracket.
+-- collection is a literal backslash, not an escape.
 --
 -- `:=` is absent and cannot be added: the `:=` that opens a definition body
 -- is the start match of a region reached through nextgroup in Coqtail's
@@ -78,21 +67,21 @@ local symbols = {
   { [=[\~\%([=.]\)\@!]=], 0x00AC },
   { [[\~=\%(=\)\@!]], 0x2248 },
   { [[\~==]], 0x2245 },
-  { [[\%(\~\|=\|<\)\@<!==\%(=\|>\)\@!]], 0x2261 },
+  { pattern.spaced("=="), 0x2261 },
   { [[\%(=\)\@<!=/=\%(=\)\@!]], 0x2262 },
   { [[<>]], 0x2260 },
-  { [=[\[\[]=], 0x228F },
-  { [=[\]\]]=], 0x2290 },
-  { [=[\[=\%([=>]\)\@!\%([^][]*\]\)\@!]=], 0x2291 },
-  { [=[\%([<>=:~|/([]\)\@<!=\]]=], 0x2292 },
-  { [=[(=\%([=>/)]\)\@!]=], 0x2286 },
-  { [=[\%([<>=:~|/([]\)\@<!=)]=], 0x2287 },
+  { pattern.spaced("[["), 0x228F },
+  { pattern.spaced("]]"), 0x2290 },
+  { pattern.spaced("[=") .. [=[\%([^][]*\]\)\@!]=], 0x2291 },
+  { pattern.spaced("=]"), 0x2292 },
+  { pattern.spaced("(="), 0x2286 },
+  { pattern.spaced("=)"), 0x2287 },
   { [[-/-]], 0x233F },
   { [[||-]] .. pattern.not_followed_by(">"), 0x22A9 },
-  { [[\%(|\)\@<!|-\%(>\)\@!]], 0x22A2 },
-  { [[|=]], 0x22A8 },
-  { [[<|\%(|\)\@!]], 0x25C1 },
-  { [[\%(|\)\@<!|>]], 0x25B7 },
+  { pattern.spaced("|-"), 0x22A2 },
+  { pattern.spaced("|="), 0x22A8 },
+  { pattern.spaced("<|"), 0x25C1 },
+  { pattern.spaced("|>"), 0x25B7 },
 }
 
 local constants = {
