@@ -276,7 +276,7 @@ The **backslash words** are operators spelled as words: the set operations `\uni
 | `\clubsuit` `\diamondsuit` `\heartsuit` `\spadesuit` | card suits | U+2663 U+2662 U+2661 U+2660 |
 | `\cdots` `\vdots` `\ldots` `\ddots` | ellipses: midline, vertical, low, diagonal | U+22EF U+22EE U+2026 U+22F1 |
 | `\Im` `\Re` | black-letter I and R | U+2111 U+211C |
-| `\forall` `\exists` `\nexists` | quantifiers | U+2200 U+2203 U+2204 |
+| `\forall` `\exists` `\forsome` `\nexists` | quantifiers (`\forsome` as `forsome`) | U+2200 U+2203 U+2203 U+2204 |
 | `\emptyset` `\varnothing` | empty set | U+2205 |
 | `\imath` `\jmath` | dotless i and j | U+0131 U+0237 |
 | `\ell` | script small l | U+2113 |

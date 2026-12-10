@@ -163,6 +163,7 @@ M.symbols = {
   word([[\Re]], 0x211C),
   word([[\forall]], 0x2200),
   word([[\exists]], 0x2203),
+  word([[\forsome]], 0x2203),
   word([[\nexists]], 0x2204),
   word([[\emptyset]], 0x2205),
   word([[\varnothing]], 0x2205),
