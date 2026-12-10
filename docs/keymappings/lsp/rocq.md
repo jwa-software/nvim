@@ -505,6 +505,8 @@ The rules live in `lua/jwa/rocq_conceal/`, one module per table of data - `words
 
 Every rule in both tables carries `containedin=ALL`, and that is load-bearing rather than decorative. Coqtail wraps almost every interesting position in a region with an explicit `contains=` list, and a region only ever matches the items that list names; without `containedin=ALL` the rules are created, appear in `:syntax list`, and never fire. That is exactly what the first version of this file did between 2026-09-12 and 2026-09-13: it concealed nothing.
 
+"All" has two exceptions. Strings are one, for the reason given above. The other is **the conceal rules themselves**: every rule joins the syntax cluster `@rocqConceals`, and that cluster is excluded too, so no rule can begin inside another. Without it a backslash word whose tail is itself a drawn word drew two glyphs - `\forall` became two universal quantifiers, because the `forall` keyword was allowed to start at the `f` inside the `\forall` match and left that match only the backslash to draw; `\Prop`, `\Verum`, `\Falsum` and `\forsome` did the same. A cluster rather than a name pattern such as `rocqConcealed.*`, because Vim expands a pattern in a group list when the command runs, and so misses every group defined after it; a cluster is looked up when matching.
+
 One hard limit before extending either table - Vim's `cchar` accepts exactly **one** character, so any substitution needing two or more is not expressible at all.
 
 ### Colour

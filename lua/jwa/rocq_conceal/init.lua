@@ -56,7 +56,10 @@ local M = {}
 -- Two group names, because the two syntax files disagree about what a
 -- notation's string is: the lexical file has one coqString, Coqtail gives a
 -- notation its own coqNotationString. Naming both costs nothing.
-local CONTAINMENT = "containedin=ALLBUT,coqString,coqNotationString"
+--
+-- And the conceal rules themselves, as a cluster (emit.lua says why), so
+-- that `forall` cannot draw a second glyph inside `\forall`.
+local CONTAINMENT = "containedin=ALLBUT,coqString,coqNotationString,@" .. emit.CLUSTER
 
 local function each(rows, define)
   for _, row in ipairs(rows) do

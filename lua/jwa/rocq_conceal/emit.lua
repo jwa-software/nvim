@@ -13,6 +13,15 @@ local pattern = require("jwa.rocq_conceal.pattern")
 
 local M = {}
 
+-- Every item made here joins this cluster, and init.lua's containedin= names
+-- it after ALLBUT, so no conceal rule can begin INSIDE another. Without that,
+-- `\forall` drew two glyphs: its own match took the whole word, the `forall`
+-- keyword was still allowed to start at the `f` inside it, and the outer match
+-- was left with only the backslash to draw. A cluster, not a name pattern,
+-- because a pattern in a group list is expanded when the command runs and
+-- misses every group defined after it; a cluster is looked up when matching.
+M.CLUSTER = "rocqConceals"
+
 local Emitter = {}
 Emitter.__index = Emitter
 
@@ -31,9 +40,15 @@ local function cchar(codepoint)
   return vim.fn.nr2char(codepoint)
 end
 
+local function join_cluster(name)
+  vim.cmd(("syntax cluster %s add=%s"):format(M.CLUSTER, name))
+end
+
 function Emitter:next_item_name()
   self.items = self.items + 1
-  return "rocqConcealed" .. self.items
+  local name = "rocqConcealed" .. self.items
+  join_cluster(name)
+  return name
 end
 
 -- Keywords outrank matches whatever the definition order, and only another
@@ -104,8 +119,10 @@ function Emitter:set(set)
       pat = pat .. trailing
     end
 
-    vim.cmd(('syntax match rocqNumSet%d_%d "%s" conceal %s cchar=%s'):format(
-      self.sets, i - 1, pat, options, cchar(codes[i])))
+    local name = ("rocqNumSet%d_%d"):format(self.sets, i - 1)
+    join_cluster(name)
+    vim.cmd(('syntax match %s "%s" conceal %s cchar=%s'):format(
+      name, pat, options, cchar(codes[i])))
   end
 end
 
