@@ -29,9 +29,10 @@
 -- character AFTER the argument to hang on. `List.Plus`, the non-empty list,
 -- is the script L with a superscript plus: two pieces, `List` and the whole
 -- `.Plus`. The bare `List` row steps aside for exactly that word; `List.cons`
--- and `List.Pluses` keep the script L before their own text. `\List` is the
--- same script L, for a list written `\List[A]`: the brackets and what is in
--- them are left standing.
+-- and `List.Pluses` keep the script L before their own text. `\List` and
+-- `\List.Plus` draw exactly as `List` and `List.Plus`, with the same guard
+-- between them; in `\List[A]` the brackets and what is in them are left
+-- standing.
 --
 -- The product projections and the sum injections are here rather than among
 -- the Greek rows because each needs a second glyph for its subscript. They
@@ -72,7 +73,8 @@ local M = {}
 M.types = {
   set({ "List" .. pattern.not_followed_by_word(".Plus") }, { 0x2112 }),
   set({ "List", pattern.literal(".Plus") }, { 0x2112, 0x207A }),
-  set({ [[\\List]] }, { 0x2112 }, BACKSLASH),
+  set({ [[\\List]] .. pattern.not_followed_by_word(".Plus") }, { 0x2112 }, BACKSLASH),
+  set({ [[\\List]], pattern.literal(".Plus") }, { 0x2112, 0x207A }, BACKSLASH),
   set({ "Empty" }, { 0x1D7D8 }),
   set({ "Unit" }, { 0x1D7D9 }),
   set({ [[\%(\<Module\s\+\)\@<!Type]] }, { 0x1D4B0 }),

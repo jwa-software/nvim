@@ -114,6 +114,7 @@ Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter
 | `List` | script L | U+2112 |
 | `List.Plus` | script L with a superscript plus, the non-empty list | U+2112 U+207A |
 | `\List` | script L, as `List`; in `\List[A]` the brackets and `A` stay | U+2112 |
+| `\List.Plus` | as `List.Plus` | U+2112 U+207A |
 | `Type` | script U - the universe | U+1D4B0 |
 | `Prop` | script U, subscript p | U+1D4B0 U+209A |
 | `\Universe` | script U, as `Type` | U+1D4B0 |
@@ -354,7 +355,7 @@ Measuring the installed fonts against this table is what set two of its entries.
 
 The terminal's own default font need not carry any of them, because the routing happens outside it, in two places that hold the same list and have to be changed together: kitty's `symbol_map` in `~/.config/kitty/modules/fonts.conf`, and `~/.config/fontconfig/conf.d/75-math-symbol-fallback.conf` for Ptyxis and Alacritty, which have no `symbol_map` of their own.
 
-Kitty sends the whole list, symbols and super- and subscripts alike, to **JuliaMono**, v0.63.2 or later - the symbols through **JuliaMono125**, a local copy that draws 1.25x larger at the same point size (unitsPerEm lowered from 2000 to 1600), since at the text size the plain font's arrows were too small to read; 1.25 is the most the cell takes before glyphs spill out of it. Of every monospaced family installed it is the only one that carries all of them - Iosevka and Adwaita Mono lack the script L and U, Noto Sans Mono seventeen of them, DejaVu Sans Mono thirty-five - and being monospaced, every glyph sits inside its own cell, so each symbol takes exactly the one cell its conceal gives it. The scripts line covers every super- and subscript Unicode has, not only the zero, one, two, plus, minus and p drawn here, so a script typed in the source matches a concealed one.
+Kitty sends the whole list, symbols and super- and subscripts alike, to **JuliaMono**, v0.63.2 or later, at its own size: each glyph sits inside its cell with room on both sides, so a symbol never touches its neighbour - a script L before a bracket, `\List[A]`, keeps a visible gap. A local copy drawn 1.25x larger was tried, and put the symbols at the height of the text at the cost of that gap. Of every monospaced family installed it is the only one that carries all of them - Iosevka and Adwaita Mono lack the script L and U, Noto Sans Mono seventeen of them, DejaVu Sans Mono thirty-five - and being monospaced, every glyph sits inside its own cell, so each symbol takes exactly the one cell its conceal gives it. The scripts line covers every super- and subscript Unicode has, not only the zero, one, two, plus, minus and p drawn here, so a script typed in the source matches a concealed one.
 
 The **arrows** are the exception: whole arrow blocks go to **Iosevka Nerd Font Mono**, whose horizontal arrows are long and clear where JuliaMono's maps-to and long arrows are a thin line with a small head. Iosevka draws a horizontal arrow two columns wide, so kitty holds the arrows to **two cells** with `narrow_symbols`, and the syntax file gives each concealed arrow its second cell (see the conditionals above).
 
