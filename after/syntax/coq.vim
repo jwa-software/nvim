@@ -216,16 +216,24 @@ let s:setpost = '\%(''*\k\@!\)\@='
 " English words are not rows, so a comment explaining why one thing follows
 " from another keeps its wording without needing to be carved out.
 "
-" `sqrt` and `cbrt` are drawn as the radical alone, without the vinculum that
+" `\sqrt` and `\cbrt` are backslash words, described below. The bare `sqrt`
+" and `cbrt` are ordinary identifiers - the library's own `Nat.sqrt` and
+" `Z.sqrt` among them - and are left as written.
+"
+" `\sqrt` and `\cbrt` are drawn as the radical alone, without the vinculum that
 " would run over the argument in print. Nothing here can draw that bar: a
 " conceal replaces the characters of the word itself and reaches no further,
 " and the argument after it is ordinary text of unknown length.
 "
 " The backslash words are operators spelled as words: the set operations
 " `\union`, `\intersection` and `\difference`, the membership relations
-" `\in`, `\ni`, `\notin` and `\notni`, `\product` and `\coproduct`, the
-" junctions `\conj` and `\disj`, the conditionals `\cond` and `\iff`, the
-" Dirac brackets `\bra` and `\ket`, and `\because` and `\therefore`. The
+" `\in`, `\ni`, `\notin` and `\notni`, the order relations `\precedes`,
+" `\succeeds`, `\precedes_or_equal_to` and `\succeeds_or_equal_to`, the
+" inclusions `\subset`, `\supset`, `\subseteq`, `\supseteq` and their square
+" forms `\sqsubset`, `\sqsupset`, `\sqsubseteq`, `\sqsupseteq`,
+" `\product` and `\coproduct`, the junctions `\conj` and `\disj`, the
+" conditionals `\cond` and `\iff`, the Dirac brackets `\bra` and `\ket`, the
+" radicals `\sqrt` and `\cbrt`, and `\because` and `\therefore`. The
 " backslash in front is all the leading guard they need: nothing else in the
 " table starts with one followed by a letter. What they do carry is the END
 " of the word. For most of them
@@ -254,10 +262,19 @@ let s:setpost = '\%(''*\k\@!\)\@='
 " spellings of a conjunction look alike. `\Conjunction` and `\Disjunction`
 " take the n-ary signs U+22C0 and U+22C1.
 "
-" The conditionals `\cond` and `\iff` are drawn as the arrows U+2192 and
-" U+2194, one cell each. The ASCII spellings `->` and `<->` are not rows ("No
-" ASCII arrow is drawn" above), so the two spellings of an implication look
-" different on screen.
+" The conditionals `\cond` and `\iff` are drawn as the LONG arrows: the long
+" rightwards arrow U+27F6 and the long left-right arrow U+27F7, one
+" cell each. They were the short U+2192 and U+2194 until 2026-12-10. The
+" ASCII spellings `->` and `<->` are not rows ("No ASCII arrow is drawn"
+" above), so the two spellings of an implication look different on screen.
+"
+" The inclusions are LaTeX's names drawn as LaTeX's glyphs. Six of the eight
+" share their glyph with a bracket spelling above - `(=` `=)` `[[` `]]` `[=`
+" `=]` - and both spellings are kept: the bracket forms are short to type,
+" the backslash forms say what they mean. They cannot draw half of each
+" other: each row ends on a word boundary, so `\subset` stops short of
+" `\subseteq`, and `\subset` needs a backslash directly in front of it, which
+" inside `\sqsubset` it does not have.
 "
 " Each negated membership is a row of its own rather than a rule about a
 " `not` prefix, the negated signs being single codepoints. The four cannot
@@ -343,8 +360,8 @@ let s:ops = [
       \ ['|=', 0x22A8],
       \ ['<|\%(|\)\@!', 0x25C1],
       \ ['\%(|\)\@<!|>', 0x25B7],
-      \ [s:pre . 'sqrt' . s:post, 0x221A],
-      \ [s:pre . 'cbrt' . s:post, 0x221B],
+      \ ['\\sqrt\>', 0x221A],
+      \ ['\\cbrt\>', 0x221B],
       \ ['\\union\>', 0x222A],
       \ ['\\intersection\>', 0x2229],
       \ ['\\difference\>', 0x2216],
@@ -356,8 +373,8 @@ let s:ops = [
       \ ['\\disj\>', 0x2228],
       \ ['\\Conjunction\>', 0x22C0],
       \ ['\\Disjunction\>', 0x22C1],
-      \ ['\\cond\>', 0x2192],
-      \ ['\\iff\>', 0x2194],
+      \ ['\\cond\>', 0x27F6],
+      \ ['\\iff\>', 0x27F7],
       \ ['\\bra\>', 0x27E8],
       \ ['\\ket\>', 0x27E9],
       \ ['\\because\>', 0x2235],
@@ -366,6 +383,18 @@ let s:ops = [
       \ ['\\ni\>', 0x220B],
       \ ['\\notin\>', 0x2209],
       \ ['\\notni\>', 0x220C],
+      \ ['\\precedes\>', 0x227A],
+      \ ['\\succeeds\>', 0x227B],
+      \ ['\\precedes_or_equal_to\>', 0x2AAF],
+      \ ['\\succeeds_or_equal_to\>', 0x2AB0],
+      \ ['\\subset\>', 0x2282],
+      \ ['\\supset\>', 0x2283],
+      \ ['\\subseteq\>', 0x2286],
+      \ ['\\supseteq\>', 0x2287],
+      \ ['\\sqsubset\>', 0x228F],
+      \ ['\\sqsupset\>', 0x2290],
+      \ ['\\sqsubseteq\>', 0x2291],
+      \ ['\\sqsupseteq\>', 0x2292],
       \ [s:nat_fast_first, char2nr('0')],
       \ [s:nat_fast_second, char2nr('b')],
       \ [s:NatFastShifted('0'), char2nr('0')],

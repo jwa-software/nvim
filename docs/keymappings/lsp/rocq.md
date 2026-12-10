@@ -155,15 +155,27 @@ Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter
 | `\disj` | logical OR | U+2228 |
 | `\Conjunction` | n-ary logical AND | U+22C0 |
 | `\Disjunction` | n-ary logical OR | U+22C1 |
-| `\cond` | rightwards arrow | U+2192 |
-| `\iff` | left-right arrow | U+2194 |
+| `\cond` | long rightwards arrow | U+27F6 |
+| `\iff` | long left-right arrow | U+27F7 |
 | `1010%nat_fast` | `0b1010` - any binary literal in that scope | ASCII |
 | `\in` | element of | U+2208 |
 | `\ni` | contains as member | U+220B |
 | `\notin` | not an element of | U+2209 |
 | `\notni` | does not contain as member | U+220C |
-| `sqrt` | the radical | U+221A |
-| `cbrt` | the cube radical | U+221B |
+| `\precedes` | precedes | U+227A |
+| `\succeeds` | succeeds | U+227B |
+| `\precedes_or_equal_to` | precedes or equal to | U+2AAF |
+| `\succeeds_or_equal_to` | succeeds or equal to | U+2AB0 |
+| `\subset` | subset of | U+2282 |
+| `\supset` | superset of | U+2283 |
+| `\subseteq` | subset of or equal to | U+2286 |
+| `\supseteq` | superset of or equal to | U+2287 |
+| `\sqsubset` | square image of | U+228F |
+| `\sqsupset` | square original of | U+2290 |
+| `\sqsubseteq` | square image of or equal to | U+2291 |
+| `\sqsupseteq` | square original of or equal to | U+2292 |
+| `\sqrt` | the radical | U+221A |
+| `\cbrt` | the cube radical | U+221B |
 | `\bra` | left angle bracket | U+27E8 |
 | `\ket` | right angle bracket | U+27E9 |
 | `\because` | because | U+2235 |
@@ -177,7 +189,7 @@ Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter
 
 The **triangles** `<|` and `|>` keep guards against a doubled bar even though `<||` and `||>` are not in the table: `<|` refuses a following bar and `|>` refuses a preceding one, so those two spellings stay entirely ASCII rather than coming out as a triangle with a stray bar beside it. That is the same job the guard on `|-` does for `|->`.
 
-`sqrt` and `cbrt` are drawn as the **radical alone**, with the argument beside it rather than under it. Nothing here can draw the bar that would run over the argument in print: a conceal replaces the characters of the word itself and reaches no further, and the argument is ordinary text of unknown length.
+`\sqrt` and `\cbrt` are backslash words (below); the bare `sqrt` and `cbrt` are ordinary identifiers, the library's own `Nat.sqrt` and `Z.sqrt` among them, and are left as written. They are drawn as the **radical alone**, with the argument beside it rather than under it. Nothing here can draw the bar that would run over the argument in print: a conceal replaces the characters of the word itself and reaches no further, and the argument is ordinary text of unknown length.
 
 `\because` and `\therefore` are backslash words like the others (below). The bare English words are not rows, so prose keeps them as written without needing a carve-out.
 
@@ -199,13 +211,13 @@ The **equivalences** nest inside each other and inside the negation, so `~`, `~=
 > [!NOTE]
 > A **section** is spelled with these same characters, where a development declares one: `(= x)` for "equal to `x`" and `(x =)` the other way round. Nothing lexical tells either from an infix relation, so both are drawn as a relation sign beside an unmatched bracket.
 
-The **backslash words** are operators spelled as words: the set operations `\union`, `\intersection` and `\difference`, the membership relations `\in`, `\ni`, `\notin` and `\notni`, `\product` and `\coproduct`, the junctions `\conj` and `\disj`, the conditionals `\cond` and `\iff`, the Dirac brackets `\bra` and `\ket`, and `\because` and `\therefore`. Each is drawn only where the word **ends**: `A \union B` is, while a longer name that merely begins the same way, such as `\unions` or `\union_all`, is left whole rather than coming out as a symbol with letters stuck to it. For `\in` that boundary is not optional - `\intersection` begins with the same three characters, and without it the two rules would claim one column. The backslash in front is the only leading guard they need. The difference is drawn as the set-minus sign, U+2216, which is shaped like a backslash and is not one.
+The **backslash words** are operators spelled as words: the set operations `\union`, `\intersection` and `\difference`, the membership relations `\in`, `\ni`, `\notin` and `\notni`, the order relations `\precedes`, `\succeeds`, `\precedes_or_equal_to` and `\succeeds_or_equal_to`, the inclusions `\subset`, `\supset`, `\subseteq` and `\supseteq` with their square forms `\sqsubset`, `\sqsupset`, `\sqsubseteq` and `\sqsupseteq`, `\product` and `\coproduct`, the junctions `\conj` and `\disj`, the conditionals `\cond` and `\iff`, the Dirac brackets `\bra` and `\ket`, the radicals `\sqrt` and `\cbrt`, and `\because` and `\therefore`. Each is drawn only where the word **ends**: `A \union B` is, while a longer name that merely begins the same way, such as `\unions` or `\union_all`, is left whole rather than coming out as a symbol with letters stuck to it. For `\in` that boundary is not optional - `\intersection` begins with the same three characters, and without it the two rules would claim one column. The backslash in front is the only leading guard they need. The difference is drawn as the set-minus sign, U+2216, which is shaped like a backslash and is not one.
 
 `\product` and `\coproduct` are drawn as the **plain** multiplication sign and the plain plus: between two operands the ordinary signs are what a product and a sum are written with. `\Product` and `\Coproduct`, capitalised, are separate names and are the ones drawn as the big product and coproduct signs; matching is case-sensitive, which is what keeps each apart from its lower-case neighbour.
 
 The **junctions** follow the same pattern. `\conj` and `\disj` are drawn with the binary signs `/\` and `\/` already use, so both spellings of a conjunction look alike. `\Conjunction` and `\Disjunction` are drawn with the **n-ary** signs, U+22C0 and U+22C1.
 
-The **conditionals** `\cond` and `\iff` are drawn as the rightwards and left-right arrows, U+2192 and U+2194, one cell each. The ASCII spellings `->` and `<->` stay as written (see *No ASCII arrow is drawn* below), so on screen the two spellings of an implication differ.
+The **conditionals** `\cond` and `\iff` are drawn as the **long** arrows: the long rightwards arrow U+27F6 and the long left-right arrow U+27F7, one cell each. They were the short U+2192 and U+2194 until 2026-12-10. The ASCII spellings `->` and `<->` stay as written (see *No ASCII arrow is drawn* below), so on screen the two spellings of an implication differ.
 
 > [!NOTE]
 > A concealed `a \coproduct b` looks exactly like an `a + b` the source really wrote. The cursor line in insert mode, or `:RocqUnconceal`, shows which it is.
@@ -214,6 +226,8 @@ A **binary literal in the fast-nat scope**, `1010%nat_fast`, is drawn as `0b1010
 
 > [!NOTE]
 > Only literals of the digits 0 and 1 are drawn. `(a + b)%nat_fast` has no digits to shift and reads as written, and so do `12%nat_fast` and `%nat_fast_decimal`. The drawn literal takes the ink rather than the number colour, because every concealed glyph is painted with one group. The rules look back at most 256 characters for the start of a literal, far more than any written so far.
+
+The **inclusions** are LaTeX's names drawn as LaTeX's glyphs. Six of the eight share their glyph with a bracket spelling - `(=`, `=)`, `[[`, `]]`, `[=` and `=]` - and both spellings are kept: the bracket forms are short to type, the backslash forms say what they mean. They cannot draw half of each other: every row ends on a word boundary, so `\subset` stops short of `\subseteq`, and `\subset` needs a backslash directly in front of it, which inside `\sqsubset` it does not have.
 
 The **membership relations** are infix, `x \in s`, so each symbol is drawn where it conventionally stands. Each negation is a row of its own, `\notin` and `\notni`, rather than a rule about a `not` prefix; the four cannot draw half of each other, because `\in` needs a backslash directly in front of it and inside `\notin` there is none. The spelling has to match whatever the Rocq source actually calls the relation - concealing draws the text, it does not rename it.
 
