@@ -56,6 +56,11 @@ local M = {}
 -- share their glyph with a bracket spelling in operators.lua - `(=` `=)`
 -- `[[` `]]` `[=` `=]` - and both spellings are kept: the bracket forms are
 -- short to type, the backslash forms say what they mean.
+--
+-- `\lhd`, `\rhd`, `\unlhd`, `\unrhd` are the normal-subgroup relations
+-- U+22B2-U+22B5, as unicode-math maps them, so the plain and the underlined
+-- forms are one family. They are not the geometric triangles `<|` and `|>`
+-- draw.
 M.operators = {
   word([[\sqrt]], 0x221A),
   word([[\cbrt]], 0x221B),
@@ -101,6 +106,10 @@ M.operators = {
   word([[\sqsupset]], 0x2290),
   word([[\sqsubseteq]], 0x2291),
   word([[\sqsupseteq]], 0x2292),
+  word([[\lhd]], 0x22B2),
+  word([[\rhd]], 0x22B3),
+  word([[\unlhd]], 0x22B4),
+  word([[\unrhd]], 0x22B5),
 }
 
 -- LaTeX's miscellaneous symbols and binary operators.
