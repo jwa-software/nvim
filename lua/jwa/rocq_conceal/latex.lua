@@ -54,7 +54,8 @@ local M = {}
 -- codepoint, U+2A1D, so the two stay apart on screen.
 --
 -- The vertical arrows are narrow and fit one cell, so unlike the horizontal
--- ones they are ordinary rows.
+-- ones they are ordinary rows; so are the vertical harpoons, `\Lsh`, `\Rsh`
+-- and the circle arrows, measured narrower than a cell in the arrow font.
 --
 -- The inclusions are LaTeX's names drawn as LaTeX's glyphs. Six of the eight
 -- share their glyph with a bracket spelling in operators.lua - `(=` `=)`
@@ -101,6 +102,14 @@ M.operators = {
   word([[\Downarrow]], 0x21D3),
   word([[\updownarrow]], 0x2195),
   word([[\Updownarrow]], 0x21D5),
+  word([[\circlearrowleft]], 0x21BA),
+  word([[\circlearrowright]], 0x21BB),
+  word([[\Lsh]], 0x21B0),
+  word([[\Rsh]], 0x21B1),
+  word([[\upharpoonleft]], 0x21BF),
+  word([[\upharpoonright]], 0x21BE),
+  word([[\downharpoonleft]], 0x21C3),
+  word([[\downharpoonright]], 0x21C2),
   word([[\precedes]], 0x227A),
   word([[\succeeds]], 0x227B),
   word([[\precedes_or_equal_to]], 0x2AAF),

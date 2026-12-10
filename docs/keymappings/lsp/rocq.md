@@ -162,6 +162,26 @@ Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter
 | `\cond` | rightwards arrow | U+2192 |
 | `\iff` | left-right arrow | U+2194 |
 | `\Biconditional` | left-right arrow, as `\iff` | U+2194 |
+| `\leftarrow` `\rightarrow` `\leftrightarrow` | arrows, two cells | U+2190 U+2192 U+2194 |
+| `\Leftarrow` `\Rightarrow` `\Leftrightarrow` | double arrows, two cells | U+21D0 U+21D2 U+21D4 |
+| `\hookleftarrow` `\hookrightarrow` | hooked arrows, two cells | U+21A9 U+21AA |
+| `\leftharpoonup` `\leftharpoondown` `\rightharpoonup` `\rightharpoondown` | harpoons, two cells | U+21BC U+21BD U+21C0 U+21C1 |
+| `\rightleftharpoons` `\leftrightharpoons` | paired harpoons, two cells | U+21CC U+21CB |
+| `\leadsto` `\rightsquigarrow` `\leftrightsquigarrow` | wave and squiggle arrows, two cells | U+2933 U+21DD U+21AD |
+| `\nearrow` `\searrow` `\swarrow` `\nwarrow` | diagonal arrows, two cells | U+2197 U+2198 U+2199 U+2196 |
+| `\dashrightarrow` `\dashleftarrow` | dashed arrows, two cells | U+21E2 U+21E0 |
+| `\leftrightarrows` `\rightleftarrows` `\leftleftarrows` `\rightrightarrows` | paired arrows, two cells | U+21C6 U+21C4 U+21C7 U+21C9 |
+| `\upuparrows` `\downdownarrows` | paired vertical arrows, two cells | U+21C8 U+21CA |
+| `\leftarrowtail` `\rightarrowtail` | arrows with tail, two cells | U+21A2 U+21A3 |
+| `\twoheadleftarrow` `\twoheadrightarrow` | two-headed arrows, two cells | U+219E U+21A0 |
+| `\Lleftarrow` `\Rrightarrow` | triple arrows, two cells | U+21DA U+21DB |
+| `\looparrowleft` `\looparrowright` | arrows with loop, two cells | U+21AB U+21AC |
+| `\curvearrowleft` `\curvearrowright` | semicircle arrows, two cells | U+21B6 U+21B7 |
+| `\nleftarrow` `\nrightarrow` `\nleftrightarrow` | struck-out arrows, two cells | U+219A U+219B U+21AE |
+| `\nLeftarrow` `\nRightarrow` `\nLeftrightarrow` | struck-out double arrows, two cells | U+21CD U+21CF U+21CE |
+| `\circlearrowleft` `\circlearrowright` | circle arrows | U+21BA U+21BB |
+| `\Lsh` `\Rsh` | up arrows with tip | U+21B0 U+21B1 |
+| `\upharpoonleft` `\upharpoonright` `\downharpoonleft` `\downharpoonright` | vertical harpoons | U+21BF U+21BE U+21C3 U+21C2 |
 | `1010%nat_fast` | `0b1010` - any binary literal in that scope | ASCII |
 | `\in` | element of | U+2208 |
 | `\ni` | contains as member | U+220B |
