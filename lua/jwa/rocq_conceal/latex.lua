@@ -40,7 +40,8 @@ local M = {}
 --
 -- The junctions `\conj` and `\disj` take the signs `/\` and `\/` are drawn
 -- with, so the two spellings of a conjunction look alike; `\Conjunction` and
--- `\Disjunction` take the n-ary signs.
+-- `\Disjunction` take the n-ary signs. The exclusive or, `\Sejunction`,
+-- `\sej` and LaTeX's `\veebar`, is the one sign U+22BB that `_\/_` draws.
 --
 -- `\bra` and `\ket` are the angle brackets of Dirac notation, the only rows
 -- that still draw angle brackets. `\because` and `\therefore` take the
@@ -79,6 +80,9 @@ M.operators = {
   word([[\disj]], 0x2228),
   word([[\Conjunction]], 0x22C0),
   word([[\Disjunction]], 0x22C1),
+  word([[\Sejunction]], 0x22BB),
+  word([[\sej]], 0x22BB),
+  word([[\veebar]], 0x22BB),
   word([[\bra]], 0x27E8),
   word([[\ket]], 0x27E9),
   word([[\because]], 0x2235),
