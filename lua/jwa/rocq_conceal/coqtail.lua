@@ -5,6 +5,8 @@
 -- in syntax/ loaded instead (b:rocq_lexical_syntax), and the Goal and Info
 -- panels are told apart from the source buffer by b:current_syntax.
 
+local emit = require("jwa.rocq_conceal.emit")
+
 local M = {}
 
 local function current_syntax()
@@ -74,9 +76,12 @@ end
 -- Called BEFORE the conceal rules, like module_name(): arrows.lua draws
 -- `-/>` as the struck-out arrow from the same column, and the later
 -- definition wins it. This match colours only the spellings the arrow's
--- guards refuse, such as `--/>`.
+-- guards refuse, such as `--/>`. It must not be contained in the conceal
+-- rules either: with plain containedin=ALL it began INSIDE the arrow's first
+-- piece, at the same column, ran on over `/>`, and the arrow's chain never
+-- reached its second piece - the whole operator vanished.
 function M.not_implies()
-  vim.cmd([[syntax match rocqNotImplies "-/>" containedin=ALL]])
+  vim.cmd(([[syntax match rocqNotImplies "-/>" containedin=ALLBUT,@%s]]):format(emit.CLUSTER))
   vim.cmd([[highlight default link rocqNotImplies Type]])
 end
 

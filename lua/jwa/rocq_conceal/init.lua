@@ -59,7 +59,12 @@ local M = {}
 --
 -- And the conceal rules themselves, as a cluster (emit.lua says why), so
 -- that `forall` cannot draw a second glyph inside `\forall`.
-local CONTAINMENT = "containedin=ALLBUT,coqString,coqNotationString,@" .. emit.CLUSTER
+--
+-- And rocqNotImplies (coqtail.lua), which may begin inside a string: the
+-- struck-out arrow would otherwise begin inside IT there, at the same column,
+-- and draw `-/>` in a notation string after all.
+local CONTAINMENT = "containedin=ALLBUT,coqString,coqNotationString,rocqNotImplies,@"
+  .. emit.CLUSTER
 
 local function each(rows, define)
   for _, row in ipairs(rows) do

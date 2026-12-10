@@ -507,6 +507,8 @@ Every rule in both tables carries `containedin=ALL`, and that is load-bearing ra
 
 "All" has two exceptions. Strings are one, for the reason given above. The other is **the conceal rules themselves**: every rule joins the syntax cluster `@rocqConceals`, and that cluster is excluded too, so no rule can begin inside another. Without it a backslash word whose tail is itself a drawn word drew two glyphs - `\forall` became two universal quantifiers, because the `forall` keyword was allowed to start at the `f` inside the `\forall` match and left that match only the backslash to draw; `\Prop`, `\Verum`, `\Falsum` and `\forsome` did the same. A cluster rather than a name pattern such as `rocqConcealed.*`, because Vim expands a pattern in a group list when the command runs, and so misses every group defined after it; a cluster is looked up when matching.
 
+The same nesting works in the other direction, so the `-/>` correction (below) is kept out of the conceal rules, and they out of it. With a plain `containedin=ALL` it began inside the struck-out arrow's first piece at the same column, ran on over `/>`, and the arrow vanished; and the arrow, allowed inside the correction, would draw `-/>` inside a notation string.
+
 One hard limit before extending either table - Vim's `cchar` accepts exactly **one** character, so any substitution needing two or more is not expressible at all.
 
 ### Colour
