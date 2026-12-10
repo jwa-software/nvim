@@ -194,6 +194,7 @@ M.symbols = {
   word([[\mho]], 0x2127),
   word([[\prime]], 0x2032),
   word([[\square]], 0x25A1),
+  word([[\Box]], 0x25A1),
   word([[\surd]], 0x221A),
   word([[\wp]], 0x2118),
   word([[\angle]], 0x2220),

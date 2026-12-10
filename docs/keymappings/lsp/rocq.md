@@ -294,7 +294,7 @@ The **backslash words** are operators spelled as words: the set operations `\uni
 | `\hbar` `\hslash` | h-bar, h with stroke | U+210F U+0127 |
 | `\mho` | inverted ohm | U+2127 |
 | `\prime` `\backprime` | prime, reversed prime | U+2032 U+2035 |
-| `\square` `\blacksquare` | white and black square | U+25A1 U+25A0 |
+| `\square` `\Box` `\blacksquare` | white square (twice) and black square | U+25A1 U+25A1 U+25A0 |
 | `\surd` | the radical | U+221A |
 | `\wp` | Weierstrass p | U+2118 |
 | `\angle` `\measuredangle` `\sphericalangle` | angles | U+2220 U+2221 U+2222 |
