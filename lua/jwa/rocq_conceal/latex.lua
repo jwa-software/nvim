@@ -28,6 +28,8 @@ local M = {}
 -- identifiers - the library's own `Nat.sqrt` and `Z.sqrt` among them.
 --
 -- `\difference` is U+2216 SET MINUS, shaped like a backslash and not one.
+-- `\cup` and `\cap` are LaTeX's names for `\union` and `\intersection` and
+-- draw the same signs; `\sqcup` and `\sqcap` are their square forms.
 --
 -- `\product` and `\coproduct` are the plain multiplication sign and the plain
 -- plus: between two operands the ordinary signs are what a product and a sum
@@ -60,6 +62,10 @@ M.operators = {
   word([[\union]], 0x222A),
   word([[\intersection]], 0x2229),
   word([[\difference]], 0x2216),
+  word([[\cup]], 0x222A),
+  word([[\cap]], 0x2229),
+  word([[\sqcup]], 0x2294),
+  word([[\sqcap]], 0x2293),
   word([[\product]], 0x00D7),
   word([[\coproduct]], 0x002B),
   word([[\Product]], 0x220F),
