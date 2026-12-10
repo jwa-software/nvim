@@ -102,6 +102,8 @@ M.operators = {
   word([[\succeeds]], 0x227B),
   word([[\precedes_or_equal_to]], 0x2AAF),
   word([[\succeeds_or_equal_to]], 0x2AB0),
+  word([[\ll]], 0x226A),
+  word([[\gg]], 0x226B),
   word([[\subset]], 0x2282),
   word([[\supset]], 0x2283),
   word([[\subseteq]], 0x2286),
