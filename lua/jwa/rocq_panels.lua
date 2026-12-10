@@ -1,6 +1,6 @@
 -- Coqtail's Goal and Info panels draw the same symbols as the source buffer.
--- The symbols themselves are after/syntax/coq.vim, brought into the two panel
--- syntaxes by after/syntax/coq-goals.vim and coq-infos.vim; this module sets
+-- The symbols themselves are lua/jwa/rocq_conceal/, brought into the two panel
+-- syntaxes by after/syntax/coq-goals.lua and coq-infos.lua; this module sets
 -- the window options that make them visible.
 --
 -- The options go on at BufWinEnter rather than when the filetype is set,

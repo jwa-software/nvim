@@ -1,7 +1,7 @@
 -- ============================================================================
 -- Rocq symbol concealing: window options and the on/off commands
 -- (2026-09-12, user request). The symbols themselves are in
--- after/syntax/coq.vim.
+-- lua/jwa/rocq_conceal/.
 --
 -- On by default. `conceallevel = 2` hides a concealed match entirely unless it
 -- has a replacement character, which every match in the syntax file does.

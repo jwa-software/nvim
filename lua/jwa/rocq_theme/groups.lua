@@ -100,7 +100,7 @@ local function search(p)
     })
 end
 
--- Rocq's own syntax groups, from syntax/coq.vim and after/syntax/coq.vim,
+-- Rocq's own syntax groups, from syntax/coq.vim and lua/jwa/rocq_conceal/,
 -- grouped by the role each plays. These are the look of a theme; the layers
 -- around them keep the rest of the window still.
 local function rocq_syntax(p)

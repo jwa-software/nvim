@@ -1,0 +1,174 @@
+-- Backslash words: symbols written under a LaTeX-style name.
+--
+-- Each is guarded by pattern.backslash_word: the backslash in front, and the
+-- end of the word behind, which keeps a longer name beginning the same way
+-- whole - `\unions`, `\union_all` - rather than drawing a symbol with letters
+-- stuck to it. For `\in` that is not optional: `\intersection` begins with the
+-- same three characters. Nor can a word draw part of a longer one that holds
+-- it without a backslash in front: `\notin`, `\sqsubset`, `\bigstar`.
+--
+-- Matching is case-sensitive, which is what keeps `\Product` and `\product`,
+-- `\Uparrow` and `\uparrow`, `\Diamond` and `\diamond` apart.
+--
+-- The horizontal arrows are not here: they need two cells, see arrows.lua.
+
+local pattern = require("jwa.rocq_conceal.pattern")
+
+local function word(name, codepoint)
+  return { pattern.backslash_word(name), codepoint }
+end
+
+local M = {}
+
+-- Operators and relations.
+--
+-- `\sqrt` and `\cbrt` are the radical alone, without the vinculum that would
+-- run over the argument in print: a conceal replaces the characters of the
+-- word itself and reaches no further. The bare `sqrt` and `cbrt` are ordinary
+-- identifiers - the library's own `Nat.sqrt` and `Z.sqrt` among them.
+--
+-- `\difference` is U+2216 SET MINUS, shaped like a backslash and not one.
+--
+-- `\product` and `\coproduct` are the plain multiplication sign and the plain
+-- plus: between two operands the ordinary signs are what a product and a sum
+-- are written with. The price is on the plus - a concealed `a \coproduct b`
+-- cannot be told on screen from an `a + b` the source really wrote; the
+-- cursor line in insert mode, or :RocqUnconceal, shows which it is.
+-- `\Product` and `\Coproduct` are the n-ary signs.
+--
+-- The junctions `\conj` and `\disj` take the signs `/\` and `\/` are drawn
+-- with, so the two spellings of a conjunction look alike; `\Conjunction` and
+-- `\Disjunction` take the n-ary signs.
+--
+-- `\bra` and `\ket` are the angle brackets of Dirac notation, the only rows
+-- that still draw angle brackets. `\because` and `\therefore` take the
+-- backslash so that the English words in prose stay as written.
+--
+-- Each negated membership is a row of its own rather than a rule about a
+-- `not` prefix, the negated signs being single codepoints.
+--
+-- The vertical arrows are narrow and fit one cell, so unlike the horizontal
+-- ones they are ordinary rows.
+--
+-- The inclusions are LaTeX's names drawn as LaTeX's glyphs. Six of the eight
+-- share their glyph with a bracket spelling in operators.lua - `(=` `=)`
+-- `[[` `]]` `[=` `=]` - and both spellings are kept: the bracket forms are
+-- short to type, the backslash forms say what they mean.
+M.operators = {
+  word([[\sqrt]], 0x221A),
+  word([[\cbrt]], 0x221B),
+  word([[\union]], 0x222A),
+  word([[\intersection]], 0x2229),
+  word([[\difference]], 0x2216),
+  word([[\product]], 0x00D7),
+  word([[\coproduct]], 0x002B),
+  word([[\Product]], 0x220F),
+  word([[\Coproduct]], 0x2210),
+  word([[\conj]], 0x2227),
+  word([[\disj]], 0x2228),
+  word([[\Conjunction]], 0x22C0),
+  word([[\Disjunction]], 0x22C1),
+  word([[\bra]], 0x27E8),
+  word([[\ket]], 0x27E9),
+  word([[\because]], 0x2235),
+  word([[\therefore]], 0x2234),
+  word([[\in]], 0x2208),
+  word([[\ni]], 0x220B),
+  word([[\notin]], 0x2209),
+  word([[\notni]], 0x220C),
+  word([[\wr]], 0x2240),
+  word([[\uparrow]], 0x2191),
+  word([[\Uparrow]], 0x21D1),
+  word([[\downarrow]], 0x2193),
+  word([[\Downarrow]], 0x21D3),
+  word([[\updownarrow]], 0x2195),
+  word([[\Updownarrow]], 0x21D5),
+  word([[\precedes]], 0x227A),
+  word([[\succeeds]], 0x227B),
+  word([[\precedes_or_equal_to]], 0x2AAF),
+  word([[\succeeds_or_equal_to]], 0x2AB0),
+  word([[\subset]], 0x2282),
+  word([[\supset]], 0x2283),
+  word([[\subseteq]], 0x2286),
+  word([[\supseteq]], 0x2287),
+  word([[\sqsubset]], 0x228F),
+  word([[\sqsupset]], 0x2290),
+  word([[\sqsubseteq]], 0x2291),
+  word([[\sqsupseteq]], 0x2292),
+}
+
+-- LaTeX's miscellaneous symbols and binary operators.
+--
+-- `\emptyset` and `\varnothing` are two drawings of the empty set in LaTeX
+-- and one codepoint in Unicode, U+2205. `\surd` is the radical `\sqrt` draws.
+-- `\iiiint` is absent: its glyph is wider than a cell.
+M.symbols = {
+  word([[\infty]], 0x221E),
+  word([[\nabla]], 0x2207),
+  word([[\partial]], 0x2202),
+  word([[\eth]], 0x00F0),
+  word([[\clubsuit]], 0x2663),
+  word([[\diamondsuit]], 0x2662),
+  word([[\heartsuit]], 0x2661),
+  word([[\spadesuit]], 0x2660),
+  word([[\cdots]], 0x22EF),
+  word([[\vdots]], 0x22EE),
+  word([[\ldots]], 0x2026),
+  word([[\ddots]], 0x22F1),
+  word([[\Im]], 0x2111),
+  word([[\Re]], 0x211C),
+  word([[\forall]], 0x2200),
+  word([[\exists]], 0x2203),
+  word([[\nexists]], 0x2204),
+  word([[\emptyset]], 0x2205),
+  word([[\varnothing]], 0x2205),
+  word([[\imath]], 0x0131),
+  word([[\jmath]], 0x0237),
+  word([[\ell]], 0x2113),
+  word([[\iiint]], 0x222D),
+  word([[\iint]], 0x222C),
+  word([[\sharp]], 0x266F),
+  word([[\flat]], 0x266D),
+  word([[\natural]], 0x266E),
+  word([[\Bbbk]], 0x1D55C),
+  word([[\bigstar]], 0x2605),
+  word([[\diagdown]], 0x2572),
+  word([[\diagup]], 0x2571),
+  word([[\Diamond]], 0x25C7),
+  word([[\Finv]], 0x2132),
+  word([[\Game]], 0x2141),
+  word([[\hbar]], 0x210F),
+  word([[\hslash]], 0x0127),
+  word([[\lozenge]], 0x25CA),
+  word([[\mho]], 0x2127),
+  word([[\prime]], 0x2032),
+  word([[\square]], 0x25A1),
+  word([[\surd]], 0x221A),
+  word([[\wp]], 0x2118),
+  word([[\angle]], 0x2220),
+  word([[\measuredangle]], 0x2221),
+  word([[\sphericalangle]], 0x2222),
+  word([[\complement]], 0x2201),
+  word([[\triangledown]], 0x25BF),
+  word([[\triangle]], 0x25B3),
+  word([[\vartriangle]], 0x25B5),
+  word([[\blacklozenge]], 0x29EB),
+  word([[\blacksquare]], 0x25A0),
+  word([[\blacktriangle]], 0x25B4),
+  word([[\blacktriangledown]], 0x25BE),
+  word([[\backprime]], 0x2035),
+  word([[\circledS]], 0x24C8),
+  word([[\ast]], 0x2217),
+  word([[\star]], 0x22C6),
+  word([[\cdot]], 0x22C5),
+  word([[\circ]], 0x2218),
+  word([[\bullet]], 0x2219),
+  word([[\bigcirc]], 0x25EF),
+  word([[\diamond]], 0x22C4),
+  word([[\times]], 0x00D7),
+  word([[\div]], 0x00F7),
+  word([[\pm]], 0x00B1),
+  word([[\mp]], 0x2213),
+}
+
+return M

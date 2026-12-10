@@ -24,7 +24,7 @@
 "     :let g:rocq_lexical_syntax = 0
 "     :edit
 "
-" The conceal rules in after/syntax/coq.vim work with either, since they are
+" The conceal rules in lua/jwa/rocq_conceal/ work with either, since they are
 " containedin=ALL. What they skip under this file are the corrections written
 " against Coqtail's own group names - see the guards there.
 
@@ -512,7 +512,7 @@ syn match coqNumber "\<\d\+\>"
 " link from this file would never be reached in a source window, and in a
 " panel it would pre-empt the theme's colour for any group the theme forgot.
 
-" Told apart from Coqtail's file by after/syntax/coq.vim, which skips the
-" corrections written against group names only that file has.
+" Told apart from Coqtail's file by lua/jwa/rocq_conceal/coqtail.lua, which
+" skips the corrections written against group names only that file has.
 let b:rocq_lexical_syntax = 1
 let b:current_syntax = 'coq'
