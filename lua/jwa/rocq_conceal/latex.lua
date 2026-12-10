@@ -50,6 +50,9 @@ local M = {}
 -- Each negated membership is a row of its own rather than a rule about a
 -- `not` prefix, the negated signs being single codepoints.
 --
+-- `\bowtie` and `\Join` look alike in LaTeX; Unicode gives the join its own
+-- codepoint, U+2A1D, so the two stay apart on screen.
+--
 -- The vertical arrows are narrow and fit one cell, so unlike the horizontal
 -- ones they are ordinary rows.
 --
@@ -104,6 +107,13 @@ M.operators = {
   word([[\succeeds_or_equal_to]], 0x2AB0),
   word([[\ll]], 0x226A),
   word([[\gg]], 0x226B),
+  word([[\parallel]], 0x2225),
+  word([[\bowtie]], 0x22C8),
+  word([[\Join]], 0x2A1D),
+  word([[\ltimes]], 0x22C9),
+  word([[\rtimes]], 0x22CA),
+  word([[\smile]], 0x2323),
+  word([[\frown]], 0x2322),
   word([[\subset]], 0x2282),
   word([[\supset]], 0x2283),
   word([[\subseteq]], 0x2286),
