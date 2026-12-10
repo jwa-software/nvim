@@ -107,7 +107,7 @@ These answer in the Info panel, using the term under the cursor (or the visual s
 
 ## Symbols
 
-Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter name in both cases ([below](#greek-letters)), so a statement reads closer to how it would be written on paper. It is on by default, and it applies everywhere in the file - inside theorem statements, inside definitions, and inside comments alike - with one exception: **a string**. `Notation "~ A" := (Negation A)` keeps its tilde, because that string is the literal spelling the parser accepts and the line is where a reader goes to learn what to type; drawing it as the symbol would make the declaration claim something it does not. Comments are left concealed on purpose - prose reads better with the symbols, and a comment claims nothing about what parses - with no exceptions. A word that is also ordinary **English** is the trap here: a comment explaining why one thing follows from another came out with a proof sign in the middle of it. The answer is the backslash: `\because` and `\therefore` are the spellings that draw, and the bare words are left alone everywhere. **`exists`** is left alone entirely: it is the tactic that introduces a witness, and `forsome` is the spelling that wants the quantifier. The same trap took `contains`, `All` and `Any`, which were dropped outright.
+Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter name in both cases, written with a backslash ([below](#greek-letters)), so a statement reads closer to how it would be written on paper. It is on by default, and it applies everywhere in the file - inside theorem statements, inside definitions, and inside comments alike - with one exception: **a string**. `Notation "~ A" := (Negation A)` keeps its tilde, because that string is the literal spelling the parser accepts and the line is where a reader goes to learn what to type; drawing it as the symbol would make the declaration claim something it does not. Comments are left concealed on purpose - prose reads better with the symbols, and a comment claims nothing about what parses - with no exceptions. A word that is also ordinary **English** is the trap here: a comment explaining why one thing follows from another came out with a proof sign in the middle of it. The answer is the backslash: `\because` and `\therefore` are the spellings that draw, and the bare words are left alone everywhere. **`exists`** is left alone entirely: it is the tactic that introduces a witness, and `forsome` is the spelling that wants the quantifier. The same trap took `contains`, `All` and `Any`, which were dropped outright.
 
 | Written | Drawn | Codepoint |
 |---------|-------|-----------|
@@ -121,7 +121,7 @@ Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter
 | `Unit` | double-struck one | U+1D7D9 |
 | `\pi_1` | pi with a subscript one | U+03C0 U+2081 |
 | `\pi_2` | pi with a subscript two | U+03C0 U+2082 |
-| `iota_1` | iota with a subscript one | U+03B9 U+2081 |
+| `\iota_1` | iota with a subscript one | U+03B9 U+2081 |
 | `iota_2` | iota with a subscript two | U+03B9 U+2082 |
 | `forall` | the universal quantifier | U+2200 |
 | `forsome` | the existential quantifier | U+2203 |
@@ -235,10 +235,10 @@ Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter
 | `\therefore` | therefore | U+2234 |
 | `Verum` | verum / top | U+22A4 |
 | `Falsum` | falsum / bottom | U+22A5 |
-| `Alef` | alef | U+2135 |
-| `Bet` | bet | U+2136 |
-| `Gimel` | gimel | U+2137 |
-| `Dalet` | dalet | U+2138 |
+| `\Alef` | alef | U+2135 |
+| `\Bet` | bet | U+2136 |
+| `\Gimel` | gimel | U+2137 |
+| `\Dalet` | dalet | U+2138 |
 
 The **triangles** `<|` and `|>` keep guards against a doubled bar even though `<||` and `||>` are not in the table: `<|` refuses a following bar and `|>` refuses a preceding one, so those two spellings stay entirely ASCII rather than coming out as a triangle with a stray bar beside it. That is the same job the guard on `|-` does for `|->`.
 
@@ -344,7 +344,7 @@ The turnstiles carry guards for a reason of their own - **half a substitution re
 
 Ordinary uses of the same characters are untouched, because every rule needs its characters **adjacent**: `| Z` in a `match` branch, `x || y`, `a <= b`, `a >= b`, `a -> b` and the `-` `+` `*` bullets that open a proof step are all left as written.
 
-The four cardinals use U+2135 to U+2138, the **Hebrew letterlike symbols** from the Letterlike Symbols block, and not the Hebrew letters themselves at U+05D0 onwards. The two sets look nearly identical and are not interchangeable here. The letterlike symbols are bidi class `L`; the Hebrew letters are class `R`, and a right-to-left character dropped into a line of left-to-right code makes the surrounding text reorder itself on screen. The symbol fonts carry all four letterlike symbols and not the Hebrew letters, so the Hebrew spellings would fall out of the symbol routing and land in whatever Hebrew-capable font fontconfig reached for. That block holds exactly four - alef, bet, gimel, dalet - so there is no fifth to add: U+2139 is the information source sign, not samekh.
+The four cardinals are written with a backslash, `\Alef` to `\Dalet`, like the Greek letters; the bare words stay as written. They use U+2135 to U+2138, the **Hebrew letterlike symbols** from the Letterlike Symbols block, and not the Hebrew letters themselves at U+05D0 onwards. The two sets look nearly identical and are not interchangeable here. The letterlike symbols are bidi class `L`; the Hebrew letters are class `R`, and a right-to-left character dropped into a line of left-to-right code makes the surrounding text reorder itself on screen. The symbol fonts carry all four letterlike symbols and not the Hebrew letters, so the Hebrew spellings would fall out of the symbol routing and land in whatever Hebrew-capable font fontconfig reached for. That block holds exactly four - alef, bet, gimel, dalet - so there is no fifth to add: U+2139 is the information source sign, not samekh.
 
 **`:=` cannot be done, and the reason is structural rather than a matter of effort.** It was added and removed on the same day. The `:=` that opens a definition body is not an ordinary token: it is the *start match of a region*, and Coqtail reaches that region through `nextgroup` rather than by letting it compete. A `nextgroup` target is forced, so a rule of ours is never offered the column at all - the same mechanism the number sets above exploit deliberately, here working against us. Coqtail has many such regions, opening the bodies of `Definition`, `Instance`, `Fixpoint`, `Ltac`, `Notation`, `Module`, `Obligation`, `Coercion` and `Inductive`. A `:=` in ordinary term position *did* conceal, which is the worst of both outcomes: the common occurrence would have stayed ASCII while the rare one became a symbol. Getting it properly would mean redefining all those regions in `lua/jwa/rocq_conceal/coqtail.lua`, which is forking Coqtail's syntax file in all but name.
 
@@ -392,7 +392,7 @@ Type and number-set names are drawn as a letter of their own, with superscripts 
 
 `List` is a **type constructor** rather than a type, and only the constructor is drawn: `List Nat` reads as the script L followed by `Nat`'s own symbol, with the argument left standing beside it as written. Drawing the parameter inside brackets was tried on 2026-09-17 and dropped - a literal `A` there is not the real argument, and following the real one is not reachable, since the closing bracket would need a source character *after* the argument to hang on and the word offers only its own four.
 
-These names, and the structures below, are the **one group drawn with a qualifier after them**: `Nat.add` and `NatWithZero.add` are drawn, where `alpha.b` and `Verum.b` are not. The reason is that Rocq's convention puts the operations on a type in a module of the same name - `Module Nat.` holds `Nat.add` - so the word before the dot *is* the type, and hiding it there would hide the type in exactly the position where a proof mentions it most. `alpha.b` has the same shape and not the same meaning: there `alpha` names a module that merely happens to be spelled like a letter.
+These names, and the structures below, are the **one group drawn with a qualifier after them**: `Nat.add` and `NatWithZero.add` are drawn, where `\alpha.b` and `Verum.b` are not. The reason is that Rocq's convention puts the operations on a type in a module of the same name - `Module Nat.` holds `Nat.add` - so the word before the dot *is* the type, and hiding it there would hide the type in exactly the position where a proof mentions it most. `alpha.b` has the same shape and not the same meaning: there `alpha` names a module that merely happens to be spelled like a letter.
 
 A leading dot is still refused for all of them, so the right-hand side of a path is left alone - `M.Nat` and `Core.Deduction.Verum` stay as written.
 
@@ -454,7 +454,7 @@ Substring collisions need no special handling, which is worth stating because it
 
 ### Primed names
 
-A name followed only by apostrophes **is** drawn, as the symbol plus the apostrophes: `beta'` becomes the small letter with a prime after it, `alpha''` with two, and `Verum'` likewise. The convention that `x'` is "another `x`" survives the substitution, which is the point.
+A name followed only by apostrophes **is** drawn, as the symbol plus the apostrophes: `\beta'` becomes the small letter with a prime after it, `\alpha''` with two, and `Verum'` likewise. The convention that `x'` is "another `x`" survives the substitution, which is the point.
 
 The apostrophes have to end the identifier. `beta'x` is left as written, because a name like that is its own thing rather than a derived `beta`, and reading it as a primed beta would be wrong. Everything else that merely *contains* a name is left alone for the same reason: `beta_conv`, `beta1`, `betax` and `alphabet` are all untouched.
 
@@ -470,18 +470,18 @@ This is why the guard is a lookahead rather than a plain word boundary. `'iskeyw
 
 ### Greek letters
 
-All twenty-four letter names are drawn as the letter, in both cases - `alpha` becomes the small letter, `Alpha` the capital, and so on through `omega` and `Omega`. The names are the ordinary spellings:
+All twenty-four letter names are drawn as the letter, in both cases, when written with a **backslash** - `\alpha` becomes the small letter, `\Alpha` the capital, and so on through `\omega` and `\Omega`. The bare words are left as written, so `alpha` stays free as an ordinary identifier. The names, each after a backslash:
 
 ```
 alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu
 nu xi omicron pi rho sigma tau upsilon phi chi psi omega
 ```
 
-They carry the same qualified-name guard as `Verum` and `Falsum`, for the same reason - `M.alpha` and `Setoid.gamma` stay as written - and the same **primed-name** rule described below.
+The backslash is their leading guard, and their trailing one is the same as for `Verum` and `Falsum`: `\alpha_conv` and `\alpha.b` stay as written, and the same **primed-name** rule described below applies, so `\alpha'` is the letter with a prime.
 
-The product projections `\pi_1`, `\pi_2` and the sum injections `iota_1`, `iota_2` are drawn as their Greek letter with a subscript, and they are listed in the main table rather than here because a second glyph makes them chunked rules rather than generated ones. The plain `pi` and `iota` rows cannot fire inside them: the underscore that follows is an identifier character and the trailing guard refuses it, which is the same way `Nat` steps aside for `Nat_add_semigroup`. That guard is also what leaves `\pi_3`, `\pi_10`, `\pi_1_snd` and `iota_1x` entirely alone - only the exact names are drawn.
+The product projections `\pi_1`, `\pi_2` and the sum injections `\iota_1`, `\iota_2` are drawn as their Greek letter with a subscript, and they are listed in the main table rather than here because a second glyph makes them chunked rules rather than generated ones. The `\pi` and `\iota` rows cannot fire inside them: the underscore that follows is an identifier character and the trailing guard refuses it, which is the same way `Nat` steps aside for `Nat_add_semigroup`. That guard is also what leaves `\pi_3`, `\pi_10`, `\pi_1_snd` and `\iota_1x` entirely alone - only the exact names are drawn.
 
-The projections carry a **backslash** and the injections do not. The backslash is part of the name and is concealed with the letters, so `\pi_1` still draws as two glyphs; the bare `pi_1` is no longer drawn at all. It is also why those two rows are marked in the table that generates the chunked rules: every other row there must begin at the start of a word, and a word cannot start on a backslash.
+Both carry a **backslash**, like every Greek name. The backslash is part of the name and is concealed with the letters, so `\pi_1` still draws as two glyphs; the bare `pi_1` and `iota_1` are not drawn at all. It is also why those four rows are marked in the table that generates the chunked rules: every other row there must begin at the start of a word, and a word cannot start on a backslash.
 
 The forty-eight rules are **generated** from the name list in `lua/jwa/rocq_conceal/greek.lua` rather than written out, so a codepoint can only be got wrong in one place instead of forty-eight. Both Greek blocks run in the order above, which makes the codepoint the index - with one irregularity worth knowing before editing the list: U+03A2 is unassigned and U+03C2 is *final* sigma, the word-ending form, which is not what a mathematical sigma means. Both blocks therefore shift by one from sigma onward, and because they shift at the same index a single correction covers both.
 

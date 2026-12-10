@@ -6,8 +6,10 @@
 -- and U+03C2 is FINAL sigma, so both blocks shift by one from index 17, and
 -- they shift at the same index.
 --
--- Each name is an ordinary identifier between pattern.pre and pattern.post,
--- so `Nat.alpha` and `alpha_conv` stay as written.
+-- Each name is written with a backslash, `\alpha` and `\Alpha`; the bare
+-- word is left as written, so `alpha` stays free as an ordinary identifier.
+-- The trailing guard is pattern.post, so `\alpha'` keeps its prime and
+-- `\alpha_conv` and `\alpha.b` stay as written.
 
 local pattern = require("jwa.rocq_conceal.pattern")
 
@@ -28,8 +30,8 @@ for index, name in ipairs(NAMES) do
     offset = offset + 1
   end
   local capitalised = name:sub(1, 1):upper() .. name:sub(2)
-  table.insert(rows, { pattern.word(capitalised), CAPITAL_ALPHA + offset })
-  table.insert(rows, { pattern.word(name), SMALL_ALPHA + offset })
+  table.insert(rows, { pattern.backslash_identifier("\\" .. capitalised), CAPITAL_ALPHA + offset })
+  table.insert(rows, { pattern.backslash_identifier("\\" .. name), SMALL_ALPHA + offset })
 end
 
 return rows

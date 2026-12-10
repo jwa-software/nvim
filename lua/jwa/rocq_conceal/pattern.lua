@@ -89,4 +89,16 @@ function M.backslash_word(name)
   return M.literal(name) .. [[\>]]
 end
 
+-- A backslash name that stands for an identifier rather than an operator:
+-- the Greek letters and the Hebrew cardinals. Its trailing guard is
+-- pattern.post instead of a bare word end, so apostrophes after it are left
+-- standing - `\alpha'` is the letter with a prime - and `\alpha.b` stays as
+-- written like any qualified name.
+function M.backslash_identifier(name)
+  if not name:match("^\\[%w_]+$") then
+    error("rocq_conceal: not a backslash identifier: " .. name, 2)
+  end
+  return M.literal(name) .. M.post
+end
+
 return M

@@ -62,7 +62,8 @@
 --
 -- `syn case match` is in force, so none of the capitalised constants touch
 -- the bool constructors `true` and `false`, and the all-capital spellings are
--- rows of their own. The cardinals use U+2135-U+2138, the four Hebrew
+-- rows of their own. The cardinals are written with a backslash, `\Alef`
+-- to `\Dalet`, like the Greek letters, and use U+2135-U+2138, the four Hebrew
 -- LETTERLIKE SYMBOLS, not the Hebrew letters, which are bidi class R and would
 -- reorder the line around them.
 
@@ -97,10 +98,10 @@ local symbols = {
 local constants = {
   { pattern.word("Verum"), 0x22A4 },
   { pattern.word("Falsum"), 0x22A5 },
-  { pattern.word("Alef"), 0x2135 },
-  { pattern.word("Bet"), 0x2136 },
-  { pattern.word("Gimel"), 0x2137 },
-  { pattern.word("Dalet"), 0x2138 },
+  { pattern.backslash_identifier([[\Alef]]), 0x2135 },
+  { pattern.backslash_identifier([[\Bet]]), 0x2136 },
+  { pattern.backslash_identifier([[\Gimel]]), 0x2137 },
+  { pattern.backslash_identifier([[\Dalet]]), 0x2138 },
 }
 
 -- In this order. Where two rows could begin at the same column the one

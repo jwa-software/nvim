@@ -33,11 +33,11 @@
 --
 -- The product projections and the sum injections are here rather than among
 -- the Greek rows because each needs a second glyph for its subscript. They
--- cannot collide with the plain `pi` and `iota` rows: those rows' trailing
+-- cannot collide with the `\pi` and `\iota` rows: those rows' trailing
 -- guard refuses the `_` following them, the same way `Nat` steps aside for
--- its structures. The projections are spelled `\pi_1` and `\pi_2`, the
--- backslash concealed with the letters; the injections keep the bare
--- `iota_1`, `iota_2`.
+-- its structures. Like the Greek letters they are spelled with a backslash,
+-- `\pi_1`, `\pi_2`, `\iota_1`, `\iota_2`, the backslash concealed with the
+-- letter.
 --
 -- The algebraic structures draw a whole identifier as its carrier, operation
 -- and unit in round brackets, with a space after each comma, and the rows that
@@ -78,8 +78,8 @@ M.types = {
   set({ [[\\Pro]], "p" }, { 0x1D4B0, 0x209A }, BACKSLASH),
   set({ [[\\pi]], "_1" }, { 0x03C0, 0x2081 }, BACKSLASH),
   set({ [[\\pi]], "_2" }, { 0x03C0, 0x2082 }, BACKSLASH),
-  set({ "iota", "_1" }, { 0x03B9, 0x2081 }),
-  set({ "iota", "_2" }, { 0x03B9, 0x2082 }),
+  set({ [[\\iota]], "_1" }, { 0x03B9, 0x2081 }, BACKSLASH),
+  set({ [[\\iota]], "_2" }, { 0x03B9, 0x2082 }, BACKSLASH),
   set({ "Nat" }, { 0x2115 }),
   set({ "NatWithZer", "o" }, { 0x2115, 0x2080 }),
   set({ "Nat", "0" }, { 0x2115, 0x2080 }),
