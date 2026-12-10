@@ -75,10 +75,9 @@ M.types = {
   set({ "List", pattern.literal(".Plus") }, { 0x2112, 0x207A }),
   set({ [[\\List]] .. pattern.not_followed_by_word(".Plus") }, { 0x2112 }, BACKSLASH),
   set({ [[\\List]], pattern.literal(".Plus") }, { 0x2112, 0x207A }, BACKSLASH),
-  -- A setoid is double-struck S, LaTeX's \mathbb{S}; a decidable one carries
-  -- a superscript d, \mathbb{S}^{\mathrm{d}}. The pair works as List and
-  -- List.Plus do: the bare row steps aside for exactly `.Decidable`.
-  set({ "Setoid" .. pattern.not_followed_by_word(".Decidable") }, { 0x1D54A }),
+  -- A decidable setoid is double-struck S with a superscript d, LaTeX's
+  -- \mathbb{S}^{\mathrm{d}}. Only the whole name is drawn: `Setoid` alone,
+  -- `Setoid.T` and `Setoid.Decidables` stay as written.
   set({ "Setoid", pattern.literal(".Decidable") }, { 0x1D54A, 0x1D48 }),
   set({ "Empty" }, { 0x1D7D8 }),
   set({ "Unit" }, { 0x1D7D9 }),
