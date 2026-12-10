@@ -85,6 +85,7 @@ M.operators = {
   word([[\Conjunction]], 0x22C0),
   word([[\Disjunction]], 0x22C1),
   word([[\Negation]], 0x00AC),
+  word([[\neg]], 0x00AC),
   word([[\Sejunction]], 0x22BB),
   word([[\sej]], 0x22BB),
   word([[\veebar]], 0x22BB),
