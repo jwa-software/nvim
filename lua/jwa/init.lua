@@ -124,6 +124,13 @@ function M.setup()
     -- trail markers; `NonText` covers extends/precedes (and the empty-line
     -- `~` markers).
     local function apply_dim_whitespace()
+        -- The typewriter scheme (lua/jwa/typewriter/) picks its own guide
+        -- colour, mixed from its ink and its paper. WHITESPACE_FG_LIGHT is
+        -- a grey for stock light schemes and lands on that scheme's comment
+        -- colour.
+        if vim.g.colors_name == "typewriter" then
+            return
+        end
         local fg = vim.o.background == "dark" and WHITESPACE_FG_DARK or WHITESPACE_FG_LIGHT
         vim.api.nvim_set_hl(0, "Whitespace", { fg = fg })
         vim.api.nvim_set_hl(0, "NonText", { fg = fg })

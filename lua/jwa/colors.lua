@@ -462,9 +462,15 @@ local function apply_overrides()
 	-- and the scheme's own colours show. Only the background is repainted
 	-- either way, from whichever of the two values fits.
 	if vim.o.background ~= "dark" then
-		vim.cmd.highlight("Normal guibg=" .. palette.light_background)
-		vim.cmd.highlight("Visual guibg=" .. palette.light_visual_bg)
-		vim.cmd.highlight("Comment guifg=" .. palette.light_comment_fg)
+		-- The three repaints below exist to tame a stock light scheme. Our
+		-- own light scheme (lua/jwa/typewriter/) chooses its page, its
+		-- selection and its comment grey itself, and each of these would
+		-- overwrite one of them.
+		if vim.g.colors_name ~= "typewriter" then
+			vim.cmd.highlight("Normal guibg=" .. palette.light_background)
+			vim.cmd.highlight("Visual guibg=" .. palette.light_visual_bg)
+			vim.cmd.highlight("Comment guifg=" .. palette.light_comment_fg)
+		end
 		return
 	end
 	vim.cmd.highlight("Normal guibg=" .. palette.kitty_background)
