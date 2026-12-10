@@ -231,9 +231,48 @@ The **backslash words** are operators spelled as words: the set operations `\uni
 
 `\product` and `\coproduct` are drawn as the **plain** multiplication sign and the plain plus: between two operands the ordinary signs are what a product and a sum are written with. `\Product` and `\Coproduct`, capitalised, are separate names and are the ones drawn as the big product and coproduct signs; matching is case-sensitive, which is what keeps each apart from its lower-case neighbour.
 
+**LaTeX's miscellaneous symbols and binary operators** are drawn under their LaTeX names, as backslash words with the same guards. `\emptyset` and `\varnothing` are two drawings of the empty set in LaTeX and one codepoint in Unicode, so both show `U+2205`; `\surd` is the radical `\sqrt` draws. `\iiiint` is left out: its glyph is wider than a cell. The ones that are ordinary text characters - eth, the dotless i and j, h with stroke, the low ellipsis, the prime, the bullet, the multiplication and division signs and plus-minus - come from the terminal font like any other text and are not routed.
+
+| Write | Drawn as | Codepoint |
+|:---|:---|:---|
+| `\infty` | infinity | U+221E |
+| `\nabla` | nabla | U+2207 |
+| `\partial` | partial differential | U+2202 |
+| `\eth` | eth | U+00F0 |
+| `\clubsuit` `\diamondsuit` `\heartsuit` `\spadesuit` | card suits | U+2663 U+2662 U+2661 U+2660 |
+| `\cdots` `\vdots` `\ldots` `\ddots` | ellipses: midline, vertical, low, diagonal | U+22EF U+22EE U+2026 U+22F1 |
+| `\Im` `\Re` | black-letter I and R | U+2111 U+211C |
+| `\forall` `\exists` `\nexists` | quantifiers | U+2200 U+2203 U+2204 |
+| `\emptyset` `\varnothing` | empty set | U+2205 |
+| `\imath` `\jmath` | dotless i and j | U+0131 U+0237 |
+| `\ell` | script small l | U+2113 |
+| `\iint` `\iiint` | double and triple integral | U+222C U+222D |
+| `\sharp` `\flat` `\natural` | music signs | U+266F U+266D U+266E |
+| `\Bbbk` | double-struck k | U+1D55C |
+| `\bigstar` | black star | U+2605 |
+| `\diagup` `\diagdown` | diagonals | U+2571 U+2572 |
+| `\Diamond` `\lozenge` `\blacklozenge` | diamond, lozenge, black lozenge | U+25C7 U+25CA U+29EB |
+| `\Finv` `\Game` | turned F, turned sans-serif G | U+2132 U+2141 |
+| `\hbar` `\hslash` | h-bar, h with stroke | U+210F U+0127 |
+| `\mho` | inverted ohm | U+2127 |
+| `\prime` `\backprime` | prime, reversed prime | U+2032 U+2035 |
+| `\square` `\blacksquare` | white and black square | U+25A1 U+25A0 |
+| `\surd` | the radical | U+221A |
+| `\wp` | Weierstrass p | U+2118 |
+| `\angle` `\measuredangle` `\sphericalangle` | angles | U+2220 U+2221 U+2222 |
+| `\complement` | complement | U+2201 |
+| `\triangle` `\vartriangle` `\triangledown` | white triangles: up, small up, small down | U+25B3 U+25B5 U+25BF |
+| `\blacktriangle` `\blacktriangledown` | small black triangles | U+25B4 U+25BE |
+| `\circledS` | circled S | U+24C8 |
+| `\ast` `\star` | asterisk operator, star operator | U+2217 U+22C6 |
+| `\cdot` `\circ` `\bullet` | dot, ring and bullet operators | U+22C5 U+2218 U+2219 |
+| `\bigcirc` `\diamond` | large circle, diamond operator | U+25EF U+22C4 |
+| `\times` `\div` | multiplication and division signs | U+00D7 U+00F7 |
+| `\pm` `\mp` | plus-minus, minus-plus | U+00B1 U+2213 |
+
 The **junctions** follow the same pattern. `\conj` and `\disj` are drawn with the binary signs `/\` and `\/` already use, so both spellings of a conjunction look alike. `\Conjunction` and `\Disjunction` are drawn with the **n-ary** signs, U+22C0 and U+22C1.
 
-The **arrows** - `\cond` the rightwards arrow U+2192, `\iff` the left-right arrow U+2194, `\mapsto` the long maps-to U+27FC - are each drawn across **two cells**. The arrow font draws a horizontal arrow about two columns wide: in one cell the terminal shrinks it until it no longer reads, and given the space written after the word it runs into the next operand. So the arrow covers all of the word but its last letter, and that letter is drawn as a space, which gives the arrow a second cell of its own and leaves the source's space as a gap. The words are listed whole in one table in `after/syntax/coq.vim`, `s:wide`, and a small function makes the two pieces; the pieces carry the word's own boundaries, so `\iff` never claims part of a `\if`, nor the other way round. The ASCII spellings draw the same glyphs the same way: `->` as `\cond`, `<->` as `\iff`, `|->` as `\mapsto`; `<-` is the leftwards arrow, so `rewrite <- H` reads `rewrite ← H` on screen, and `<-|` the long maps-from sign, the mirror of `|->`; `=>` and `<=>` are the double arrows, `=>` being the one in a `match` branch and in `fun x => ...`. The arrow takes two cells and a three-character spelling leaves one blank cell after it. Each carries guards so it is never drawn half: `->` stays out of `<->`, `|->`, `-->` and `->>`, `<->` out of `<-->`, and `|->` refuses a preceding bar, so `||->` stays ASCII. `<-`, `<->` and `<-|` start on the same `<`, so `<-` refuses a following `>`, `|` or `-`. `=>` refuses a preceding `=`, `<` or `>` and a following `>`, keeping it out of `==>`, `<=>`, `>=>` and `=>>`; `<=>` refuses a `<` before and a `>` after. In the syntax file these rows are written in plain text - `s:WideOp('->', 0x2192, {'not_preceded_by': '-<|=', 'not_followed_by': '>'})` - and helper functions build the patterns.
+The **arrows** - `\cond` the rightwards arrow U+2192, `\iff` the left-right arrow U+2194, `\mapsto` the long maps-to U+27FC - are each drawn across **two cells**. The arrow font draws a horizontal arrow about two columns wide: in one cell the terminal shrinks it until it no longer reads, and given the space written after the word it runs into the next operand. So the arrow covers all of the word but its last letter, and that letter is drawn as a space, which gives the arrow a second cell of its own and leaves the source's space as a gap. The words are listed whole in one table in `after/syntax/coq.vim`, `s:wide`, and a small function makes the two pieces; the pieces carry the word's own boundaries, so `\iff` never claims part of a `\if`, nor the other way round. The ASCII spellings draw the same glyphs the same way: `->` as `\cond`, `<->` as `\iff`, `|->` as `\mapsto`; `<-` is the leftwards arrow, so `rewrite <- H` shows a leftwards arrow on screen, and `<-|` the long maps-from sign, the mirror of `|->`; `=>` and `<=>` are the double arrows, `=>` being the one in a `match` branch and in `fun x => ...`. The arrow takes two cells and a three-character spelling leaves one blank cell after it. Each carries guards so it is never drawn half: `->` stays out of `<->`, `|->`, `-->` and `->>`, `<->` out of `<-->`, and `|->` refuses a preceding bar, so `||->` stays ASCII. `<-`, `<->` and `<-|` start on the same `<`, so `<-` refuses a following `>`, `|` or `-`. `=>` refuses a preceding `=`, `<` or `>` and a following `>`, keeping it out of `==>`, `<=>`, `>=>` and `=>>`; `<=>` refuses a `<` before and a `>` after. In the syntax file these rows are written in plain text - `s:WideOp('->', 0x2192, {'not_preceded_by': '-<|=', 'not_followed_by': '>'})` - and helper functions build the patterns.
 
 > [!NOTE]
 > A concealed `a \coproduct b` looks exactly like an `a + b` the source really wrote. The cursor line in insert mode, or `:RocqUnconceal`, shows which it is.

@@ -451,6 +451,91 @@ let s:ops = [
       \ [s:pre . 'Dalet' . s:post, 0x2138],
       \ ]
 
+" LaTeX's miscellaneous symbols and binary operators, under their LaTeX
+" names. Each is a backslash word like the ones above and gets the same
+" treatment: the backslash is its leading guard and the end of the word its
+" trailing one, so `\infty` is
+" never part of `\in`, `\triangle` never part of `\triangledown`.
+"
+" `\emptyset` and `\varnothing` are two drawings of the empty set in LaTeX
+" and one codepoint in Unicode, U+2205. `\surd` is the radical `\sqrt` draws.
+" `\iiiint` is absent: its glyph is wider than a cell.
+function! s:BackslashWord(word, code) abort
+  if a:word !~# '^\\\a\+$'
+    throw 'after/syntax/coq.vim: not a backslash word: ' . a:word
+  endif
+  return [s:Literal(a:word) . '\>', a:code]
+endfunction
+
+call extend(s:ops, [
+      \ s:BackslashWord('\infty',             0x221E),
+      \ s:BackslashWord('\nabla',             0x2207),
+      \ s:BackslashWord('\partial',           0x2202),
+      \ s:BackslashWord('\eth',               0x00F0),
+      \ s:BackslashWord('\clubsuit',          0x2663),
+      \ s:BackslashWord('\diamondsuit',       0x2662),
+      \ s:BackslashWord('\heartsuit',         0x2661),
+      \ s:BackslashWord('\spadesuit',         0x2660),
+      \ s:BackslashWord('\cdots',             0x22EF),
+      \ s:BackslashWord('\vdots',             0x22EE),
+      \ s:BackslashWord('\ldots',             0x2026),
+      \ s:BackslashWord('\ddots',             0x22F1),
+      \ s:BackslashWord('\Im',                0x2111),
+      \ s:BackslashWord('\Re',                0x211C),
+      \ s:BackslashWord('\forall',            0x2200),
+      \ s:BackslashWord('\exists',            0x2203),
+      \ s:BackslashWord('\nexists',           0x2204),
+      \ s:BackslashWord('\emptyset',          0x2205),
+      \ s:BackslashWord('\varnothing',        0x2205),
+      \ s:BackslashWord('\imath',             0x0131),
+      \ s:BackslashWord('\jmath',             0x0237),
+      \ s:BackslashWord('\ell',               0x2113),
+      \ s:BackslashWord('\iiint',             0x222D),
+      \ s:BackslashWord('\iint',              0x222C),
+      \ s:BackslashWord('\sharp',             0x266F),
+      \ s:BackslashWord('\flat',              0x266D),
+      \ s:BackslashWord('\natural',           0x266E),
+      \ s:BackslashWord('\Bbbk',              0x1D55C),
+      \ s:BackslashWord('\bigstar',           0x2605),
+      \ s:BackslashWord('\diagdown',          0x2572),
+      \ s:BackslashWord('\diagup',            0x2571),
+      \ s:BackslashWord('\Diamond',           0x25C7),
+      \ s:BackslashWord('\Finv',              0x2132),
+      \ s:BackslashWord('\Game',              0x2141),
+      \ s:BackslashWord('\hbar',              0x210F),
+      \ s:BackslashWord('\hslash',            0x0127),
+      \ s:BackslashWord('\lozenge',           0x25CA),
+      \ s:BackslashWord('\mho',               0x2127),
+      \ s:BackslashWord('\prime',             0x2032),
+      \ s:BackslashWord('\square',            0x25A1),
+      \ s:BackslashWord('\surd',              0x221A),
+      \ s:BackslashWord('\wp',                0x2118),
+      \ s:BackslashWord('\angle',             0x2220),
+      \ s:BackslashWord('\measuredangle',     0x2221),
+      \ s:BackslashWord('\sphericalangle',    0x2222),
+      \ s:BackslashWord('\complement',        0x2201),
+      \ s:BackslashWord('\triangledown',      0x25BF),
+      \ s:BackslashWord('\triangle',          0x25B3),
+      \ s:BackslashWord('\vartriangle',       0x25B5),
+      \ s:BackslashWord('\blacklozenge',      0x29EB),
+      \ s:BackslashWord('\blacksquare',       0x25A0),
+      \ s:BackslashWord('\blacktriangle',     0x25B4),
+      \ s:BackslashWord('\blacktriangledown', 0x25BE),
+      \ s:BackslashWord('\backprime',         0x2035),
+      \ s:BackslashWord('\circledS',          0x24C8),
+      \ s:BackslashWord('\ast',               0x2217),
+      \ s:BackslashWord('\star',              0x22C6),
+      \ s:BackslashWord('\cdot',              0x22C5),
+      \ s:BackslashWord('\circ',              0x2218),
+      \ s:BackslashWord('\bullet',            0x2219),
+      \ s:BackslashWord('\bigcirc',           0x25EF),
+      \ s:BackslashWord('\diamond',           0x22C4),
+      \ s:BackslashWord('\times',             0x00D7),
+      \ s:BackslashWord('\div',               0x00F7),
+      \ s:BackslashWord('\pm',                0x00B1),
+      \ s:BackslashWord('\mp',                0x2213),
+      \ ])
+
 " The 24 Greek letters in both cases, generated rather than listed so a
 " codepoint can only be got wrong in one place instead of forty-eight. Both
 " blocks run in the order below, which makes the codepoint the index - with
