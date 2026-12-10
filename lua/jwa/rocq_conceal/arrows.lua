@@ -21,15 +21,18 @@
 --   `|->`  refuses a preceding bar, so `||->` stays entirely ASCII
 --   `<-`   shares its `<` with `<->` and `<-|` and leaves them to their rows
 --   `=>`   stays out of `==>`, `<=>`, `>=>` and `=>>`
+--   `-/>`  stays out of `--/>` and `-/>>`; `-/-` differs in its third
+--          character and is its own row in operators.lua
 --
 -- `<=` is NOT an arrow: in Rocq it is less-than-or-equal, and it is left as
--- written. `-->`, `<--` and `-/>` are not drawn either.
+-- written. `-->` and `<--` are not drawn either.
 --
 -- The ASCII arrows draw the same glyphs as their backslash words: `->` as
 -- `\cond`, `<->` as `\iff` and `\Biconditional`, `|->` as `\mapsto`. `<-` is the leftwards arrow,
 -- as in `rewrite <- H`, and `<-|` the long maps-from sign, the mirror of
 -- `|->`. `=>` and `<=>` are the double arrows: `=>` the one in a `match`
--- branch and in `fun x => ...`.
+-- branch and in `fun x => ...`. `-/>` is the struck-out arrow, as
+-- `\Abjunction`.
 
 local pattern = require("jwa.rocq_conceal.pattern")
 
@@ -71,8 +74,8 @@ return {
   word([[\mapsto]], 0x27FC),
   word([[\Biconditional]], 0x2194),
   word([[\Conditional]], 0x2192),
-  -- The abjunction, "does not imply", is the struck-out arrow; its ASCII
-  -- spelling `-/>` is recoloured but not drawn (coqtail.lua).
+  -- The abjunction, "does not imply", is the struck-out arrow, as is its
+  -- ASCII spelling `-/>` below.
   word([[\Abjunction]], 0x219B),
 
   -- LaTeX's arrows under their LaTeX names. The long ones (`\longrightarrow`
@@ -131,4 +134,5 @@ return {
   operator("<-|", 0x27FB, { not_preceded_by = "<" }),
   operator("=>", 0x21D2, { not_preceded_by = "=<>", not_followed_by = ">" }),
   operator("<=>", 0x21D4, { not_preceded_by = "<", not_followed_by = ">" }),
+  operator("-/>", 0x219B, { not_preceded_by = "-<", not_followed_by = ">" }),
 }

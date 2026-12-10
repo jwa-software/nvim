@@ -68,6 +68,7 @@ function M.apply()
   local emitter = emit.new(CONTAINMENT)
 
   coqtail.module_name()
+  coqtail.not_implies()
 
   each(sets.types, function(s) emitter:set(s) end)
   each(sets.structures, function(s) emitter:set(s) end)

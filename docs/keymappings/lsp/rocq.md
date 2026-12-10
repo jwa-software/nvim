@@ -207,6 +207,7 @@ Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter
 | `<-\|` | long maps from | U+27FB |
 | `=>` | rightwards double arrow | U+21D2 |
 | `<=>` | left-right double arrow | U+21D4 |
+| `-/>` | rightwards arrow with stroke, as `\Abjunction` | U+219B |
 | `\precedes` | precedes | U+227A |
 | `\succeeds` | succeeds | U+227B |
 | `\precedes_or_equal_to` | precedes or equal to | U+2AAF |
@@ -333,7 +334,7 @@ The **membership relations** are infix, `x \in s`, so each symbol is drawn where
 
 **The bracket halves are deliberately absent.** `{|`, `|}`, `[|`, `|]`, `(|` and `|)` were drawn as white brackets for part of 2026-09-17 and taken back out. A record literal is punctuation the eye skips over; replacing both of its halves shifted every field one column and left the line saying no more than before.
 
-**These ASCII arrows are drawn**: `->`, `<->`, `|->`, `<-`, `<-|`, `=>` and `<=>` (above). `-->`, `<--` and `-/>` are not, and neither are `<=` - which in Rocq is less-than-or-equal, not an arrow - `>=` and `:=`. `-/-` is the near miss worth naming: it shares its first character with the arrow, but it is a slash bar rather than an arrow and the two differ in the second character. `fun` is drawn here as it is in OCaml, see [ocaml](ocaml.md), and `:=` is the interesting absence - it is explained at the end of this section.
+**These ASCII arrows are drawn**: `->`, `<->`, `|->`, `<-`, `<-|`, `=>`, `<=>` and `-/>` (above). `-->` and `<--` are not, and neither are `<=` - which in Rocq is less-than-or-equal, not an arrow - `>=` and `:=`. `-/-` is the near miss worth naming: it shares its first two characters with `-/>`, but it is a slash bar rather than an arrow and the two differ in the third character, so each has its own row. `fun` is drawn here as it is in OCaml, see [ocaml](ocaml.md), and `:=` is the interesting absence - it is explained at the end of this section.
 
 **Where two rules overlap, the longer one wins**, which matters twice in the table as it now stands: `||-` is one forces sign rather than a bar followed by a right tack, and `_\/_` is one exclusive-or rather than an underscore, a disjunction and another underscore. That falls out of the scan running left to right - it reaches the first character of the longer rule, matches the longest thing available there and consumes all of it - but `|-` and `\/` each also carry a lookbehind refusing the character that precedes them in the longer form, so the outcome depends on neither the order of the table nor on anything a later rule might do.
 
@@ -531,7 +532,7 @@ Dropping the matchgroup costs the single colon its `coqVernacPunctuation` colour
 
 The second correction is `-/>`. Coqtail matches its operators with one long alternation of single and double characters (`syntax/coq.vim:75`), and `-/>` is in none of its branches - so the three characters came out as **three runs**: `-` and `>` each matched their own branch as `coqKwd`, and the slash between them matched nothing and fell through to whatever region enclosed it. One operator, split down the middle in two colours.
 
-A single match over the whole spelling replaces all three, and it wins the column for the ordinary reason: match against match is settled by definition order, and an `after/syntax` file is sourced last. It is linked to **`Type`**, because `a -/> b` is the proposition that `a` does not imply `b` and so reads as a constructor of propositions rather than as punctuation. The link is a `default` one, so naming the group elsewhere overrides it without editing this file.
+A single match over the whole spelling replaces all three, and it wins the column for the ordinary reason: match against match is settled by definition order, and an `after/syntax` file is sourced last. It is linked to **`Type`**, because `a -/> b` is the proposition that `a` does not imply `b` and so reads as a constructor of propositions rather than as punctuation. The link is a `default` one, so naming the group elsewhere overrides it without editing this file. Since `-/>` is itself drawn as the struck-out arrow, this match is defined **before** the conceal rules, so the arrow wins the column; the colour shows only where the arrow's guards refuse the spelling, as in `--/>`.
 
 The fourth correction is a dot that belongs to a **notation** rather than to the end of a sentence. `Notation "'fun' x '.' y"` is legal Rocq - a file using it compiles - and it puts a spaced dot in the middle of a term. Every Coqtail region ends on `\.\_s`, a dot followed by whitespace, so the region closed right there: the rest of the term fell out to the top level, where anything unrecognised is `coqError`, and the remainder of the definition was drawn on a red background with the arrow's colour gone.
 

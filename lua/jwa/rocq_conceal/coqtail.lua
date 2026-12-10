@@ -70,7 +70,12 @@ end
 -- `Type` because this is a type-level operator: `a -/> b` is the proposition
 -- that a does not imply b. The link is a `default` one, so naming the group
 -- again elsewhere overrides it.
-local function not_implies()
+--
+-- Called BEFORE the conceal rules, like module_name(): arrows.lua draws
+-- `-/>` as the struck-out arrow from the same column, and the later
+-- definition wins it. This match colours only the spellings the arrow's
+-- guards refuse, such as `--/>`.
+function M.not_implies()
   vim.cmd([[syntax match rocqNotImplies "-/>" containedin=ALL]])
   vim.cmd([[highlight default link rocqNotImplies Type]])
 end
@@ -178,7 +183,6 @@ end
 -- After the conceal rules, in this order.
 function M.corrections()
   record_field()
-  not_implies()
   modules()
   notation_dot()
   sentence_ends()
