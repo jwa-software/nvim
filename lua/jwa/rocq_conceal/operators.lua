@@ -95,12 +95,8 @@ local symbols = {
 }
 
 local constants = {
-  { pattern.word("True"), 0x22A4 },
   { pattern.word("Verum"), 0x22A4 },
-  { pattern.word("VERUM"), 0x22A4 },
-  { pattern.word("False"), 0x22A5 },
   { pattern.word("Falsum"), 0x22A5 },
-  { pattern.word("FALSUM"), 0x22A5 },
   { pattern.word("Alef"), 0x2135 },
   { pattern.word("Bet"), 0x2136 },
   { pattern.word("Gimel"), 0x2137 },

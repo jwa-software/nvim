@@ -232,8 +232,8 @@ Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter
 | `\ket` | right angle bracket | U+27E9 |
 | `\because` | because | U+2235 |
 | `\therefore` | therefore | U+2234 |
-| `True`, `Verum`, `VERUM` | verum / top | U+22A4 |
-| `False`, `Falsum`, `FALSUM` | falsum / bottom | U+22A5 |
+| `Verum` | verum / top | U+22A4 |
+| `Falsum` | falsum / bottom | U+22A5 |
 | `Alef` | alef | U+2135 |
 | `Bet` | bet | U+2136 |
 | `Gimel` | gimel | U+2137 |
@@ -365,11 +365,11 @@ The **arrows** are the exception: whole arrow blocks go to **Iosevka Nerd Font M
 
 Size is a separate question from coverage, and worth measuring rather than eyeballing: at the same point size, different families draw the same symbol at noticeably different heights relative to their own capitals. Rendering each candidate's glyph and comparing its ink height against the terminal font's `A` is enough to rank them.
 
-Each of the two constants has **several accepted spellings**, for developments that name them differently: `True`, `Verum` and `VERUM` all become the top symbol, and `False`, `Falsum` and `FALSUM` all become the bottom one. They are ordinary extra rows, not a different kind of rule.
+The two constants are drawn under **one spelling each**, `Verum` and `Falsum`, plus their backslash names `\top`, `\Verum`, `\bot` and `\Falsum` (in the table of LaTeX's miscellaneous symbols above). The standard library's `True` and `False` are *not* drawn, so a development that uses them shows the words.
 
-All of them are matched **case-sensitively**, and the all-capital pair are listed separately for that reason rather than out of clumsiness. Case sensitivity is what keeps the `bool` constructors `true` and `false` untouched; relaxing it for `VERUM` would take `TRUE`, `tRue` and every other spelling with it. `TRUE` and `FALSE` are therefore *not* drawn, and neither is an identifier that merely contains one of the words - `True_is_true`, `Falsums` and `VERUMS` are each one word to Vim and are left alone.
+Both are matched **case-sensitively**: `verum`, `VERUM`, `falsum` and `FALSUM` are not drawn, and neither is an identifier that merely contains one of the words - `Verum_intro`, `Falsums` and `Verums` are each one word to Vim and are left alone.
 
-They are also left alone inside a **qualified name**: `a.True.b` and `Nat.False` stay as written, because a component of a dotted path is a reference to something in a module rather than the constant itself. A sentence-ending dot is a different thing and still works - `Lemma l : True.` is drawn with the symbol. The two cases are told apart by what follows the dot, since Rocq itself does the same: a `.` before whitespace or end of line ends a sentence, a `.` before an identifier character separates a qualifier. The type and number-set names are the one **exception** and are drawn even with a qualifier after them, for the reason given [below](#number-sets).
+They are also left alone inside a **qualified name**: `a.Verum.b` and `Nat.Falsum` stay as written, because a component of a dotted path is a reference to something in a module rather than the constant itself. A sentence-ending dot is a different thing and still works - `Lemma l : Verum.` is drawn with the symbol. The two cases are told apart by what follows the dot, since Rocq itself does the same: a `.` before whitespace or end of line ends a sentence, a `.` before an identifier character separates a qualifier. The type and number-set names are the one **exception** and are drawn even with a qualifier after them, for the reason given [below](#number-sets).
 
 A **module or section name** is drawn like any other occurrence: `Module Nat.` and its closing `End Nat.` both show the symbol, as do `Section Integer.`, `Import List.`, `Export Nat.` and `Require Import Real.`, reading as the type's own module. The one exception is the command word in `Module Type T.`, where `Type` belongs to the command rather than naming the sort, and it is refused after `Module`.
 
@@ -391,9 +391,9 @@ Type and number-set names are drawn as a letter of their own, with superscripts 
 
 `List` is a **type constructor** rather than a type, and only the constructor is drawn: `List Nat` reads as the script L followed by `Nat`'s own symbol, with the argument left standing beside it as written. Drawing the parameter inside brackets was tried on 2026-09-17 and dropped - a literal `A` there is not the real argument, and following the real one is not reachable, since the closing bracket would need a source character *after* the argument to hang on and the word offers only its own four.
 
-These names, and the structures below, are the **one group drawn with a qualifier after them**: `Nat.add` and `NatWithZero.add` are drawn, where `alpha.b` and `True.b` are not. The reason is that Rocq's convention puts the operations on a type in a module of the same name - `Module Nat.` holds `Nat.add` - so the word before the dot *is* the type, and hiding it there would hide the type in exactly the position where a proof mentions it most. `alpha.b` has the same shape and not the same meaning: there `alpha` names a module that merely happens to be spelled like a letter.
+These names, and the structures below, are the **one group drawn with a qualifier after them**: `Nat.add` and `NatWithZero.add` are drawn, where `alpha.b` and `Verum.b` are not. The reason is that Rocq's convention puts the operations on a type in a module of the same name - `Module Nat.` holds `Nat.add` - so the word before the dot *is* the type, and hiding it there would hide the type in exactly the position where a proof mentions it most. `alpha.b` has the same shape and not the same meaning: there `alpha` names a module that merely happens to be spelled like a letter.
 
-A leading dot is still refused for all of them, so the right-hand side of a path is left alone - `M.Nat` and `Coq.Init.Logic.True` stay as written.
+A leading dot is still refused for all of them, so the right-hand side of a path is left alone - `M.Nat` and `Core.Deduction.Verum` stay as written.
 
 ### Algebraic structures
 
@@ -453,7 +453,7 @@ Substring collisions need no special handling, which is worth stating because it
 
 ### Primed names
 
-A name followed only by apostrophes **is** drawn, as the symbol plus the apostrophes: `beta'` becomes the small letter with a prime after it, `alpha''` with two, and `True'` likewise. The convention that `x'` is "another `x`" survives the substitution, which is the point.
+A name followed only by apostrophes **is** drawn, as the symbol plus the apostrophes: `beta'` becomes the small letter with a prime after it, `alpha''` with two, and `Verum'` likewise. The convention that `x'` is "another `x`" survives the substitution, which is the point.
 
 The apostrophes have to end the identifier. `beta'x` is left as written, because a name like that is its own thing rather than a derived `beta`, and reading it as a primed beta would be wrong. Everything else that merely *contains* a name is left alone for the same reason: `beta_conv`, `beta1`, `betax` and `alphabet` are all untouched.
 
@@ -476,7 +476,7 @@ alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu
 nu xi omicron pi rho sigma tau upsilon phi chi psi omega
 ```
 
-They carry the same qualified-name guard as `True` and `False`, for the same reason - `M.alpha` and `Setoid.gamma` stay as written - and the same **primed-name** rule described below.
+They carry the same qualified-name guard as `Verum` and `Falsum`, for the same reason - `M.alpha` and `Setoid.gamma` stay as written - and the same **primed-name** rule described below.
 
 The product projections `\pi_1`, `\pi_2` and the sum injections `iota_1`, `iota_2` are drawn as their Greek letter with a subscript, and they are listed in the main table rather than here because a second glyph makes them chunked rules rather than generated ones. The plain `pi` and `iota` rows cannot fire inside them: the underscore that follows is an identifier character and the trailing guard refuses it, which is the same way `Nat` steps aside for `Nat_add_semigroup`. That guard is also what leaves `\pi_3`, `\pi_10`, `\pi_1_snd` and `iota_1x` entirely alone - only the exact names are drawn.
 
@@ -500,7 +500,7 @@ You rarely need either, because the line you are working on un-conceals itself. 
 The rules live in `lua/jwa/rocq_conceal/`, one module per table of data - `words.lua`, `operators.lua`, `latex.lua`, `greek.lua`, `sets.lua`, `arrows.lua`, `nat_fast.lua` - with `pattern.lua` building the Vim patterns, `emit.lua` turning rows into syntax items and `coqtail.lua` holding the corrections below. `after/syntax/coq.lua` and the two panel files only call `apply()`. The rules are still Vim syntax items, because Neovim has no Lua interface for defining them; the modules write the patterns in Lua long strings, so a backslash is written once. There are **two** kinds of item, and which one a new substitution belongs in is not a style choice - it decides whether the rule works at all:
 
 - **Word-shaped** substitutions (`forall`, `exists`) are declared with `:syn keyword`. They have to be, because Coqtail declares `forall` as a keyword too, and in Vim a keyword outranks a match no matter which was defined last. Only another keyword can override it.
-- **Everything else** is declared with `:syn match`. That covers the operators, which are not words at all, and also `True` and `False`, which are words but need a **guard** a keyword cannot carry: unlike the reserved quantifiers they are ordinary identifiers, so they appear inside qualified names, and a bare keyword drew `a.True.b` as `a.verum.b`. Match-against-match is settled by definition order, and an `after/syntax` file is sourced after the syntax file it augments, so ours wins.
+- **Everything else** is declared with `:syn match`. That covers the operators, which are not words at all, and also `Verum` and `Falsum`, which are words but need a **guard** a keyword cannot carry: unlike the reserved quantifiers they are ordinary identifiers, so they appear inside qualified names, and a bare keyword would draw `a.Verum.b` with the symbol in the middle. Match-against-match is settled by definition order, and an `after/syntax` file is sourced after the syntax file it augments, so ours wins.
 
 Every rule in both tables carries `containedin=ALL`, and that is load-bearing rather than decorative. Coqtail wraps almost every interesting position in a region with an explicit `contains=` list, and a region only ever matches the items that list names; without `containedin=ALL` the rules are created, appear in `:syntax list`, and never fire. That is exactly what the first version of this file did between 2026-09-12 and 2026-09-13: it concealed nothing.
 

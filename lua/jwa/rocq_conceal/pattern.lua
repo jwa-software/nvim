@@ -10,13 +10,13 @@ local M = {}
 -- the reserved quantifiers in words.lua, turn up inside qualified names.
 --
 --   pre      not preceded by a dot. A LEADING dot can only be a qualifier
---            separator, so this alone kills `a.True.b` and `Nat.True`.
+--            separator, so this alone kills `a.Verum.b` and `Nat.Verum`.
 --   post     after the name allow apostrophes, then refuse an identifier
 --            character or a dot that starts one. That draws three lines at
 --            once: `beta'` is drawn and `beta'x` is not; `beta_conv` and
 --            `betax` are not; and a TRAILING dot stays ambiguous as it is in
 --            Rocq, where `.` before whitespace ends a sentence - so
---            `Lemma l : True.` is drawn - while `.` before an identifier
+--            `Lemma l : Verum.` is drawn - while `.` before an identifier
 --            character separates a qualifier and is not.
 --   setpost  the same, minus the qualifier half. It is used by the type and
 --            number-set names in sets.lua and by nothing else, because there
