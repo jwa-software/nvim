@@ -300,6 +300,11 @@ The **backslash words** are operators spelled as words: the set operations `\uni
 | `\bigcirc` `\diamond` | large circle, diamond operator | U+25EF U+22C4 |
 | `\times` `\div` | multiplication and division signs | U+00D7 U+00F7 |
 | `\pm` `\mp` | plus-minus, minus-plus | U+00B1 U+2213 |
+| `\sum` `\prod` `\coprod` | n-ary sum, product, coproduct (the last two as `\Product`, `\Coproduct`) | U+2211 U+220F U+2210 |
+| `\int` `\oint` | integral, contour integral | U+222B U+222E |
+| `\bigcap` `\bigcup` `\biguplus` `\bigsqcup` | n-ary intersection, union, multiset union, square union | U+22C2 U+22C3 U+2A04 U+2A06 |
+| `\bigoplus` `\bigotimes` `\bigodot` | n-ary circled plus, times, dot | U+2A01 U+2A02 U+2A00 |
+| `\bigvee` `\bigwedge` | n-ary or, and (as `\Disjunction`, `\Conjunction`) | U+22C1 U+22C0 |
 
 The **junctions** follow the same pattern. `\conj` and `\disj` are drawn with the binary signs `/\` and `\/` already use, so both spellings of a conjunction look alike. `\Conjunction` and `\Disjunction` are drawn with the **n-ary** signs, U+22C0 and U+22C1.
 

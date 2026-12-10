@@ -141,7 +141,9 @@ M.operators = {
 --
 -- `\emptyset` and `\varnothing` are two drawings of the empty set in LaTeX
 -- and one codepoint in Unicode, U+2205. `\surd` is the radical `\sqrt` draws.
--- `\iiiint` is absent: its glyph is wider than a cell.
+-- `\iiiint` is absent: its glyph is wider than a cell. The big operators
+-- `\prod`, `\coprod`, `\bigvee` and `\bigwedge` draw the same signs as
+-- `\Product`, `\Coproduct`, `\Disjunction` and `\Conjunction`.
 M.symbols = {
   word([[\infty]], 0x221E),
   word([[\nabla]], 0x2207),
@@ -209,6 +211,20 @@ M.symbols = {
   word([[\div]], 0x00F7),
   word([[\pm]], 0x00B1),
   word([[\mp]], 0x2213),
+  word([[\sum]], 0x2211),
+  word([[\prod]], 0x220F),
+  word([[\coprod]], 0x2210),
+  word([[\int]], 0x222B),
+  word([[\oint]], 0x222E),
+  word([[\biguplus]], 0x2A04),
+  word([[\bigcap]], 0x22C2),
+  word([[\bigcup]], 0x22C3),
+  word([[\bigoplus]], 0x2A01),
+  word([[\bigotimes]], 0x2A02),
+  word([[\bigodot]], 0x2A00),
+  word([[\bigvee]], 0x22C1),
+  word([[\bigwedge]], 0x22C0),
+  word([[\bigsqcup]], 0x2A06),
 }
 
 return M
