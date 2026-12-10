@@ -26,7 +26,7 @@
 -- written. `-->`, `<--` and `-/>` are not drawn either.
 --
 -- The ASCII arrows draw the same glyphs as their backslash words: `->` as
--- `\cond`, `<->` as `\iff`, `|->` as `\mapsto`. `<-` is the leftwards arrow,
+-- `\cond`, `<->` as `\iff` and `\Biconditional`, `|->` as `\mapsto`. `<-` is the leftwards arrow,
 -- as in `rewrite <- H`, and `<-|` the long maps-from sign, the mirror of
 -- `|->`. `=>` and `<=>` are the double arrows: `=>` the one in a `match`
 -- branch and in `fun x => ...`.
@@ -69,6 +69,7 @@ return {
   word([[\cond]], 0x2192),
   word([[\iff]], 0x2194),
   word([[\mapsto]], 0x27FC),
+  word([[\Biconditional]], 0x2194),
   operator("->", 0x2192, { not_preceded_by = "-<|=", not_followed_by = ">" }),
   operator("<->", 0x2194, { not_preceded_by = "<", not_followed_by = ">" }),
   operator("|->", 0x27FC, { not_preceded_by = "|" }),
