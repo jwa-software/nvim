@@ -112,6 +112,7 @@ Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter
 | Written | Drawn | Codepoint |
 |---------|-------|-----------|
 | `List` | script L | U+2112 |
+| `List.Plus` | script L with a superscript plus, the non-empty list | U+2112 U+207A |
 | `Type` | script U - the universe | U+1D4B0 |
 | `Prop` | script U, subscript p | U+1D4B0 U+209A |
 | `Empty` | double-struck zero | U+1D7D8 |
@@ -155,13 +156,28 @@ Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter
 | `\disj` | logical OR | U+2228 |
 | `\Conjunction` | n-ary logical AND | U+22C0 |
 | `\Disjunction` | n-ary logical OR | U+22C1 |
-| `\cond` | long rightwards arrow | U+27F6 |
-| `\iff` | long left-right arrow | U+27F7 |
+| `\cond` | rightwards arrow | U+2192 |
+| `\iff` | left-right arrow | U+2194 |
 | `1010%nat_fast` | `0b1010` - any binary literal in that scope | ASCII |
 | `\in` | element of | U+2208 |
 | `\ni` | contains as member | U+220B |
 | `\notin` | not an element of | U+2209 |
 | `\notni` | does not contain as member | U+220C |
+| `\mapsto` | long maps to | U+27FC |
+| `\wr` | wreath product | U+2240 |
+| `\uparrow` | upwards arrow | U+2191 |
+| `\Uparrow` | upwards double arrow | U+21D1 |
+| `\downarrow` | downwards arrow | U+2193 |
+| `\Downarrow` | downwards double arrow | U+21D3 |
+| `\updownarrow` | up-down arrow | U+2195 |
+| `\Updownarrow` | up-down double arrow | U+21D5 |
+| `->` | rightwards arrow, as `\cond` | U+2192 |
+| `<->` | left-right arrow, as `\iff` | U+2194 |
+| `\|->` | long maps to, as `\mapsto` | U+27FC |
+| `<-` | leftwards arrow | U+2190 |
+| `<-\|` | long maps from | U+27FB |
+| `=>` | rightwards double arrow | U+21D2 |
+| `<=>` | left-right double arrow | U+21D4 |
 | `\precedes` | precedes | U+227A |
 | `\succeeds` | succeeds | U+227B |
 | `\precedes_or_equal_to` | precedes or equal to | U+2AAF |
@@ -211,13 +227,13 @@ The **equivalences** nest inside each other and inside the negation, so `~`, `~=
 > [!NOTE]
 > A **section** is spelled with these same characters, where a development declares one: `(= x)` for "equal to `x`" and `(x =)` the other way round. Nothing lexical tells either from an infix relation, so both are drawn as a relation sign beside an unmatched bracket.
 
-The **backslash words** are operators spelled as words: the set operations `\union`, `\intersection` and `\difference`, the membership relations `\in`, `\ni`, `\notin` and `\notni`, the order relations `\precedes`, `\succeeds`, `\precedes_or_equal_to` and `\succeeds_or_equal_to`, the inclusions `\subset`, `\supset`, `\subseteq` and `\supseteq` with their square forms `\sqsubset`, `\sqsupset`, `\sqsubseteq` and `\sqsupseteq`, `\product` and `\coproduct`, the junctions `\conj` and `\disj`, the conditionals `\cond` and `\iff`, the Dirac brackets `\bra` and `\ket`, the radicals `\sqrt` and `\cbrt`, and `\because` and `\therefore`. Each is drawn only where the word **ends**: `A \union B` is, while a longer name that merely begins the same way, such as `\unions` or `\union_all`, is left whole rather than coming out as a symbol with letters stuck to it. For `\in` that boundary is not optional - `\intersection` begins with the same three characters, and without it the two rules would claim one column. The backslash in front is the only leading guard they need. The difference is drawn as the set-minus sign, U+2216, which is shaped like a backslash and is not one.
+The **backslash words** are operators spelled as words: the set operations `\union`, `\intersection` and `\difference`, the membership relations `\in`, `\ni`, `\notin` and `\notni`, the order relations `\precedes`, `\succeeds`, `\precedes_or_equal_to` and `\succeeds_or_equal_to`, the inclusions `\subset`, `\supset`, `\subseteq` and `\supseteq` with their square forms `\sqsubset`, `\sqsupset`, `\sqsubseteq` and `\sqsupseteq`, `\product` and `\coproduct`, the junctions `\conj` and `\disj`, the conditionals `\cond` and `\iff`, the Dirac brackets `\bra` and `\ket`, the radicals `\sqrt` and `\cbrt`, `\because` and `\therefore`, `\mapsto`, the wreath product `\wr`, and the vertical arrows `\uparrow`, `\downarrow`, `\updownarrow` and their double forms `\Uparrow`, `\Downarrow`, `\Updownarrow`. The vertical arrows are narrow and take one cell each, unlike the horizontal ones. Each is drawn only where the word **ends**: `A \union B` is, while a longer name that merely begins the same way, such as `\unions` or `\union_all`, is left whole rather than coming out as a symbol with letters stuck to it. For `\in` that boundary is not optional - `\intersection` begins with the same three characters, and without it the two rules would claim one column. The backslash in front is the only leading guard they need. The difference is drawn as the set-minus sign, U+2216, which is shaped like a backslash and is not one.
 
 `\product` and `\coproduct` are drawn as the **plain** multiplication sign and the plain plus: between two operands the ordinary signs are what a product and a sum are written with. `\Product` and `\Coproduct`, capitalised, are separate names and are the ones drawn as the big product and coproduct signs; matching is case-sensitive, which is what keeps each apart from its lower-case neighbour.
 
 The **junctions** follow the same pattern. `\conj` and `\disj` are drawn with the binary signs `/\` and `\/` already use, so both spellings of a conjunction look alike. `\Conjunction` and `\Disjunction` are drawn with the **n-ary** signs, U+22C0 and U+22C1.
 
-The **conditionals** `\cond` and `\iff` are drawn as the **long** arrows: the long rightwards arrow U+27F6 and the long left-right arrow U+27F7, one cell each. They were the short U+2192 and U+2194 until 2026-12-10. The ASCII spellings `->` and `<->` stay as written (see *No ASCII arrow is drawn* below), so on screen the two spellings of an implication differ.
+The **arrows** - `\cond` the rightwards arrow U+2192, `\iff` the left-right arrow U+2194, `\mapsto` the long maps-to U+27FC - are each drawn across **two cells**. The arrow font draws a horizontal arrow about two columns wide: in one cell the terminal shrinks it until it no longer reads, and given the space written after the word it runs into the next operand. So the arrow covers all of the word but its last letter, and that letter is drawn as a space, which gives the arrow a second cell of its own and leaves the source's space as a gap. The words are listed whole in one table in `after/syntax/coq.vim`, `s:wide`, and a small function makes the two pieces; the pieces carry the word's own boundaries, so `\iff` never claims part of a `\if`, nor the other way round. The ASCII spellings draw the same glyphs the same way: `->` as `\cond`, `<->` as `\iff`, `|->` as `\mapsto`; `<-` is the leftwards arrow, so `rewrite <- H` reads `rewrite ← H` on screen, and `<-|` the long maps-from sign, the mirror of `|->`; `=>` and `<=>` are the double arrows, `=>` being the one in a `match` branch and in `fun x => ...`. The arrow takes two cells and a three-character spelling leaves one blank cell after it. Each carries guards so it is never drawn half: `->` stays out of `<->`, `|->`, `-->` and `->>`, `<->` out of `<-->`, and `|->` refuses a preceding bar, so `||->` stays ASCII. `<-`, `<->` and `<-|` start on the same `<`, so `<-` refuses a following `>`, `|` or `-`. `=>` refuses a preceding `=`, `<` or `>` and a following `>`, keeping it out of `==>`, `<=>`, `>=>` and `=>>`; `<=>` refuses a `<` before and a `>` after. In the syntax file these rows are written in plain text - `s:WideOp('->', 0x2192, {'not_preceded_by': '-<|=', 'not_followed_by': '>'})` - and helper functions build the patterns.
 
 > [!NOTE]
 > A concealed `a \coproduct b` looks exactly like an `a + b` the source really wrote. The cursor line in insert mode, or `:RocqUnconceal`, shows which it is.
@@ -235,13 +251,13 @@ The **membership relations** are infix, `x \in s`, so each symbol is drawn where
 
 **The bracket halves are deliberately absent.** `{|`, `|}`, `[|`, `|]`, `(|` and `|)` were drawn as white brackets for part of 2026-09-17 and taken back out. A record literal is punctuation the eye skips over; replacing both of its halves shifted every field one column and left the line saying no more than before.
 
-**No ASCII arrow is drawn.** `->`, `<->`, `=>` and `|->` were drawn as arrows for part of 2026-09-16 and taken back out; `-/>` followed them on 2026-09-18 after a day in the table, which removed the last of them. `<=`, `>=` and `:=` are absent too. `-/-` is the near miss worth naming: it shares `-/` with the arrow that is gone, but it is a slash bar rather than an arrow and it stays. `fun` is drawn here as it is in OCaml, see [ocaml](ocaml.md), and `:=` is the interesting absence - it is explained at the end of this section.
+**These ASCII arrows are drawn**: `->`, `<->`, `|->`, `<-`, `<-|`, `=>` and `<=>` (above). `-->`, `<--` and `-/>` are not, and neither are `<=` - which in Rocq is less-than-or-equal, not an arrow - `>=` and `:=`. `-/-` is the near miss worth naming: it shares its first character with the arrow, but it is a slash bar rather than an arrow and the two differ in the second character. `fun` is drawn here as it is in OCaml, see [ocaml](ocaml.md), and `:=` is the interesting absence - it is explained at the end of this section.
 
 **Where two rules overlap, the longer one wins**, which matters twice in the table as it now stands: `||-` is one forces sign rather than a bar followed by a right tack, and `_\/_` is one exclusive-or rather than an underscore, a disjunction and another underscore. That falls out of the scan running left to right - it reaches the first character of the longer rule, matches the longest thing available there and consumes all of it - but `|-` and `\/` each also carry a lookbehind refusing the character that precedes them in the longer form, so the outcome depends on neither the order of the table nor on anything a later rule might do.
 
 That distinction is worth keeping in mind before adding anything, because the scan only settles overlaps where the longer rule starts an **earlier column**. Where two rules would start at the **same** column, Vim takes the one *defined last* instead, which would make the result depend on where the next row happens to be inserted. Any rule that can be a prefix of another needs an explicit guard rather than a position in the list.
 
-`|-` carries a guard for a reason of its own - **half a substitution reads worse than none**. It refuses a following `>`, so `|->` stays entirely as ASCII rather than coming out as a right tack and a stray `>`. Carets are not drawn at all: `^^` was the circled plus until 2026-12-09.
+The turnstiles carry guards for a reason of their own - **half a substitution reads worse than none**. `|-` refuses a following `>`, which leaves `|->` to the maps-to arrow rather than drawing a right tack and a stray `>`; `||-` refuses one too, so `||->` stays entirely ASCII. Carets are not drawn at all: `^^` was the circled plus until 2026-12-09.
 
 Ordinary uses of the same characters are untouched, because every rule needs its characters **adjacent**: `| Z` in a `match` branch, `x || y`, `a <= b`, `a >= b`, `a -> b` and the `-` `+` `*` bullets that open a proof step are all left as written.
 
@@ -259,7 +275,9 @@ Measuring the installed fonts against this table is what set two of its entries.
 
 The terminal's own default font need not carry any of them, because the routing happens outside it, in two places that hold the same list and have to be changed together: kitty's `symbol_map` in `~/.config/kitty/modules/fonts.conf`, and `~/.config/fontconfig/conf.d/75-math-symbol-fallback.conf` for Ptyxis and Alacritty, which have no `symbol_map` of their own.
 
-Kitty sends the whole list, symbols and super- and subscripts alike, to **JuliaMono**, v0.63.2 or later. Of every monospaced family installed it is the only one that carries all of them - Iosevka and Adwaita Mono lack the script L and U, Noto Sans Mono seventeen of them, DejaVu Sans Mono thirty-five - and being monospaced, every glyph sits inside its own cell, so each symbol takes exactly the one cell its conceal gives it. The scripts line covers every super- and subscript Unicode has, not only the zero, one, two, plus, minus and p drawn here, so a script typed in the source matches a concealed one.
+Kitty sends the whole list, symbols and super- and subscripts alike, to **JuliaMono**, v0.63.2 or later - the symbols through **JuliaMono125**, a local copy that draws 1.25x larger at the same point size (unitsPerEm lowered from 2000 to 1600), since at the text size the plain font's arrows were too small to read; 1.25 is the most the cell takes before glyphs spill out of it. Of every monospaced family installed it is the only one that carries all of them - Iosevka and Adwaita Mono lack the script L and U, Noto Sans Mono seventeen of them, DejaVu Sans Mono thirty-five - and being monospaced, every glyph sits inside its own cell, so each symbol takes exactly the one cell its conceal gives it. The scripts line covers every super- and subscript Unicode has, not only the zero, one, two, plus, minus and p drawn here, so a script typed in the source matches a concealed one.
+
+The **arrows** are the exception: whole arrow blocks go to **Iosevka Nerd Font Mono**, whose horizontal arrows are long and clear where JuliaMono's maps-to and long arrows are a thin line with a small head. Iosevka draws a horizontal arrow two columns wide, so kitty holds the arrows to **two cells** with `narrow_symbols`, and the syntax file gives each concealed arrow its second cell (see the conditionals above).
 
 **STIX Two Math** is the alternative, for its typeset look, and the fontconfig file still uses it for the symbols. It is proportional: its arrows and n-ary operators are wider than a cell, so kitty either shrinks them into one or draws them across the following spaces and into the next operand, and readable arrows then take `narrow_symbols` entries and a two-cell piece in the syntax file. It also lacks most of the script letters.
 

@@ -87,6 +87,37 @@ let s:pre = '\.\@<!\<'
 let s:post = '\%(''*\%(\k\|\.\k\)\@!\)\@='
 let s:setpost = '\%(''*\k\@!\)\@='
 
+" Pattern helpers, so a table row can name a spelling and its guards in plain
+" text rather than as a regular expression.
+"
+" A spelling matched character for character: under 'magic' only these are
+" special. `<`, `>`, `|` and `-` are plain characters on their own.
+function! s:Literal(text) abort
+  return escape(a:text, '\.*$^~[]')
+endfunction
+
+" The characters of a guard as a collection. Inside brackets only these four
+" are special, and each is made literal with a backslash.
+function! s:Collection(chars) abort
+  return '[' . escape(a:chars, '\]^-') . ']'
+endfunction
+
+" Neither guard consumes anything: each only looks at the character next to
+" the match.
+function! s:NotPrecededBy(chars) abort
+  return a:chars ==# '' ? '' : '\%(' . s:Collection(a:chars) . '\)\@<!'
+endfunction
+
+function! s:NotFollowedBy(chars) abort
+  return a:chars ==# '' ? '' : '\%(' . s:Collection(a:chars) . '\)\@!'
+endfunction
+
+" Not followed by this exact text ending a word: `List` steps aside for
+" `List.Plus` but not for `List.Pluses`.
+function! s:NotFollowedByWord(text) abort
+  return '\%(' . s:Literal(a:text) . '''*\k\@!\)\@!'
+endfunction
+
 " Operators and guarded words.
 "
 " '\\/' is the three characters \ \ / - an escaped backslash then a slash,
@@ -135,12 +166,12 @@ let s:setpost = '\%(''*\k\@!\)\@='
 " without the refusal this one could start inside a `==` match, or `==` at
 " its tail.
 "
-" No ASCII arrow is drawn. '->', '<->', '=>' and '|->' were tried on
-" 2026-09-16 and removed, and '-/>' followed them on 2026-09-18 after a day in
-" the table.
-" '-/-' is the near miss worth naming: it shares those first two characters
-" but is a slash bar rather than an arrow, and it needed no guard against the
-" arrow while that existed, because the two differed in the third character.
+" The ASCII arrows '->', '<->', '|->', '<-', '<-|', '=>' and '<=>' are
+" drawn, two cells wide, by the `s:wide` table further down rather than by a
+" row here. '-->', '<--' and '-/>' are not drawn, nor is '<=', which is
+" less-than-or-equal. '-/-' is the near miss worth naming: it shares its
+" first character with the arrow but is a slash bar, and the two differ in
+" the second character, so neither needs a guard against the other.
 "
 " `_\/_` contains `\/` and starts a column earlier, so the scan settles that
 " pair the way it settles `||-` against `|-`; the lookbehind on `\/` is there
@@ -149,9 +180,9 @@ let s:setpost = '\%(''*\k\@!\)\@='
 " `||-` and `|-` overlap, and the scan settles it: it runs left to right, so
 " at the first bar only `||-` can match and it consumes all three characters.
 " The lookbehind on `|-` makes that independent of this list's order anyway.
-" Its second guard, refusing a following `>`, is for a rule that no longer
-" exists: it keeps `|->` entirely ASCII rather than a right tack plus a stray
-" `>`, and half-substituted is worse than not substituted.
+" Its second guard, refusing a following `>`, leaves `|->` to the maps-to
+" arrow rather than drawing a right tack plus a stray `>`, and
+" half-substituted is worse than not substituted.
 "
 " `[=` is drawn only where it can be an infix relation, because the same two
 " characters open two other things: Rocq's injection intro pattern, as in
@@ -233,12 +264,17 @@ let s:setpost = '\%(''*\k\@!\)\@='
 " forms `\sqsubset`, `\sqsupset`, `\sqsubseteq`, `\sqsupseteq`,
 " `\product` and `\coproduct`, the junctions `\conj` and `\disj`, the
 " conditionals `\cond` and `\iff`, the Dirac brackets `\bra` and `\ket`, the
-" radicals `\sqrt` and `\cbrt`, and `\because` and `\therefore`. The
-" backslash in front is all the leading guard they need: nothing else in the
-" table starts with one followed by a letter. What they do carry is the END
-" of the word. For most of them
-" that keeps a longer name beginning the same way - `\unions`, `\union_all` -
-" whole, rather than coming out as a symbol with letters stuck to it. For
+" radicals `\sqrt` and `\cbrt`, `\because` and `\therefore`, `\mapsto`, the
+" wreath product `\wr` (U+2240), and the vertical arrows `\uparrow`,
+" `\downarrow`, `\updownarrow` and their double forms `\Uparrow`,
+" `\Downarrow`, `\Updownarrow`. The vertical arrows are narrow and fit one
+" cell, so unlike the horizontal ones they are ordinary rows here rather than
+" two-cell rows in `s:wide`.
+" The backslash in front is all the leading guard they need: nothing else in
+" the table starts with one followed by a letter. What they do carry is the
+" END of the word. For most of them that keeps a longer name beginning the
+" same way - `\unions`, `\union_all` - whole, rather than coming out as a
+" symbol with letters stuck to it. For
 " `\in` it is not optional: `\intersection` begins with those same three
 " characters, and without the boundary the two rows would claim one column.
 " `\\` is the escaped backslash, as in the two junctions at the top of the
@@ -262,11 +298,10 @@ let s:setpost = '\%(''*\k\@!\)\@='
 " spellings of a conjunction look alike. `\Conjunction` and `\Disjunction`
 " take the n-ary signs U+22C0 and U+22C1.
 "
-" The conditionals `\cond` and `\iff` are drawn as the LONG arrows: the long
-" rightwards arrow U+27F6 and the long left-right arrow U+27F7, one
-" cell each. They were the short U+2192 and U+2194 until 2026-12-10. The
-" ASCII spellings `->` and `<->` are not rows ("No ASCII arrow is drawn"
-" above), so the two spellings of an implication look different on screen.
+" The arrows - `\cond` U+2192, `\iff` U+2194, `\mapsto` U+27FC (LaTeX's
+" `\longmapsto`) - are not rows here but in `s:wide` below, which draws each
+" across two cells, together with their ASCII spellings `->`, `<->` and
+" `|->`, the leftward `<-` and `<-|`, and the double `=>` and `<=>`.
 "
 " The inclusions are LaTeX's names drawn as LaTeX's glyphs. Six of the eight
 " share their glyph with a bracket spelling above - `(=` `=)` `[[` `]]` `[=`
@@ -355,7 +390,7 @@ let s:ops = [
       \ ['(=\%([=>/)]\)\@!', 0x2286],
       \ ['\%([<>=:~|/([]\)\@<!=)', 0x2287],
       \ ['-/-', 0x233F],
-      \ ['||-', 0x22A9],
+      \ ['||-' . s:NotFollowedBy('>'), 0x22A9],
       \ ['\%(|\)\@<!|-\%(>\)\@!', 0x22A2],
       \ ['|=', 0x22A8],
       \ ['<|\%(|\)\@!', 0x25C1],
@@ -373,8 +408,6 @@ let s:ops = [
       \ ['\\disj\>', 0x2228],
       \ ['\\Conjunction\>', 0x22C0],
       \ ['\\Disjunction\>', 0x22C1],
-      \ ['\\cond\>', 0x27F6],
-      \ ['\\iff\>', 0x27F7],
       \ ['\\bra\>', 0x27E8],
       \ ['\\ket\>', 0x27E9],
       \ ['\\because\>', 0x2235],
@@ -383,6 +416,13 @@ let s:ops = [
       \ ['\\ni\>', 0x220B],
       \ ['\\notin\>', 0x2209],
       \ ['\\notni\>', 0x220C],
+      \ ['\\wr\>', 0x2240],
+      \ ['\\uparrow\>', 0x2191],
+      \ ['\\Uparrow\>', 0x21D1],
+      \ ['\\downarrow\>', 0x2193],
+      \ ['\\Downarrow\>', 0x21D3],
+      \ ['\\updownarrow\>', 0x2195],
+      \ ['\\Updownarrow\>', 0x21D5],
       \ ['\\precedes\>', 0x227A],
       \ ['\\succeeds\>', 0x227B],
       \ ['\\precedes_or_equal_to\>', 0x2AAF],
@@ -535,6 +575,11 @@ endfor
 " following it is not reachable anyway, since the closing bracket would need a
 " source character AFTER the argument to hang on.
 "
+" `List.Plus`, the non-empty list, is the script L with a superscript plus:
+" two pieces, `List` and the whole `.Plus` drawn as U+207A. The bare `List`
+" row steps aside for exactly that word; `List.cons` and `List.Pluses` keep
+" the script L before their own text.
+"
 " These cannot collide with the plain rows above even where they share their
 " first characters with one: `Nat` and `NatWithZero` have a trailing guard
 " that refuses the `_` following them here, so neither row matches in the
@@ -543,7 +588,8 @@ endfor
 "
 "          word, cut into pieces            one codepoint per piece
 let s:sets = [
-      \ [['List'],                         [0x2112]],
+      \ [['List' . s:NotFollowedByWord('.Plus')], [0x2112]],
+      \ [['List', s:Literal('.Plus')],     [0x2112, 0x207A]],
       \ [['Empty'],                        [0x1D7D8]],
       \ [['Unit'],                         [0x1D7D9]],
       \ [['\%(\<Module\s\+\)\@<!Type'],    [0x1D4B0]],
@@ -611,6 +657,71 @@ let s:sets = [
       \  [0x28, 0x2115, 0x2C, 0x20, 0x2264, 0x29, 0x20, 0x22A8, 0x20, 0x2AAF]],
       \ ]
 
+" The arrows, each drawn across TWO cells. The symbol font draws a horizontal
+" arrow about two columns wide; in one cell the terminal shrinks it until it
+" no longer reads, and given the space the source writes after the word it
+" runs into the next operand. So every spelling here becomes a set of
+" pieces: the arrow first, and a SPACE over each character after it, which
+" gives the arrow a second cell of its own and keeps the source's space as a
+" gap. kitty's font config holds these glyphs to two cells, so a three-letter
+" spelling leaves one blank cell after its arrow. A row names the spelling
+" whole, in plain text; the two functions below make the pieces.
+"
+" The pieces cannot catch a longer or shorter spelling. A word's first piece
+" carries the word boundary after its LAST letter, so `\iff` claims nothing
+" in `\if x` and a row for `\if` would claim nothing in `\iff`. An operator
+" carries the guards its row names instead, so `->` stays out of `<->`, `|->`,
+" `-->` and `->>`, and `<->` out of `<-->`. `|->` refuses a preceding bar, and
+" the forces sign `||-` a following `>`, so `||->` stays entirely ASCII. `<-`,
+" `<->` and `<-|` all start on the same `<`, so `<-` refuses a following `>`,
+" `|` or `-` and leaves the longer two to their own rows. `=>` refuses a
+" preceding `=`, `<` or `>` and a following `>`, which keeps it out of `==>`,
+" `<=>`, `>=>` and `=>>`; `<=>` refuses a `<` before and a `>` after. `<=` is
+" NOT an arrow here: in Rocq it is less-than-or-equal, and it is left as
+" written.
+"
+" The ASCII arrows draw the same glyphs as their backslash words: `->` as
+" `\cond`, `<->` as `\iff`, `|->` as `\mapsto`. `<-` is the leftwards arrow,
+" as in `rewrite <- H`, and `<-|` the long maps-from sign, the mirror of
+" `|->`. `=>` and `<=>` are the double arrows: `=>` the one in a `match`
+" branch and in `fun x => ...`.
+
+" A backslash word: the arrow over all of it but the last letter.
+function! s:WideWord(word, code) abort
+  if a:word !~# '^\\\k\+$'
+    throw 'after/syntax/coq.vim: not a backslash word: ' . a:word
+  endif
+  let l:pieces = [s:Literal(a:word[: -2]), s:Literal(a:word[-1 :])]
+  return [l:pieces, [a:code, char2nr(' ')], 1]
+endfunction
+
+" An operator: the arrow over its first character, a space over each of the
+" rest. The guards replace the word boundary, which an operator written
+" without spaces, `A->B`, would never satisfy.
+function! s:WideOp(spelling, code, guards) abort
+  let l:chars = split(a:spelling, '\zs')
+  let l:pieces = map(copy(l:chars), 's:Literal(v:val)')
+  let l:pieces[0] = s:NotPrecededBy(get(a:guards, 'not_preceded_by', ''))
+        \ . l:pieces[0]
+  let l:codes = [a:code] + repeat([char2nr(' ')], len(l:chars) - 1)
+  return [l:pieces, l:codes, 1,
+        \ s:NotFollowedBy(get(a:guards, 'not_followed_by', ''))]
+endfunction
+
+let s:wide = [
+      \ s:WideWord('\cond',   0x2192),
+      \ s:WideWord('\iff',    0x2194),
+      \ s:WideWord('\mapsto', 0x27FC),
+      \ s:WideOp('->',  0x2192, {'not_preceded_by': '-<|=', 'not_followed_by': '>'}),
+      \ s:WideOp('<->', 0x2194, {'not_preceded_by': '<',    'not_followed_by': '>'}),
+      \ s:WideOp('|->', 0x27FC, {'not_preceded_by': '|'}),
+      \ s:WideOp('<-',  0x2190, {'not_preceded_by': '<',    'not_followed_by': '>|-'}),
+      \ s:WideOp('<-|', 0x27FB, {'not_preceded_by': '<'}),
+      \ s:WideOp('=>',  0x21D2, {'not_preceded_by': '=<>',  'not_followed_by': '>'}),
+      \ s:WideOp('<=>', 0x21D4, {'not_preceded_by': '<',    'not_followed_by': '>'}),
+      \ ]
+call extend(s:sets, s:wide)
+
 " The colour of a module or section name, which the corrected regions at the
 " bottom of this file no longer give it (see there). Defined BEFORE the
 " conceal rules because both start on the name's first column and the later
@@ -629,10 +740,12 @@ endif
 " carries both guards and, through \ze, requires the rest of the word to
 " follow, which is what leaves the later pieces nothing to re-check.
 "
-" A row may carry a third element; the `; s:marks` in the :let below collects
-" whatever follows the two lists, so rows without one need no placeholder. A
+" A row may carry more elements; the `; s:marks` in the :let below collects
+" whatever follows the two lists, so rows without them need no placeholder. A
 " true first mark means the name begins with a backslash and takes no leading
-" guard - see the note on the projections above.
+" guard - see the note on the projections above. A second mark replaces the
+" trailing guard: the operators among the arrows bring their own, possibly
+" none.
 let s:s = 0
 for s:set in s:sets
   let [s:chunks, s:codes; s:marks] = s:set
@@ -654,7 +767,7 @@ for s:set in s:sets
       let s:opts .= printf(' nextgroup=rocqNumSet%d_%d', s:s, s:k + 1)
     endif
     if s:k == 0
-      let s:pat .= s:setpost
+      let s:pat .= get(s:marks, 1, s:setpost)
     endif
 
     execute printf('syntax match rocqNumSet%d_%d "%s" conceal %s cchar=%s',
@@ -682,6 +795,7 @@ unlet! s:words s:ops s:n s:word s:code s:row
 unlet! s:pre s:post s:setpost s:inside
 unlet! s:greek s:i s:skip s:name s:Name
 unlet! s:sets s:set s:chunks s:codes s:marks s:s s:k s:after s:pat s:opts
+unlet! s:wide
 unlet! s:nat_fast_reach s:nat_fast_behind s:nat_fast_ahead
 unlet! s:nat_fast_word_ahead s:nat_fast_first s:nat_fast_second
 
