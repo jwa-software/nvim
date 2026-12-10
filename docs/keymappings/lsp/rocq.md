@@ -115,6 +115,8 @@ Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter
 | `List.Plus` | script L with a superscript plus, the non-empty list | U+2112 U+207A |
 | `\List` | script L, as `List`; in `\List[A]` the brackets and `A` stay | U+2112 |
 | `\List.Plus` | as `List.Plus` | U+2112 U+207A |
+| `Setoid` | double-struck S, LaTeX's `\mathbb{S}` | U+1D54A |
+| `Setoid.Decidable` | double-struck S with a superscript d, `\mathbb{S}^{\mathrm{d}}` | U+1D54A U+1D48 |
 | `Type` | script U - the universe | U+1D4B0 |
 | `Prop` | script U, subscript p | U+1D4B0 U+209A |
 | `\Universe` | script U, as `Type` | U+1D4B0 |
