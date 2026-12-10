@@ -166,6 +166,11 @@ M.symbols = {
   word([[\forsome]], 0x2203),
   word([[\Universe]], 0x1D4B0),
   word([[\nexists]], 0x2204),
+  -- The constant propositions, as Verum and Falsum draw.
+  word([[\top]], 0x22A4),
+  word([[\Verum]], 0x22A4),
+  word([[\bot]], 0x22A5),
+  word([[\Falsum]], 0x22A5),
   word([[\emptyset]], 0x2205),
   word([[\varnothing]], 0x2205),
   word([[\imath]], 0x0131),

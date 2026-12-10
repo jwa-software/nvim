@@ -279,6 +279,8 @@ The **backslash words** are operators spelled as words: the set operations `\uni
 | `\cdots` `\vdots` `\ldots` `\ddots` | ellipses: midline, vertical, low, diagonal | U+22EF U+22EE U+2026 U+22F1 |
 | `\Im` `\Re` | black-letter I and R | U+2111 U+211C |
 | `\forall` `\exists` `\forsome` `\nexists` | quantifiers (`\forsome` as `forsome`) | U+2200 U+2203 U+2203 U+2204 |
+| `\top` `\Verum` | verum, as `Verum` | U+22A4 |
+| `\bot` `\Falsum` | falsum, as `Falsum` | U+22A5 |
 | `\emptyset` `\varnothing` | empty set | U+2205 |
 | `\imath` `\jmath` | dotless i and j | U+0131 U+0237 |
 | `\ell` | script small l | U+2113 |
