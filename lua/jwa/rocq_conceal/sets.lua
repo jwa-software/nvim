@@ -14,6 +14,9 @@
 -- 0 and 1, which would read as numerals.
 --
 -- Type and Prop share one letter, the script U, and Prop adds a subscript p.
+-- `\Proposition` and `\Prop` draw as Prop does; `\Universe` (latex.lua) as
+-- Type. Each starts at its backslash, a column before the bare word inside
+-- it, so neither Prop nor the vernacular keyword Proposition can take it.
 -- Type refuses a preceding `Module`: in `Module Type T.` it is part of the
 -- command, not the sort. Set is deliberately absent: it is also a vernacular
 -- COMMAND - `Set Implicit Arguments.` - which Coqtail parses with a region
@@ -71,6 +74,8 @@ M.types = {
   set({ "Unit" }, { 0x1D7D9 }),
   set({ [[\%(\<Module\s\+\)\@<!Type]] }, { 0x1D4B0 }),
   set({ "Pro", "p" }, { 0x1D4B0, 0x209A }),
+  set({ [[\\Propositio]], "n" }, { 0x1D4B0, 0x209A }, BACKSLASH),
+  set({ [[\\Pro]], "p" }, { 0x1D4B0, 0x209A }, BACKSLASH),
   set({ [[\\pi]], "_1" }, { 0x03C0, 0x2081 }, BACKSLASH),
   set({ [[\\pi]], "_2" }, { 0x03C0, 0x2082 }, BACKSLASH),
   set({ "iota", "_1" }, { 0x03B9, 0x2081 }),

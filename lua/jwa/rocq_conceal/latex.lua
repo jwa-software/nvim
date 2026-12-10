@@ -164,6 +164,7 @@ M.symbols = {
   word([[\forall]], 0x2200),
   word([[\exists]], 0x2203),
   word([[\forsome]], 0x2203),
+  word([[\Universe]], 0x1D4B0),
   word([[\nexists]], 0x2204),
   word([[\emptyset]], 0x2205),
   word([[\varnothing]], 0x2205),
