@@ -103,6 +103,12 @@ M.types = {
   set({ "Real" }, { 0x211D }),
   set({ "PosRe", "al" }, { 0x211D, 0x207A }),
   set({ "NegRe", "al" }, { 0x211D, 0x207B }),
+  -- Power, increment and decrement by name, drawn as the doubled ASCII
+  -- operators of the C family: two glyphs each, so they sit here among the
+  -- chunked rows rather than in latex.lua.
+  set({ [[\\po]], "w" }, { 0x2A, 0x2A }, BACKSLASH),
+  set({ [[\\incremen]], "t" }, { 0x2B, 0x2B }, BACKSLASH),
+  set({ [[\\decremen]], "t" }, { 0x2D, 0x2D }, BACKSLASH),
 }
 
 -- Codepoints used below, named once.

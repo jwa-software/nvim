@@ -239,6 +239,7 @@ M.symbols = {
   -- the plus, so it is told apart from an ASCII hyphen-minus in the source.
   word([[\add]], 0x002B),
   word([[\sub]], 0x2212),
+  word([[\negate]], 0x2212),
   word([[\mul]], 0x22C5),
   word([[\modulo]], 0x0025),
   word([[\pm]], 0x00B1),

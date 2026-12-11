@@ -312,6 +312,8 @@ The **backslash words** are operators spelled as words: the set operations `\uni
 | `\bigcirc` `\diamond` | large circle, diamond operator | U+25EF U+22C4 |
 | `\times` `\div` | multiplication and division signs | U+00D7 U+00F7 |
 | `\add` `\sub` `\mul` `\modulo` | the arithmetic operations: plus, the minus sign (not the hyphen), dot, percent | U+002B U+2212 U+22C5 U+0025 |
+| `\negate` | the minus sign, as `\sub` | U+2212 |
+| `\pow` `\increment` `\decrement` | the doubled ASCII operators `**`, `++`, `--`; on screen they read the same as a `**` or `++` written in the source | U+002A U+002B U+002D, twice each |
 | `\pm` `\mp` | plus-minus, minus-plus | U+00B1 U+2213 |
 | `\sum` `\prod` `\coprod` | n-ary sum, product, coproduct (the last two as `\Product`, `\Coproduct`) | U+2211 U+220F U+2210 |
 | `\int` `\oint` | integral, contour integral | U+222B U+222E |
