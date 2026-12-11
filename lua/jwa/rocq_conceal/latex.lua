@@ -219,6 +219,12 @@ M.symbols = {
   word([[\diamond]], 0x22C4),
   word([[\times]], 0x00D7),
   word([[\div]], 0x00F7),
+  -- The arithmetic operations by name. `\sub` is the MINUS SIGN, as wide as
+  -- the plus, so it is told apart from an ASCII hyphen-minus in the source.
+  word([[\add]], 0x002B),
+  word([[\sub]], 0x2212),
+  word([[\mul]], 0x22C5),
+  word([[\modulo]], 0x0025),
   word([[\pm]], 0x00B1),
   word([[\mp]], 0x2213),
   word([[\sum]], 0x2211),

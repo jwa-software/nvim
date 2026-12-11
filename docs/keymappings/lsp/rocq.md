@@ -305,6 +305,7 @@ The **backslash words** are operators spelled as words: the set operations `\uni
 | `\cdot` `\circ` `\bullet` | dot, ring and bullet operators | U+22C5 U+2218 U+2219 |
 | `\bigcirc` `\diamond` | large circle, diamond operator | U+25EF U+22C4 |
 | `\times` `\div` | multiplication and division signs | U+00D7 U+00F7 |
+| `\add` `\sub` `\mul` `\modulo` | the arithmetic operations: plus, the minus sign (not the hyphen), dot, percent | U+002B U+2212 U+22C5 U+0025 |
 | `\pm` `\mp` | plus-minus, minus-plus | U+00B1 U+2213 |
 | `\sum` `\prod` `\coprod` | n-ary sum, product, coproduct (the last two as `\Product`, `\Coproduct`) | U+2211 U+220F U+2210 |
 | `\int` `\oint` | integral, contour integral | U+222B U+222E |
