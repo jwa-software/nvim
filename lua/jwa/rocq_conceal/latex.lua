@@ -258,6 +258,19 @@ M.symbols = {
   word([[\bigvee]], 0x22C1),
   word([[\bigwedge]], 0x22C0),
   word([[\bigsqcup]], 0x2A06),
+  -- The prefix, many-argument `\min x y z` and `\max x y z` as the n-ary
+  -- meet and join: on a total order min is the meet and max the join.
+  word([[\min]], 0x2A05),
+  word([[\max]], 0x2A06),
+  -- The size of a collection, `\cardinality c`, as the number sign.
+  word([[\cardinality]], 0x0023),
+  -- Functor, applicative and monad, as one family of circled signs: the
+  -- circle is "inside the structure". A dot applies there, an asterisk
+  -- applies a structure of functions to a structure of values, a ring
+  -- composes there - bind read as composition in the Kleisli sense.
+  word([[\map]], 0x2299),
+  word([[\ap]], 0x229B),
+  word([[\bind]], 0x229A),
 }
 
 return M
