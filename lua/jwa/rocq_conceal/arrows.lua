@@ -77,6 +77,9 @@ return {
   -- The abjunction, "does not imply", is the struck-out arrow, as is its
   -- ASCII spelling `-/>` below.
   word([[\Abjunction]], 0x219B),
+  -- The boolean implications, as their propositional counterparts.
+  word([[\implies]], 0x2192),
+  word([[\nimplies]], 0x219B),
 
   -- LaTeX's arrows under their LaTeX names. The long ones (`\longrightarrow`
   -- and the rest) are left out on purpose; so are the vertical harpoons,

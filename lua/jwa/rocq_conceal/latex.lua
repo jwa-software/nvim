@@ -89,6 +89,17 @@ M.operators = {
   word([[\Sejunction]], 0x22BB),
   word([[\sej]], 0x22BB),
   word([[\veebar]], 0x22BB),
+  -- The gates on bits and booleans, under the propositional signs they
+  -- mirror: a boolean algebra is the same algebra. XNOR is equality on
+  -- booleans, so it is the identity sign; NAND and NOR take Unicode's own
+  -- barred wedge and vee, which leaves the up and down arrows free.
+  word([[\not]], 0x00AC),
+  word([[\and]], 0x2227),
+  word([[\or]], 0x2228),
+  word([[\xor]], 0x22BB),
+  word([[\xnor]], 0x2261),
+  word([[\nand]], 0x22BC),
+  word([[\nor]], 0x22BD),
   word([[\bra]], 0x27E8),
   word([[\ket]], 0x27E9),
   word([[\because]], 0x2235),
