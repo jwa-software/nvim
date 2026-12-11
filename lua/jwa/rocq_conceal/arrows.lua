@@ -4,11 +4,11 @@
 -- the terminal shrinks it until it no longer reads, and given the space the
 -- source writes after the word it runs into the next operand. So every
 -- spelling here becomes a set of pieces (see Emitter:set): the arrow first,
--- and a SPACE over each character after it, which gives the arrow a second
--- cell of its own and keeps the source's space as a gap. kitty's font config
--- holds these glyphs to two cells, so a three-letter spelling leaves one blank
--- cell after its arrow. A row names the spelling whole, in plain text; the two
--- functions below make the pieces.
+-- then a SPACE that gives it a second cell of its own, and whatever is left
+-- of the spelling hidden, so every arrow takes exactly two cells and the
+-- source's space stays a gap. kitty's font config holds these glyphs to two
+-- cells. A row names the spelling whole, in plain text; the two functions
+-- below make the pieces.
 --
 -- The pieces cannot catch a longer or shorter spelling. A word's first piece
 -- carries the word boundary after its LAST letter, so `\iff` claims nothing in
@@ -34,6 +34,7 @@
 -- branch and in `fun x => ...`. `-/>` is the struck-out arrow, as
 -- `\Abjunction`.
 
+local emit = require("jwa.rocq_conceal.emit")
 local pattern = require("jwa.rocq_conceal.pattern")
 
 local SPACE = 0x20
@@ -50,14 +51,23 @@ local function word(name, codepoint)
   }
 end
 
--- An operator: the arrow over its first character, a space over each of the
--- rest, with the guards its row names in place of a word boundary.
+-- An operator: the arrow over its first character, a space over the second,
+-- and every character after that hidden outright, with the guards its row
+-- names in place of a word boundary. The arrow always takes exactly two
+-- cells, so `<->` and `-/>` line up with `->`: a space over a third character
+-- would leave a blank cell after the arrow that `->` does not have.
 local function operator(spelling, codepoint, guards)
   guards = guards or {}
   local pieces, codes = {}, {}
   for i = 1, #spelling do
     pieces[i] = pattern.literal(spelling:sub(i, i))
-    codes[i] = i == 1 and codepoint or SPACE
+    if i == 1 then
+      codes[i] = codepoint
+    elseif i == 2 then
+      codes[i] = SPACE
+    else
+      codes[i] = emit.HIDDEN
+    end
   end
   pieces[1] = pattern.not_preceded_by(guards.not_preceded_by) .. pieces[1]
   return {

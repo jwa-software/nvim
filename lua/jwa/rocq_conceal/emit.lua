@@ -40,6 +40,18 @@ local function cchar(codepoint)
   return vim.fn.nr2char(codepoint)
 end
 
+-- A piece of a set drawn as nothing at all: concealed without a cchar, which
+-- under the window's conceallevel 2 takes no cell.
+M.HIDDEN = false
+
+-- The conceal options of one piece: its replacement character, or none.
+local function conceal_char(codepoint)
+  if codepoint == M.HIDDEN then
+    return ""
+  end
+  return " cchar=" .. cchar(codepoint)
+end
+
 local function join_cluster(name)
   vim.cmd(("syntax cluster %s add=%s"):format(M.CLUSTER, name))
 end
@@ -121,8 +133,8 @@ function Emitter:set(set)
 
     local name = ("rocqNumSet%d_%d"):format(self.sets, i - 1)
     join_cluster(name)
-    vim.cmd(('syntax match %s "%s" conceal %s cchar=%s'):format(
-      name, pat, options, cchar(codes[i])))
+    vim.cmd(('syntax match %s "%s" conceal %s%s'):format(
+      name, pat, options, conceal_char(codes[i])))
   end
 end
 
