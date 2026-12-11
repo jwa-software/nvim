@@ -319,7 +319,7 @@ The **backslash words** are operators spelled as words: the set operations `\uni
 | `\add` `\sub` `\mul` `\modulo` | the arithmetic operations: plus, the minus sign (not the hyphen), dot, percent | U+002B U+2212 U+22C5 U+0025 |
 | `\negate` | the minus sign, as `\sub` | U+2212 |
 | `\min` `\max` | n-ary meet and join, for the prefix `\min x y z`: on a total order min is the meet | U+2A05 U+2A06 |
-| `\cardinality` | the number sign, the size of a collection | U+0023 |
+| `\cardinality` | lowercase Greek xi, as `\xi`, for the size of a collection | U+03BE |
 | `\map` `\ap` `\bind` | functor map, applicative apply and monadic bind as one circled family: apply inside the structure, apply a structure of functions, compose inside the structure | U+2299 U+229B U+229A |
 | `\pure` | lowercase Greek eta, as `\eta` | U+03B7 |
 | `\pow` `\increment` `\decrement` | the doubled ASCII operators `**`, `++`, `--`; on screen they read the same as a `**` or `++` written in the source | U+002A U+002B U+002D, twice each |
