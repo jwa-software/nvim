@@ -272,6 +272,7 @@ M.symbols = {
   word([[\map]], 0x2299),
   word([[\ap]], 0x229B),
   word([[\bind]], 0x229A),
+  word([[\pure]], 0x03B7),
 }
 
 return M

@@ -156,7 +156,7 @@ Definition arith_more := (a \pow b) (\negate a) (\increment n) (\decrement n).
 Definition minmax := (\min x y z) (\max x y) (\cardinality c).
 
 (* functor, applicative, monad *)
-Definition functor := (f \map x) (fs \ap xs) (m \bind f) (\map f x).
+Definition functor := (f \map x) (fs \ap xs) (m \bind f) (\map f x) (\pure x).
 
 (* the wreath product *)
 Definition wreath := G \wr H.
@@ -422,7 +422,7 @@ Definition membership_not_more_no := does_not_contain_members no_contain_member 
 Definition arith_no := \subs \substitution \addition \multiply \modulo_of \divide.
 Definition arith_more_no := \power \pows \negated \increments \decrement_of \po.
 Definition minmax_no := \minimum \maximal \mins \cardinality_of \mid.
-Definition functor_no := \maps \apply \approx_of \binding \bind_of.
+Definition functor_no := \maps \apply \approx_of \binding \bind_of pure \purely.
 Definition wreath_no := \wrap \wrt \wr_of.
 Definition binops_no := \stars \times_of \pmatrix \circs \cdotp \divide.
 Definition products_no := a \products b (a \coproducts b) \product_of \prods \coprod_of.
