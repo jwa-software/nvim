@@ -181,6 +181,7 @@ Theorem radicals : forall x, \sqrt (\cbrt x) = \cbrt (\sqrt x).
 (* ================================================================== *)
 
 Definition misc := \infty \nabla \partial \eth \clubsuit \diamondsuit \heartsuit \spadesuit.
+Definition infinities := (\inf, \pinf, \ninf).
 Definition misc_dots := \cdots \vdots \ldots \ddots \Im \Re \forall \exists \nexists.
 Definition misc_letters := \emptyset \varnothing \imath \jmath \ell \iiint \iint \sharp \flat \natural.
 Definition misc_more := \Bbbk \bigstar \diagdown \diagup \Diamond \Finv \Game \hbar \hslash.
@@ -439,6 +440,7 @@ Definition neighbours_no := (a <= b) (a >= b) (a ++ b) (a -- b).
 (* ================================================================== *)
 
 Definition misc_no := \infinity \triangles \primes \squared \iiiint \ellipsis.
+Definition infinities_no := inf pinf ninf \info \pinf_bound \ninfinite.
 Definition box_no := \box \Boxes \Box_of \boxtimes.
 Definition dirac_no := bracket brackets braces brain Bra ketone M.ket ket_of.
 Definition dirac_words_no := bra v ket \bracket \kets \Bra \ket_of.

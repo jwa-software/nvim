@@ -164,6 +164,7 @@ M.operators = {
 -- `\Product`, `\Coproduct`, `\Disjunction` and `\Conjunction`.
 M.symbols = {
   word([[\infty]], 0x221E),
+  word([[\inf]], 0x221E),
   word([[\nabla]], 0x2207),
   word([[\partial]], 0x2202),
   word([[\eth]], 0x00F0),

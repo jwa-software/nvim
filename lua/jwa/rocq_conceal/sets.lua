@@ -110,6 +110,10 @@ M.types = {
   set({ [[\\po]], "w" }, { 0x2A, 0x2A }, BACKSLASH),
   set({ [[\\incremen]], "t" }, { 0x2B, 0x2B }, BACKSLASH),
   set({ [[\\decremen]], "t" }, { 0x2D, 0x2D }, BACKSLASH),
+  -- The sign and infinity need separate cells. Use the same word end as
+  -- the unsigned spelling in latex.lua so all three match whole names.
+  set({ [[\\p]], [[inf\>]] }, { 0x2B, 0x221E }, BACKSLASH),
+  set({ [[\\n]], [[inf\>]] }, { 0x2212, 0x221E }, BACKSLASH),
 }
 
 -- Codepoints used below, named once.

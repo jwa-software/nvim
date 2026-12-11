@@ -279,7 +279,9 @@ The **backslash words** are operators spelled as words: the set operations `\uni
 
 | Write | Drawn as | Codepoint |
 |:---|:---|:---|
-| `\infty` | infinity | U+221E |
+| `\infty`, `\inf` | infinity | U+221E |
+| `\pinf` | plus sign followed by infinity | U+002B U+221E |
+| `\ninf` | minus sign followed by infinity | U+2212 U+221E |
 | `\nabla` | nabla | U+2207 |
 | `\partial` | partial differential | U+2202 |
 | `\eth` | eth | U+00F0 |
