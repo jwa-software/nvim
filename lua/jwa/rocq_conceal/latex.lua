@@ -127,6 +127,11 @@ M.operators = {
   word([[\succeeds]], 0x227B),
   word([[\precedes_or_equal_to]], 0x2AAF),
   word([[\succeeds_or_equal_to]], 0x2AB0),
+  -- The comparisons by name. The strict two are the ASCII signs themselves.
+  word([[\less_than]], 0x003C),
+  word([[\less_than_or_equal_to]], 0x2264),
+  word([[\greater_than]], 0x003E),
+  word([[\greater_than_or_equal_to]], 0x2265),
   word([[\ll]], 0x226A),
   word([[\gg]], 0x226B),
   word([[\parallel]], 0x2225),
