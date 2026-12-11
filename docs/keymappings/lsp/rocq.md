@@ -122,6 +122,7 @@ Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter
 | `Prop` | script U, subscript p | U+1D4B0 U+209A |
 | `\Universe` | script U, as `Type` | U+1D4B0 |
 | `\Proposition` `\Prop` | script U, subscript p, as `Prop` | U+1D4B0 U+209A |
+| `\SProp` | script U, subscript p, superscript s for strict propositions | U+1D4B0 U+209A U+02E2 |
 | `Empty` | double-struck zero | U+1D7D8 |
 | `Unit` | double-struck one | U+1D7D9 |
 | `\pi_1` | pi with a subscript one | U+03C0 U+2081 |

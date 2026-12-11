@@ -201,7 +201,7 @@ Theorem dirac : forall v w, \bra v \ket = \bra w \ket.
 
 (* the sorts, bare and by name *)
 Definition sorts (A : Type) (P : Prop) := Type -> Prop.
-Definition sorts_backslash := (Type) (\Universe) (Prop) (\Proposition) (\Prop).
+Definition sorts_backslash := (Type) (\Universe) (Prop) (\Proposition) (\Prop) (\SProp).
 
 (* the empty and unit types *)
 Definition empty_unit := Empty Unit (prod Unit Unit).
@@ -450,7 +450,7 @@ Definition dirac_words_no := bra v ket \bracket \kets \Bra \ket_of.
 
 (* the command Proposition keeps its word *)
 Proposition sorts_command : True.
-Definition sorts_no := \Universes \Propositions \Props \Prop_of.
+Definition sorts_no := \Universes \Propositions \Props \Prop_of SProp \SProp_of.
 Definition sorts_qualified_no := Pair Pairs Pair_of M.Type M.Prop Typeclasses Proper Props.
 
 (* Set is also a command *)

@@ -85,6 +85,7 @@ M.types = {
   set({ "Pro", "p" }, { 0x1D4B0, 0x209A }),
   set({ [[\\Propositio]], "n" }, { 0x1D4B0, 0x209A }, BACKSLASH),
   set({ [[\\Pro]], "p" }, { 0x1D4B0, 0x209A }, BACKSLASH),
+  set({ [[\\SPr]], "o", "p" }, { 0x1D4B0, 0x209A, 0x02E2 }, BACKSLASH),
   set({ [[\\pi]], "_1" }, { 0x03C0, 0x2081 }, BACKSLASH),
   set({ [[\\pi]], "_2" }, { 0x03C0, 0x2082 }, BACKSLASH),
   set({ [[\\iota]], "_1" }, { 0x03B9, 0x2081 }, BACKSLASH),
