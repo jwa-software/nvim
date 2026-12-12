@@ -184,6 +184,7 @@ Definition misc := \infty \nabla \partial \eth \clubsuit \diamondsuit \heartsuit
 Definition infinities := (\inf, \pinf, \ninf).
 Definition misc_dots := \cdots \vdots \ldots \ddots \Im \Re \forall \exists \nexists.
 Definition misc_letters := \emptyset \varnothing \imath \jmath \ell \iiint \iint \sharp \flat \natural.
+Definition empty_notation := \empty \epsilon \emptyset.
 Definition misc_more := \Bbbk \bigstar \diagdown \diagup \Diamond \Finv \Game \hbar \hslash.
 Definition misc_shapes := \lozenge \mho \prime \square \surd \wp \angle \measuredangle \sphericalangle.
 Definition misc_triangles := \complement \triangledown \triangle \vartriangle \blacklozenge \blacksquare.
@@ -439,6 +440,7 @@ Definition sorts_qualified_no := Pair Pairs Pair_of M.Type M.Prop Typeclasses Pr
 
 (* Set is also a command *)
 Definition empty_unit_no := Empty_set EmptyList unit Units Unit_of M.Unit Emptied.
+Definition empty_notation_no := empty \empty_of \emptys.
 Definition set_no := Set.
 Set Implicit Arguments.
 Unset Printing All.

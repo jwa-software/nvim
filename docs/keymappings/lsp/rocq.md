@@ -286,6 +286,7 @@ The **backslash words** are operators spelled as words: the set operations `\uni
 | `\top` `\Verum` | verum / top | U+22A4 |
 | `\bot` `\Falsum` | falsum / bottom | U+22A5 |
 | `\emptyset` `\varnothing` | empty set | U+2205 |
+| `\empty` | lowercase Greek epsilon, as `\epsilon` | U+03B5 |
 | `\imath` `\jmath` | dotless i and j | U+0131 U+0237 |
 | `\ell` | script small l | U+2113 |
 | `\iint` `\iiint` | double and triple integral | U+222C U+222D |

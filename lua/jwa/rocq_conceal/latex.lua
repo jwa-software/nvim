@@ -189,6 +189,7 @@ M.symbols = {
   word([[\Verum]], 0x22A4),
   word([[\bot]], 0x22A5),
   word([[\Falsum]], 0x22A5),
+  word([[\empty]], 0x03B5),
   word([[\emptyset]], 0x2205),
   word([[\varnothing]], 0x2205),
   word([[\imath]], 0x0131),
