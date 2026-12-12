@@ -8,8 +8,6 @@ local M = {}
 
 -- Guards for names that can occur inside qualified identifiers.
 --
---   pre      not preceded by a dot. A LEADING dot can only be a qualifier
---            separator, so this keeps `M.Nat` intact.
 --   post     after the name allow apostrophes, then refuse an identifier
 --            character or a dot that starts one. That draws three lines at
 --            once: `beta'` is drawn and `beta'x` is not; `beta_conv` and
@@ -17,23 +15,11 @@ local M = {}
 --            Rocq, where `.` before whitespace ends a sentence - so
 --            `\alpha.` is drawn - while `.` before an identifier
 --            character separates a qualifier and is not.
---   setpost  the same, minus the qualifier half. It is used by the type and
---            number-set names in sets.lua and by nothing else, because there
---            the word before the dot IS the type: Rocq's convention is that
---            the operations on a type live in a module of the same name, so
---            `Nat.add` and `Integer.add` are reached through the very word
---            being drawn. `alpha.b` is not the same shape - there `alpha`
---            names a module that happens to be spelled like a letter - so the
---            constants and the Greek letters keep the stricter guard.
+--   setpost  allows a following qualifier so that `\Nat.add` can display
+--            the number-set symbol before the operation name.
 --
 -- post needs a lookahead rather than a plain \>, because an apostrophe is in
 -- 'iskeyword' here and `beta'` is therefore ONE word to Vim.
---
--- A module name is drawn like any other occurrence of the word: `Module Nat.`,
--- `End Nat.`, `Import Nat.` and `Export Integer.` all show the symbol. No
--- guard here is involved; what makes the first two reachable is a correction
--- to Coqtail's module and section regions in coqtail.lua.
-M.pre = [[\.\@<!\<]]
 M.post = [[\%('*\%(\k\|\.\k\)\@!\)\@=]]
 M.setpost = [[\%('*\k\@!\)\@=]]
 

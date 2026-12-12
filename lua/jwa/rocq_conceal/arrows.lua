@@ -47,7 +47,6 @@ local function word(name, codepoint)
   return {
     pieces = { pattern.literal(name:sub(1, -2)), pattern.literal(name:sub(-1)) },
     codes = { codepoint, SPACE },
-    backslash = true,
   }
 end
 
@@ -73,7 +72,6 @@ local function operator(spelling, codepoint, guards)
   return {
     pieces = pieces,
     codes = codes,
-    backslash = true,
     trailing = pattern.not_followed_by(guards.not_followed_by),
   }
 end

@@ -267,6 +267,8 @@ M.symbols = {
   word([[\max]], 0x2A06),
   -- The size of a collection, `\cardinality c`, is written with lowercase xi.
   word([[\cardinality]], 0x03BE),
+  word([[\assign]], 0x2254),
+  word([[\Assignment]], 0x2254),
   -- Functor, applicative and monad, as one family of circled signs: the
   -- circle is "inside the structure". A dot applies there, an asterisk
   -- applies a structure of functions to a structure of values, a ring

@@ -458,8 +458,8 @@ syn region coqProofBody keepend
 " engine reaches the word that would have been a keyword. Unlinked on
 " purpose - it draws nothing, it only shields.
 "
-" The concealed names are unaffected: their rules are defined later and win
-" the first component's column, which is what draws `Bool.and` as its symbol.
+" A type notation such as `\Bool.and` starts at the backslash, before the
+" qualified-name match starts at the first letter.
 " A qualified name starting inside a conceal can swallow part of its symbol.
 " Listed in the proof region's contains= instead, and ordinary top-level
 " everywhere else.

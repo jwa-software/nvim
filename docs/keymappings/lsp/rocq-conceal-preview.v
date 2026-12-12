@@ -154,6 +154,7 @@ Definition arith_more := (a \pow b) (\negate a) (\increment n) (\decrement n).
 
 (* min, max and cardinality *)
 Definition minmax := (\min x y z) (\max x y) (\cardinality c).
+Definition assignment := (x \assign y) (\Assignment x y).
 
 (* functor, applicative, monad *)
 Definition functor := (f \map x) (fs \ap xs) (m \bind f) (\map f x) (\pure x).
@@ -206,14 +207,15 @@ Definition sorts (A : Type) (P : Prop) := Type -> Prop.
 Definition sorts_backslash := (Type) (\Universe) (Prop) (\Proposition) (\Prop) (\SProp).
 
 (* the empty and unit types *)
-Definition empty_unit := Empty Unit (prod Unit Unit).
+Definition empty_unit := \Empty \Unit (prod \Unit \Unit).
+Definition bool_type := \Bool.
 
 (* lists: the parameter stays beside the script L; a qualifier after keeps
    the L and its own text *)
 Definition lists := List List Nat.
 Definition lists_plus := List.Plus Nat (List.Plus.cons a l).
 Definition lists_plus_qualified := List.Pluses List.Plusx List.cons.
-Definition lists_backslash := (\List[A]) (\List[Nat]) (\List A) (List A) (\List[ \List[ A ] ]).
+Definition lists_backslash := (\List[A]) (\List[\Nat]) (\List A) (List A) (\List[ \List[ A ] ]).
 Definition lists_backslash_plus := (\List.Plus[A]) (List.Plus A) (\List.Plus.cons a l).
 Definition lists_fixed := \List.Fixed[n, A] \List.Fixed[n12,A] \List.Fixed[1002, A].
 Definition lists_fixed_nested := \List.Fixed[N2, \List.Fixed[03, B]].
@@ -222,24 +224,25 @@ Definition heterogeneous_nested := \List.Heterogeneous[F[A, B], \List.Heterogene
 Definition lists_backslash_qualified := \List.Pluses \List.Plusx \List.cons.
 
 (* decidable setoids *)
-Definition setoids := (Setoid.Decidable R) (Setoid.Decidable.T).
+Definition setoids := (\Setoid.Decidable R) (\Setoid.Decidable.T).
 
 (* the number sets; two or three glyphs each where a script is needed *)
-Definition naturals := Nat.
-Definition naturals_zero := NatWithZero.
-Definition integers := Integer.
-Definition integers_pos := PInteger.
-Definition integers_neg := NInteger.
-Definition integers_nonneg := NonNegInteger.
-Definition rationals := Rational.
-Definition rationals_pos := PRational.
-Definition rationals_neg := NRational.
-Definition complexes := Complex.
-Definition reals := Real.
-Definition reals_pos := PReal.
-Definition reals_neg := NReal.
+Definition naturals := \Nat.
+Definition naturals_zero := \Nat0.
+Definition integers := \Integer.
+Definition integers_pos := \PInteger.
+Definition integers_neg := \NInteger.
+Definition integers_nonneg := \NonNegInteger.
+Definition rationals := \Rational.
+Definition rationals_pos := \PRational.
+Definition rationals_neg := \NRational.
+Definition complexes := \Complex.
+Definition reals := \Real.
+Definition reals_pos := \PReal.
+Definition reals_neg := \NReal.
 (* drawn with a qualifier after them: the module of a type is the type *)
-Definition sets_qualified := Bool.and Nat.add NatWithZero.add PInteger.of_nat.
+Definition sets_qualified := \Bool.and \Nat.add \Nat0.Fast.add \PInteger.of_nat.
+Definition sets_fast := \Nat.Fast \Nat0.Fast \Rational.Fast.
 
 (* projections and injections *)
 Definition projections := \pi_1 \pi_2 (\pi_1 (\pi_2 p)).
@@ -268,7 +271,7 @@ Definition hebrew_dalet := \Dalet.
 
 (* primes stay after the symbol *)
 Definition primes := \alpha' \beta'' \Gamma'.
-Definition primes_more := Verum' Falsum' PInteger'.
+Definition primes_more := Verum' Falsum' \PInteger'.
 
 (* module and section names, after Module, Section and End alike; the last
    two close nothing and must draw the same *)
@@ -291,7 +294,7 @@ Definition binary := 1%nat_fast 10%nat_fast 1010%nat_fast (f 11%nat_fast).
 (* ================================================================== *)
 
 (* comments are drawn like anything else *)
-(* here in a comment: forall forsome Verum Falsum \alpha \Omega Nat Real *)
+(* here in a comment: forall forsome Verum Falsum \alpha \Omega \Nat \Real *)
 (* drawn by name: \because \therefore *)
 
 (* inside a proof the rules apply as in a statement *)
@@ -380,7 +383,7 @@ Definition colons_runs_no := (a : T) (b ::: c) (d :::: e) (f :- g).
 Class Reachable (A : T) : P :=
   { one   :: Reflexive.R A
   ; two    : Transitive.R A }.
-Definition assign_no := y := z.
+Definition assign_no := (y := z) Assignment assign \assignment \Assign \assign_of.
 
 Definition inclusions_no := \subsets \subset_of \supseteqs \sqsubseteq_rel.
 Definition comparisons_no := \less_thanx \less_than_or_equal \greater_than_or_equal_tos \less.
@@ -453,7 +456,11 @@ Definition lists_no := Lists List_map ListOf list Listed.
 Definition setoids_no := Setoid A Setoid.T Setoids Setoid.Decidables M.Setoid.Decidable Types.Typeclass.Setoid.
 Definition sets_no := NatX Integer_1 RealNumber PRealX bool Boolean Bools.
 Definition old_set_names_no := PosInteger NegInteger PosRational NegRational PosReal NegReal.
-Definition bools_no := Bool.
+Definition bools_no := Bool \Boolean.
+Definition bare_types_no := Setoid.Decidable Empty Unit Nat Nat0 Integer PInteger NInteger NonNegInteger.
+Definition bare_sets_no := Rational PRational NRational Real PReal NReal Complex Nat.Fast Nat0.Fast Rational.Fast.
+Definition nat_with_zero_no := NatWithZero \NatWithZero.
+Definition slashed_names_no := \Nat0X \PIntegerMap \Setoid.Decidables.
 Definition projections_no := \pi_3 \pi_10 \pi_1x \Pi_1 \pi_1_snd M.pi_2 \pi__1.
 Definition injections_no := \iota_3 \iota_10 \iota_1x \Iota_1 \iota_1_inl M.iota_2 \iota__1.
 

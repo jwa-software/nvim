@@ -117,12 +117,13 @@ Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter
 | `\List.Plus` | script L with a superscript plus, the non-empty list | U+2112 U+207A |
 | `\List.Fixed[n, A]` | script L with superscript n, followed by `[A]` | U+2112 U+207F |
 | `\List.Heterogeneous[A, B, C]` | square brackets with a multiplication sign between successive types | U+00D7 |
-| `Setoid.Decidable` | double-struck S with a superscript d, `\mathbb{S}^{\mathrm{d}}`; `Setoid` alone stays as written | U+1D54A U+1D48 |
+| `\Setoid.Decidable` | double-struck S with a superscript d, `\mathbb{S}^{\mathrm{d}}`; `Setoid` alone stays as written | U+1D54A U+1D48 |
 | `\Universe` | script U, the universe | U+1D4B0 |
 | `\Proposition` `\Prop` | script U, subscript p | U+1D4B0 U+209A |
 | `\SProp` | script U, subscript p, superscript s for strict propositions | U+1D4B0 U+209A U+02E2 |
-| `Empty` | double-struck zero | U+1D7D8 |
-| `Unit` | double-struck one | U+1D7D9 |
+| `\Empty` | double-struck zero | U+1D7D8 |
+| `\Unit` | double-struck one | U+1D7D9 |
+| `\Bool` | script B | U+212C |
 | `\pi_1` | pi with a subscript one | U+03C0 U+2081 |
 | `\pi_2` | pi with a subscript two | U+03C0 U+2082 |
 | `\iota_1` | iota with a subscript one | U+03B9 U+2081 |
@@ -315,6 +316,7 @@ The **backslash words** are operators spelled as words: the set operations `\uni
 | `\negate` | the minus sign, as `\sub` | U+2212 |
 | `\min` `\max` | n-ary meet and join, for the prefix `\min x y z`: on a total order min is the meet | U+2A05 U+2A06 |
 | `\cardinality` | lowercase Greek xi, as `\xi`, for the size of a collection | U+03BE |
+| `\Assignment` `\assign` | colon equals | U+2254 |
 | `\map` `\ap` `\bind` | functor map, applicative apply and monadic bind as one circled family: apply inside the structure, apply a structure of functions, compose inside the structure | U+2299 U+229B U+229A |
 | `\pure` | lowercase Greek eta, as `\eta` | U+03B7 |
 | `\pow` `\increment` `\decrement` | the doubled ASCII operators `**`, `++`, `--`; on screen they read the same as a `**` or `++` written in the source | U+002A U+002B U+002D, twice each |
@@ -383,23 +385,23 @@ Both are matched **case-sensitively**: `verum`, `VERUM`, `falsum` and `FALSUM` a
 
 Bare constants keep their names in qualified paths and at the end of a sentence, as in `a.Verum.b`, `Nat.Falsum` and `Lemma l : Verum.`.
 
-A **module or section name** follows the same rules as other occurrences. `Module Nat.` and `End Nat.` show the number-set symbol. `Import List.` and `Module Type T.` keep their spelling.
+Bare module and section names keep their spelling, including `Module Nat.`, `End Nat.` and `Section PInteger.`.
 
 Reaching the name took a correction to Coqtail rather than a rule. Coqtail wraps a module or section in a single region and puts `Module <name>` and the matching `End <name>.` in its `matchgroup`, which no rule an `after/syntax` file defines can reach - the same wall that keeps `:=` off the table. Worse, that only held while the parser knew the region was open: Coqtail sets `syn sync minlines=50`, so in a module longer than fifty lines the state is lost whenever the screen is reached by a **jump** rather than by scrolling down, and the `End` line drew the symbol or not depending on how the cursor had arrived. The three regions are redefined in `lua/jwa/rocq_conceal/coqtail.lua` with the name moved out of the match - still required, still captured for `End` to check against - so it is ordinary text in every parse state and draws the same either way. Names without a symbol keep their command colour through a match of their own.
 
 ### Number sets
 
-Type and number-set names are drawn as a letter of their own, with superscripts and subscripts where the name carries them. `\List` is listed in the main table above; the number sets are:
+Type and number-set notation requires a leading backslash. Both `NatWithZero` and `\NatWithZero` keep their spelling. Use `\Nat0` for double-struck N with subscript zero.
 
 | Written | Drawn | | Written | Drawn |
 |---------|-------|-|---------|-------|
-| `Nat` | double-struck N | | `Rational` | double-struck Q |
-| `NatWithZero` | N with subscript zero | | `PRational` | Q with superscript plus |
-| `Nat0` | N with subscript zero, as `NatWithZero` | | `NRational` | Q with superscript minus |
-| `Integer` | double-struck Z | | `Real` | double-struck R |
-| `PInteger` | Z with superscript plus | | `PReal` | R with superscript plus |
-| `NInteger` | Z with superscript minus | | `NReal` | R with superscript minus |
-| `NonNegInteger` | Z, superscript plus, subscript zero | | `Complex` | double-struck C |
+| `\Nat` `\Nat.Fast` | double-struck N | | `\Rational` `\Rational.Fast` | double-struck Q |
+| `\Nat0` | N with subscript zero | | `\PRational` | Q with superscript plus |
+| `\Nat0.Fast` | N with subscript zero | | `\NRational` | Q with superscript minus |
+| `\Integer` | double-struck Z | | `\Real` | double-struck R |
+| `\PInteger` | Z with superscript plus | | `\PReal` | R with superscript plus |
+| `\NInteger` | Z with superscript minus | | `\NReal` | R with superscript minus |
+| `\NonNegInteger` | Z, superscript plus, subscript zero | | `\Complex` | double-struck C |
 
 `\List` draws the script L and `\List.Plus` adds a superscript plus. In `\List[A]`, the brackets and the argument keep their own syntax. Bare `List` and `List.Plus` stay as written.
 
@@ -407,17 +409,17 @@ In `\List.Fixed[n12, A]`, the length `n12` appears in superscript. A length can 
 
 In `\List.Heterogeneous[F[A, B], C]`, the comma after `F[A, B]` becomes a spaced multiplication sign. The comma inside `F[A, B]` keeps its spelling. Each nested heterogeneous list supplies its own brackets and separators. Empty and single-element lists display as `[]` and `[A]`.
 
-These names are the **one group drawn with a qualifier after them**: `Nat.add` and `NatWithZero.add` are drawn, where `\alpha.b` and `Verum.b` are not. The reason is that Rocq's convention puts the operations on a type in a module of the same name - `Module Nat.` holds `Nat.add` - so the word before the dot *is* the type, and hiding it there would hide the type in exactly the position where a proof mentions it most. `alpha.b` has the same shape and not the same meaning: there `alpha` names a module that merely happens to be spelled like a letter.
+A slashed type name can precede a qualifier. For example, `\Nat.add` draws the symbol for `\Nat` followed by `.add`. The `.Fast` aliases consume the whole spelling in `\Nat.Fast`, `\Nat0.Fast` and `\Rational.Fast`.
 
-A leading dot is still refused for all of them, so the right-hand side of a path is left alone - `M.Nat` and `Core.Deduction.Verum` stay as written.
+Bare paths such as `Nat.add`, `M.Nat` and `Core.Deduction.Verum` keep their spelling.
 
 ### Codepoints outside the basic plane
 
-`\Universe`, `\Prop`, `Empty` and `Unit` use characters in the **supplementary plane**.
+`\Universe`, `\Prop`, `\Empty` and `\Unit` use characters in the **supplementary plane**.
 
 Some mathematical letters already had Unicode assignments in the Letterlike Symbols block. The script L used by `\List` is U+2112, while the script U used by `\Universe` and `\Prop` is U+1D4B0.
 
-`Empty` and `Unit` have no such history. The double-struck **digits** at U+1D7D8 are a complete run of ten with no earlier spellings and so no holes, and the type is drawn as its own cardinality: nothing inhabits `Empty`, one thing inhabits `Unit`.
+`\Empty` and `\Unit` have no such history. The double-struck **digits** at U+1D7D8 are a complete run of ten with no earlier spellings and so no holes, and the type is drawn as its own cardinality: nothing inhabits `Empty`, one thing inhabits `Unit`.
 
 Vim takes any of them: `cchar` means one character, not one byte.
 
@@ -431,11 +433,11 @@ Several number sets need **more than one glyph**, and `cchar` accepts exactly on
 
 The pieces are chained with `contained` and `nextgroup`, which is worth knowing if you ever extend the table, because the two obvious alternatives both fail. `\zs` does nothing here at all: it moves where a match is reported, not where the engine starts trying it, so a second rule still has to begin matching at a column the first rule already consumed, and only the leading glyph ever appears. A look-behind is correct but expensive - any `\@<=` drops Vim onto its backtracking engine and is then attempted at every column whether it can match or not, which measured 13 microseconds a call against 1 for a plain word rule and **doubled the whole buffer's syntax cost**. Bounding the look-behind with `\@N<=` changed nothing, so the cost is the engine choice rather than the scan distance. Chaining with `nextgroup` has neither problem and brought the total back to within seven percent of where it started.
 
-Substring collisions need no special handling, which is worth stating because it looks like they should: `Integer` inside `PInteger` is not matched, since there is no word boundary after the `P`, and `Nat` inside `NatWithZero` or `Nat0` is not matched, since the trailing guard rejects the `W` and the `0` alike. Both fall out of guards that are there for other reasons.
+The backslash anchors the start of each type name. The trailing guard keeps longer names such as `\IntegerMap` and `\NatWithZero` literal.
 
 ### Primed names
 
-A name followed only by apostrophes **is** drawn, as the symbol plus the apostrophes: `\beta'` becomes the small letter with a prime after it, `\alpha''` with two, and `PInteger'` likewise. The convention that `x'` is "another `x`" survives the substitution, which is the point.
+A name followed only by apostrophes **is** drawn, as the symbol plus the apostrophes: `\beta'` becomes the small letter with a prime after it, `\alpha''` with two, and `\PInteger'` likewise. The convention that `x'` is "another `x`" survives the substitution, which is the point.
 
 The apostrophes have to end the identifier. `beta'x` is left as written, because a name like that is its own thing rather than a derived `beta`, and reading it as a primed beta would be wrong. Everything else that merely *contains* a name is left alone for the same reason: `beta_conv`, `beta1`, `betax` and `alphabet` are all untouched.
 
@@ -460,7 +462,7 @@ nu xi omicron pi rho sigma tau upsilon phi chi psi omega
 
 The backslash is their leading guard, and their trailing guard checks the rest of the name: `\alpha_conv` and `\alpha.b` stay as written, and the same **primed-name** rule described below applies, so `\alpha'` is the letter with a prime.
 
-The product projections `\pi_1`, `\pi_2` and the sum injections `\iota_1`, `\iota_2` are drawn as their Greek letter with a subscript, and they are listed in the main table rather than here because a second glyph makes them chunked rules rather than generated ones. The `\pi` and `\iota` rows cannot fire inside them: the underscore that follows is an identifier character and the trailing guard refuses it, which is the same way `Nat` steps aside for `Nat_add_semigroup`. That guard is also what leaves `\pi_3`, `\pi_10`, `\pi_1_snd` and `\iota_1x` entirely alone - only the exact names are drawn.
+The product projections `\pi_1`, `\pi_2` and the sum injections `\iota_1`, `\iota_2` are drawn as their Greek letter with a subscript, and they are listed in the main table rather than here because a second glyph makes them chunked rules rather than generated ones. The `\pi` and `\iota` rows cannot fire inside them: the underscore that follows is an identifier character and the trailing guard refuses it, which is the same way `\Nat` steps aside for `\Nat_add_semigroup`. That guard is also what leaves `\pi_3`, `\pi_10`, `\pi_1_snd` and `\iota_1x` entirely alone - only the exact names are drawn.
 
 Both carry a **backslash**, like every Greek name. The backslash is part of the name and is concealed with the letters, so `\pi_1` still draws as two glyphs; the bare `pi_1` and `iota_1` are not drawn at all. It is also why those four rows are marked in the table that generates the chunked rules: every other row there must begin at the start of a word, and a word cannot start on a backslash.
 
@@ -589,7 +591,7 @@ The positional rule is **`contained`**, so its anchors are consulted only inside
 
 Position alone gets one case wrong, and these names carry a second guard for it: a **declaration** whose name happens to be a tactic's. A class body writes `{ lemma : P -> Q` and `; mv : A -> B`, and a brace or a semicolon is exactly what opens a tactic; a binder on a line of its own, `{rm : list A -> list A}`, reads the same way. What tells them apart is what **follows** the name - a colon means it is being declared rather than invoked - and that one lookahead covers the class field, the binder and the `:=` of a record instance alike. The lookahead crosses a **line break**, because a field wide enough to wrap puts its name and its colon on separate lines: `{ lemma` then `: forall (x : A) . P x }`. The cost is one of these written as the **argument** of another tactic, `try ipso`, which comes out plain.
 
-A **qualified name** is shielded from the tactic list by a rule of its own. `M.symmetry` and `M.transitivity` name a lemma in a module, not the tactic spelled the same way, and a keyword cannot be guarded - `symmetry` would be coloured wherever it stood. The rule wins by **position** instead: it matches the whole dotted path, so the engine has already consumed the word by the time it would have been read as a keyword. It draws nothing itself. A conceal can start inside a qualified name. Allowing a qualified name to start inside a conceal could swallow the symbol in `Nat.add`.
+A **qualified name** is shielded from the tactic list by a rule of its own. `M.symmetry` and `M.transitivity` name a lemma in a module, not the tactic spelled the same way, and a keyword cannot be guarded - `symmetry` would be coloured wherever it stood. The rule wins by **position** instead: it matches the whole dotted path, so the engine has already consumed the word by the time it would have been read as a keyword. It draws nothing itself. A conceal can start inside a qualified name. Allowing a qualified name to start inside a conceal could swallow the symbol in `\Nat.add`.
 
 What it costs, measured rather than guessed: the **secondary word of a multi-word command**. `Set`, `Open`, `Hint`, `Declare` and the locality words are matches rather than keywords - a keyword outranks every match, so while `Set` was a keyword nothing beginning on it could fire - and each phrase is anchored to the start of a sentence, which is what keeps `Definition opened := Open.` from drawing `Open` as a command. A second command on the same line as the first is not coloured, which is rare enough to accept.
 

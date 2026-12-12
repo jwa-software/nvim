@@ -100,9 +100,6 @@ end
 --
 --   pieces     the word cut into pieces, each a Vim pattern
 --   codes      one codepoint per piece
---   backslash  the word begins with a backslash and takes no leading guard:
---              the usual one is a word start, and a word cannot start on a
---              backslash, so with it in place the rule would never fire
 --   trailing   replaces the trailing guard after the LAST piece; the default
 --              is pattern.setpost. The operators among the arrows bring their
 --              own, possibly none (the empty string).
@@ -128,14 +125,8 @@ function Emitter:set(set)
   end
 
   for i = #pieces, 1, -1 do
-    local pat, options
-    if i == 1 then
-      pat = (set.backslash and "" or pattern.pre) .. pieces[1]
-      options = self.containment
-    else
-      pat = pieces[i]
-      options = "contained"
-    end
+    local pat = pieces[i]
+    local options = i == 1 and self.containment or "contained"
 
     local after = table.concat(pieces, "", i + 1)
     if after ~= "" then
