@@ -138,6 +138,7 @@ Definition much := (a \ll b) (b \gg a).
 
 (* more relations *)
 Definition relations := (l \parallel m) (R \bowtie S) (R \Join S) (N \ltimes H) (H \rtimes N) (a \smile b) (a \frown b).
+Definition semidirect_aliases := (N \left H) (H \right N).
 Definition subgroup := (N \lhd G) (G \rhd N) (N \unlhd G) (G \unrhd N) (a <| b |> c).
 
 (* set operations *)
@@ -389,6 +390,7 @@ Definition inclusions_no := \subsets \subset_of \supseteqs \sqsubseteq_rel.
 Definition comparisons_no := \less_thanx \less_than_or_equal \greater_than_or_equal_tos \less.
 Definition much_no := \lll \ggg \llcorner \ll_of.
 Definition relations_no := \parallels \bowties \Joins \join \ltimes_of \smiles \frowned.
+Definition semidirect_aliases_no := left right \leftmost \right_of.
 Definition subgroup_no := \lhds \rhd_of \unlhdx.
 Definition setops_no := \capital \cups \sqcaps \cup_of.
 

@@ -224,7 +224,8 @@ Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter
 | `\ll` `\gg` | much less than, much greater than | U+226A U+226B |
 | `\parallel` | parallel to | U+2225 |
 | `\bowtie` `\Join` | bowtie, join (its own codepoint, so the two differ) | U+22C8 U+2A1D |
-| `\ltimes` `\rtimes` | left and right semidirect product | U+22C9 U+22CA |
+| `\ltimes` `\left` | left semidirect product | U+22C9 |
+| `\rtimes` `\right` | right semidirect product | U+22CA |
 | `\smile` `\frown` | smile, frown | U+2323 U+2322 |
 | `\subset` | subset of | U+2282 |
 | `\supset` | superset of | U+2283 |
