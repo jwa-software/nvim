@@ -76,6 +76,7 @@ function M.apply()
 
   each(sets.types, function(s) emitter:set(s) end)
   emitter:fixed_list() -- The full notation takes precedence over \List.
+  require("jwa.rocq_conceal.heterogeneous").apply()
   each(arrows, function(s) emitter:set(s) end)
 
   each(operators, function(row) emitter:match(row) end)

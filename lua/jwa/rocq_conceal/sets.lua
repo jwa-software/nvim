@@ -3,8 +3,8 @@
 -- The backslash sorts share a script U. \Prop adds a subscript p, and
 -- \SProp also adds a superscript s. Their bare Rocq names stay literal.
 --
--- \List yields to the longer \List.Plus at a word boundary. Brackets and
--- parameters following either spelling keep their own syntax.
+-- The plain \List rule must yield the entire prefix to the heterogeneous
+-- list renderer; otherwise its script L survives before the opening bracket.
 --
 -- The projections and injections need a second glyph for their subscript.
 -- The Greek rows for \pi and \iota reject the following underscore.
@@ -22,11 +22,12 @@ local function set(pieces, codes, options)
 end
 
 local BACKSLASH = { backslash = true }
+local plain_list = [[\\List]] .. pattern.not_followed_by_word(".Plus") .. [[\%(\.Heterogeneous\[\)\@!]]
 
 local M = {}
 
 M.types = {
-  set({ [[\\List]] .. pattern.not_followed_by_word(".Plus") }, { 0x2112 }, BACKSLASH),
+  set({ plain_list }, { 0x2112 }, BACKSLASH),
   set({ [[\\List]], pattern.literal(".Plus") }, { 0x2112, 0x207A }, BACKSLASH),
   -- A decidable setoid is double-struck S with a superscript d, LaTeX's
   -- \mathbb{S}^{\mathrm{d}}. Only the whole name is drawn: `Setoid` alone,
