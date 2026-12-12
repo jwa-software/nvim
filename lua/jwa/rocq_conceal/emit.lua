@@ -63,18 +63,34 @@ function Emitter:match(row)
     self:next_item_name(), pat, self.containment, cchar(codepoint)))
 end
 
--- Only the prefix can start this chain. It checks for a decimal exponent
--- followed by }[ so ordinary digits and braces keep their own syntax.
+-- Validate the whole length before starting the chain. An unsupported
+-- letter (X, Y or Z) must keep the entire argument readable in its source form.
 function Emitter:fixed_list()
-  local superscripts = { 0x2070, 0x00B9, 0x00B2, 0x00B3, 0x2074, 0x2075, 0x2076, 0x2077, 0x2078, 0x2079 }
-  join_cluster("rocqFixedList,rocqFixedListDigit,rocqFixedListEnd")
-  vim.cmd([[syntax match rocqFixedListEnd /}/ contained conceal]])
-  for index, codepoint in ipairs(superscripts) do
-    vim.cmd(("syntax match rocqFixedListDigit /%d/ contained conceal cchar=%s nextgroup=rocqFixedListDigit,rocqFixedListEnd")
-      :format(index - 1, cchar(codepoint)))
+  local superscripts = {
+    ["0"] = 0x2070, ["1"] = 0x00B9, ["2"] = 0x00B2, ["3"] = 0x00B3, ["4"] = 0x2074,
+    ["5"] = 0x2075, ["6"] = 0x2076, ["7"] = 0x2077, ["8"] = 0x2078, ["9"] = 0x2079,
+    a = 0x1D43, b = 0x1D47, c = 0x1D9C, d = 0x1D48, e = 0x1D49, f = 0x1DA0,
+    g = 0x1D4D, h = 0x02B0, i = 0x2071, j = 0x02B2, k = 0x1D4F, l = 0x02E1,
+    m = 0x1D50, n = 0x207F, o = 0x1D52, p = 0x1D56, q = 0x107A5, r = 0x02B3,
+    s = 0x02E2, t = 0x1D57, u = 0x1D58, v = 0x1D5B, w = 0x02B7, x = 0x02E3,
+    y = 0x02B8, z = 0x1DBB,
+    A = 0x1D2C, B = 0x1D2E, C = 0xA7F2, D = 0x1D30, E = 0x1D31, F = 0xA7F3,
+    G = 0x1D33, H = 0x1D34, I = 0x1D35, J = 0x1D36, K = 0x1D37, L = 0x1D38,
+    M = 0x1D39, N = 0x1D3A, O = 0x1D3C, P = 0x1D3E, Q = 0xA7F4, R = 0x1D3F,
+    S = 0xA7F1, T = 0x1D40, U = 0x1D41, V = 0x2C7D, W = 0x1D42,
+  }
+  local chars = vim.tbl_keys(superscripts)
+  table.sort(chars)
+  join_cluster("rocqFixedList,rocqFixedListChar,rocqFixedListSep")
+  -- The comma supplies the opening element bracket. Its closing bracket
+  -- is already present in the source, including for nested lists.
+  vim.cmd([[syntax match rocqFixedListSep /\s*,\s*/ contained conceal cchar=[]])
+  for _, char in ipairs(chars) do
+    vim.cmd(([[syntax match rocqFixedListChar /\C%s/ contained conceal cchar=%s nextgroup=rocqFixedListChar,rocqFixedListSep]])
+      :format(char, cchar(superscripts[char])))
   end
-  vim.cmd(([[syntax match rocqFixedList /\\List\.Fixed\^{\ze[0-9]\+}\[/ %s conceal cchar=%s nextgroup=rocqFixedListDigit]])
-    :format(self.containment, cchar(0x2112)))
+  vim.cmd(([[syntax match rocqFixedList /\C\\List\.Fixed\[\s*\ze[%s]\+\s*,/ %s conceal cchar=%s nextgroup=rocqFixedListChar]])
+    :format(table.concat(chars), self.containment, cchar(0x2112)))
 end
 
 -- A word drawn as several glyphs. 'cchar' takes one, so the word is cut into

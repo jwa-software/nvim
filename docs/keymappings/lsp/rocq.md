@@ -115,7 +115,7 @@ Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter
 |---------|-------|-----------|
 | `\List` | script L | U+2112 |
 | `\List.Plus` | script L with a superscript plus, the non-empty list | U+2112 U+207A |
-| `\List.Fixed^{7}[A]` | script L with superscript 7, followed by `[A]` | U+2112 U+2077 |
+| `\List.Fixed[n, A]` | script L with superscript n, followed by `[A]` | U+2112 U+207F |
 | `Setoid.Decidable` | double-struck S with a superscript d, `\mathbb{S}^{\mathrm{d}}`; `Setoid` alone stays as written | U+1D54A U+1D48 |
 | `\Universe` | script U, the universe | U+1D4B0 |
 | `\Proposition` `\Prop` | script U, subscript p | U+1D4B0 U+209A |
@@ -401,7 +401,7 @@ Type and number-set names are drawn as a letter of their own, with superscripts 
 
 `\List` draws the script L and `\List.Plus` adds a superscript plus. In `\List[A]`, the brackets and the argument keep their own syntax. Bare `List` and `List.Plus` stay as written.
 
-For a fixed-length list, write one or more decimal digits between `^{` and `}[`. Each digit becomes a superscript, including leading zeros. The element type keeps its usual display, so fixed-length lists can nest.
+In `\List.Fixed[n12, A]`, the length `n12` appears in superscript. A length can mix ASCII letters and digits, preserving case and leading zeros. If a length contains uppercase `X`, `Y` or `Z`, which lack superscript forms, the ordinary `\List` rule applies and the arguments keep their source spelling. The element type keeps its usual display, including nested lists such as `\List.Fixed[N2, \List.Fixed[k3, A]]`.
 
 These names are the **one group drawn with a qualifier after them**: `Nat.add` and `NatWithZero.add` are drawn, where `\alpha.b` and `Verum.b` are not. The reason is that Rocq's convention puts the operations on a type in a module of the same name - `Module Nat.` holds `Nat.add` - so the word before the dot *is* the type, and hiding it there would hide the type in exactly the position where a proof mentions it most. `alpha.b` has the same shape and not the same meaning: there `alpha` names a module that merely happens to be spelled like a letter.
 

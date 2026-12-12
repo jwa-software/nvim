@@ -214,8 +214,8 @@ Definition lists_plus := List.Plus Nat (List.Plus.cons a l).
 Definition lists_plus_qualified := List.Pluses List.Plusx List.cons.
 Definition lists_backslash := (\List[A]) (\List[Nat]) (\List A) (List A) (\List[ \List[ A ] ]).
 Definition lists_backslash_plus := (\List.Plus[A]) (List.Plus A) (\List.Plus.cons a l).
-Definition lists_fixed := \List.Fixed^{7}[A] \List.Fixed^{1002}[A].
-Definition lists_fixed_nested := \List.Fixed^{22}[\List.Fixed^{03}[B]].
+Definition lists_fixed := \List.Fixed[n, A] \List.Fixed[n12,A] \List.Fixed[1002, A].
+Definition lists_fixed_nested := \List.Fixed[N2, \List.Fixed[03, B]].
 Definition lists_backslash_qualified := \List.Pluses \List.Plusx \List.cons.
 
 (* decidable setoids *)
@@ -443,7 +443,7 @@ Unset Printing All.
 Set Printing All.
 
 Definition lists_backslash_no := \Lists \List_of \list[A].
-Definition lists_fixed_no := List.Fixed^{7}[A] \List.Fixed^{}[A] \List.Fixed^{n}[A] \List.Fixed^{7}.
+Definition lists_fixed_no := List.Fixed[n, A] \List.Fixed[, A] \List.Fixed[nX2, A] \List.Fixed[n+1, A] \List.Fixed^{7}[A].
 Definition lists_no := Lists List_map ListOf list Listed.
 Definition setoids_no := Setoid A Setoid.T Setoids Setoid.Decidables M.Setoid.Decidable Types.Typeclass.Setoid.
 Definition sets_no := NatX Integer_1 RealNumber PRealX bool Boolean Bools.
