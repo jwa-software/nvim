@@ -207,7 +207,7 @@ Definition sorts (A : Type) (P : Prop) := Type -> Prop.
 Definition sorts_backslash := (Type) (\Universe) (Prop) (\Proposition) (\Prop) (\SProp).
 
 (* the empty and unit types *)
-Definition empty_unit := \Empty \Unit (prod \Unit \Unit).
+Definition void_unit := \Void \Unit (prod \Unit \Unit).
 Definition bool_type := \Bool.
 
 (* lists: the parameter stays beside the script L; a qualifier after keeps
@@ -442,7 +442,7 @@ Definition sorts_no := \Universes \Propositions \Props \Prop_of SProp \SProp_of.
 Definition sorts_qualified_no := Pair Pairs Pair_of M.Type M.Prop Typeclasses Proper Props.
 
 (* Set is also a command *)
-Definition empty_unit_no := Empty_set EmptyList unit Units Unit_of M.Unit Emptied.
+Definition void_unit_no := \Empty \Voids \Void_of Empty_set EmptyList unit Units Unit_of M.Unit Emptied.
 Definition empty_notation_no := empty \empty_of \emptys.
 Definition set_no := Set.
 Set Implicit Arguments.
@@ -457,7 +457,7 @@ Definition setoids_no := Setoid A Setoid.T Setoids Setoid.Decidables M.Setoid.De
 Definition sets_no := NatX Integer_1 RealNumber PRealX bool Boolean Bools.
 Definition old_set_names_no := PosInteger NegInteger PosRational NegRational PosReal NegReal.
 Definition bools_no := Bool \Boolean.
-Definition bare_types_no := Setoid.Decidable Empty Unit Nat Nat0 Integer PInteger NInteger NonNegInteger.
+Definition bare_types_no := Setoid.Decidable Void Unit Nat Nat0 Integer PInteger NInteger NonNegInteger.
 Definition bare_sets_no := Rational PRational NRational Real PReal NReal Complex Nat.Fast Nat0.Fast Rational.Fast.
 Definition nat_with_zero_no := NatWithZero \NatWithZero.
 Definition slashed_names_no := \Nat0X \PIntegerMap \Setoid.Decidables.

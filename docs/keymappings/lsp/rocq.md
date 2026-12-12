@@ -121,7 +121,7 @@ Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter
 | `\Universe` | script U, the universe | U+1D4B0 |
 | `\Proposition` `\Prop` | script U, subscript p | U+1D4B0 U+209A |
 | `\SProp` | script U, subscript p, superscript s for strict propositions | U+1D4B0 U+209A U+02E2 |
-| `\Empty` | double-struck zero | U+1D7D8 |
+| `\Void` | double-struck zero | U+1D7D8 |
 | `\Unit` | double-struck one | U+1D7D9 |
 | `\Bool` | double-struck B | U+1D539 |
 | `\pi_1` | pi with a subscript one | U+03C0 U+2081 |
@@ -415,11 +415,11 @@ Bare paths such as `Nat.add`, `M.Nat` and `Core.Deduction.Verum` keep their spel
 
 ### Codepoints outside the basic plane
 
-`\Universe`, `\Prop`, `\Empty` and `\Unit` use characters in the **supplementary plane**.
+`\Universe`, `\Prop`, `\Void` and `\Unit` use characters in the **supplementary plane**.
 
 Some mathematical letters already had Unicode assignments in the Letterlike Symbols block. The script L used by `\List` is U+2112, while the script U used by `\Universe` and `\Prop` is U+1D4B0.
 
-`\Empty` and `\Unit` have no such history. The double-struck **digits** at U+1D7D8 are a complete run of ten with no earlier spellings and so no holes, and the type is drawn as its own cardinality: nothing inhabits `Empty`, one thing inhabits `Unit`.
+The double-struck **digits** form a consecutive block starting at U+1D7D8. The digits for `\Void` and `\Unit` show how many inhabitants each type has.
 
 Vim takes any of them: `cchar` means one character, not one byte.
 

@@ -33,7 +33,7 @@ M.types = {
   -- `Setoid.T` and `Setoid.Decidables` stay as written.
   set({ "Setoid", pattern.literal(".Decidable") }, { 0x1D54A, 0x1D48 }),
   set({ "Bool" }, { 0x1D539 }),
-  set({ "Empty" }, { 0x1D7D8 }),
+  set({ "Void" }, { 0x1D7D8 }),
   set({ "Unit" }, { 0x1D7D9 }),
   set({ "Propositio", "n" }, { 0x1D4B0, 0x209A }),
   set({ "Pro", "p" }, { 0x1D4B0, 0x209A }),
