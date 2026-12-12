@@ -32,7 +32,7 @@ M.types = {
   -- \mathbb{S}^{\mathrm{d}}. Only the whole name is drawn: `Setoid` alone,
   -- `Setoid.T` and `Setoid.Decidables` stay as written.
   set({ "Setoid", pattern.literal(".Decidable") }, { 0x1D54A, 0x1D48 }),
-  set({ "Bool" }, { 0x212C }),
+  set({ "Bool" }, { 0x1D539 }),
   set({ "Empty" }, { 0x1D7D8 }),
   set({ "Unit" }, { 0x1D7D9 }),
   set({ "Propositio", "n" }, { 0x1D4B0, 0x209A }),
@@ -58,6 +58,8 @@ M.types = {
   set({ "Real" }, { 0x211D }),
   set({ "PRe", "al" }, { 0x211D, 0x207A }),
   set({ "NRe", "al" }, { 0x211D, 0x207B }),
+  set({ "assig", [[n\>]] }, { 0x3A, 0x3D }),
+  set({ "Assignmen", [[t\>]] }, { 0x3A, 0x3D }),
   -- Power, increment and decrement by name, drawn as the doubled ASCII
   -- operators of the C family: two glyphs each, so they sit here among the
   -- chunked rows rather than in latex.lua.

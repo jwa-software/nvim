@@ -123,7 +123,7 @@ Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter
 | `\SProp` | script U, subscript p, superscript s for strict propositions | U+1D4B0 U+209A U+02E2 |
 | `\Empty` | double-struck zero | U+1D7D8 |
 | `\Unit` | double-struck one | U+1D7D9 |
-| `\Bool` | script B | U+212C |
+| `\Bool` | double-struck B | U+1D539 |
 | `\pi_1` | pi with a subscript one | U+03C0 U+2081 |
 | `\pi_2` | pi with a subscript two | U+03C0 U+2082 |
 | `\iota_1` | iota with a subscript one | U+03B9 U+2081 |
@@ -316,7 +316,7 @@ The **backslash words** are operators spelled as words: the set operations `\uni
 | `\negate` | the minus sign, as `\sub` | U+2212 |
 | `\min` `\max` | n-ary meet and join, for the prefix `\min x y z`: on a total order min is the meet | U+2A05 U+2A06 |
 | `\cardinality` | lowercase Greek xi, as `\xi`, for the size of a collection | U+03BE |
-| `\Assignment` `\assign` | colon equals | U+2254 |
+| `\Assignment` `\assign` | ASCII `:=` (two cells) | U+003A U+003D |
 | `\map` `\ap` `\bind` | functor map, applicative apply and monadic bind as one circled family: apply inside the structure, apply a structure of functions, compose inside the structure | U+2299 U+229B U+229A |
 | `\pure` | lowercase Greek eta, as `\eta` | U+03B7 |
 | `\pow` `\increment` `\decrement` | the doubled ASCII operators `**`, `++`, `--`; on screen they read the same as a `**` or `++` written in the source | U+002A U+002B U+002D, twice each |
