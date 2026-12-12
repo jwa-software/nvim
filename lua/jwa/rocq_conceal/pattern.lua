@@ -6,17 +6,16 @@
 
 local M = {}
 
--- The two guards every word-shaped rule carries. Ordinary identifiers, unlike
--- the reserved quantifiers in words.lua, turn up inside qualified names.
+-- Guards for names that can occur inside qualified identifiers.
 --
 --   pre      not preceded by a dot. A LEADING dot can only be a qualifier
---            separator, so this alone kills `a.Verum.b` and `Nat.Verum`.
+--            separator, so this keeps `M.Nat` intact.
 --   post     after the name allow apostrophes, then refuse an identifier
 --            character or a dot that starts one. That draws three lines at
 --            once: `beta'` is drawn and `beta'x` is not; `beta_conv` and
 --            `betax` are not; and a TRAILING dot stays ambiguous as it is in
 --            Rocq, where `.` before whitespace ends a sentence - so
---            `Lemma l : Verum.` is drawn - while `.` before an identifier
+--            `\alpha.` is drawn - while `.` before an identifier
 --            character separates a qualifier and is not.
 --   setpost  the same, minus the qualifier half. It is used by the type and
 --            number-set names in sets.lua and by nothing else, because there
@@ -31,17 +30,12 @@ local M = {}
 -- 'iskeyword' here and `beta'` is therefore ONE word to Vim.
 --
 -- A module name is drawn like any other occurrence of the word: `Module Nat.`,
--- `End Nat.`, `Import List.` and `Export Integer.` all show the symbol. No
+-- `End Nat.`, `Import Nat.` and `Export Integer.` all show the symbol. No
 -- guard here is involved; what makes the first two reachable is a correction
 -- to Coqtail's module and section regions in coqtail.lua.
 M.pre = [[\.\@<!\<]]
 M.post = [[\%('*\%(\k\|\.\k\)\@!\)\@=]]
 M.setpost = [[\%('*\k\@!\)\@=]]
-
--- An ordinary identifier between the two guards.
-function M.word(name)
-  return M.pre .. name .. M.post
-end
 
 -- A spelling matched character for character: under 'magic' only these are
 -- special. `<`, `>`, `|` and `-` are plain characters on their own.

@@ -10,7 +10,7 @@
 -- you know what the option means: it lists the modes in which the CURSOR LINE
 -- is *also* concealed. Every other line is concealed regardless. So listing
 -- only `n` gives concealed text while you move around in normal mode, and the
--- raw `forall` back on the line you are working on the moment you enter insert
+-- raw `\forall` back on the line you are working on the moment you enter insert
 -- or visual mode - which is when you need the real columns, because a
 -- concealed word occupies one cell instead of six and the cursor's true column
 -- stops matching where it is drawn.
@@ -38,7 +38,7 @@ require("jwa.rocq_theme").setup()
 vim.api.nvim_buf_create_user_command(0, "RocqConceal", function()
     vim.wo.conceallevel = 2
 end, {
-    desc = "Show forall and exists as symbols in this window",
+    desc = "Show Rocq notation as symbols in this window",
 })
 
 vim.api.nvim_buf_create_user_command(0, "RocqUnconceal", function()

@@ -11,7 +11,6 @@
 --
 -- The tables are data, one module each:
 --
---   words.lua      reserved words, as :syntax keyword
 --   operators.lua  ASCII operators and the named constants, with the
 --                  backslash-word operators of latex.lua and the %nat_fast
 --                  literals of nat_fast.lua in their place
@@ -27,8 +26,8 @@
 -- understood:
 --
 --   * A region only matches the items its own contains= names, and Coqtail
---     wraps every interesting position in one. Without containedin=ALL a rule
---     is created, listed by :syntax list, and never fires.
+--     wraps most terms in one. The conceal rules use containedin= to reach
+--     those terms without redefining Coqtail's regions.
 --   * Keywords outrank matches whatever the definition order, and only another
 --     keyword can override one.
 --
@@ -42,29 +41,26 @@ local greek = require("jwa.rocq_conceal.greek")
 local latex = require("jwa.rocq_conceal.latex")
 local operators = require("jwa.rocq_conceal.operators")
 local sets = require("jwa.rocq_conceal.sets")
-local words = require("jwa.rocq_conceal.words")
 
 local M = {}
 
--- containedin=ALL, minus one group: a STRING. A notation string is the literal
--- spelling the parser accepts, so drawing `Notation "~ A"` as a symbol
--- misreports the very line that declares it - and that line is where a
--- reader goes to learn what to type. Comments keep their symbols: prose reads
--- better with them, and a comment claims nothing about what parses. Adding
--- `,coqComment` here is the whole change if that is ever wanted.
---
--- Two group names, because the two syntax files disagree about what a
--- notation's string is: the lexical file has one coqString, Coqtail gives a
--- notation its own coqNotationString. Naming both costs nothing.
---
--- And the conceal rules themselves, as a cluster (emit.lua says why), so
--- that `forall` cannot draw a second glyph inside `\forall`.
---
--- And rocqNotImplies (coqtail.lua), which may begin inside a string: the
--- struck-out arrow would otherwise begin inside IT there, at the same column,
--- and draw `-/>` in a notation string after all.
-local CONTAINMENT = "containedin=ALLBUT,coqString,coqNotationString,rocqNotImplies,@"
-  .. emit.CLUSTER
+-- Source, goals and info load different grammars. Read their syntax groups
+-- once per load: consulting the large @rocqConceals exclusion in every rule
+-- during a redraw can exhaust 'redrawtime'. Only grammar groups can host a
+-- conceal, so generated rules cannot nest inside one another on reload.
+local function containment()
+  -- coqtail.lua defines these additional parents after this list is built.
+  -- Its rocqNotImplies can also occur inside a string and must stay literal.
+  local parents = { "rocqModName", "rocqModDot", "rocqNotationDot" }
+  for line in vim.fn.execute("syntax list"):gmatch("[^\n]+") do
+    local group = line:match("^([%w_]+)%s+xxx")
+    if group and (group:match("^coq") or group:match("^elpi"))
+        and group ~= "coqString" and group ~= "coqNotationString" then
+      table.insert(parents, group)
+    end
+  end
+  return "containedin=" .. table.concat(parents, ",")
+end
 
 local function each(rows, define)
   for _, row in ipairs(rows) do
@@ -73,16 +69,15 @@ local function each(rows, define)
 end
 
 function M.apply()
-  local emitter = emit.new(CONTAINMENT)
+  local emitter = emit.new(containment())
 
   coqtail.module_name()
   coqtail.not_implies()
 
   each(sets.types, function(s) emitter:set(s) end)
-  each(sets.structures, function(s) emitter:set(s) end)
+  emitter:fixed_list() -- The full notation takes precedence over \List.
   each(arrows, function(s) emitter:set(s) end)
 
-  each(words, function(row) emitter:keyword(row) end)
   each(operators, function(row) emitter:match(row) end)
   each(latex.symbols, function(row) emitter:match(row) end)
   each(greek, function(row) emitter:match(row) end)

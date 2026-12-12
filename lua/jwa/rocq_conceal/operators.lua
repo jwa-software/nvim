@@ -85,8 +85,6 @@ local symbols = {
 }
 
 local constants = {
-  { pattern.word("Verum"), 0x22A4 },
-  { pattern.word("Falsum"), 0x22A5 },
   { pattern.backslash_identifier([[\Alef]]), 0x2135 },
   { pattern.backslash_identifier([[\Bet]]), 0x2136 },
   { pattern.backslash_identifier([[\Gimel]]), 0x2137 },

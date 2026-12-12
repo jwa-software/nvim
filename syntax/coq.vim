@@ -24,8 +24,8 @@
 "     :let g:rocq_lexical_syntax = 0
 "     :edit
 "
-" The conceal rules in lua/jwa/rocq_conceal/ work with either, since they are
-" containedin=ALL. What they skip under this file are the corrections written
+" The conceal rules in lua/jwa/rocq_conceal/ take their parent groups from
+" the loaded syntax. What they skip under this file are the corrections written
 " against Coqtail's own group names - see the guards there.
 
 if exists('b:current_syntax')
@@ -175,9 +175,7 @@ syn match coqProofConstructor contained
 " start and end text, drawn through matchgroup. As keywords they would take
 " the column from the region - a keyword outranks a region start - and the
 " region would never open, leaving every tactic inside it uncoloured.
-" Tactic language inside a proof. `let` and `as` are here because the
-" declared vocabulary uses them; `forall` and `fun` because they are
-" concealed as symbols and take the Conceal colour rather than this one.
+" Keywords in the proof body include bare binders and tactic clauses.
 "
 " `exists` and `exists2` are NOT here, and are out of the term keywords
 " above for the same reason: the quantifier is spelled `forsome` in this
@@ -386,7 +384,7 @@ syn keyword coqTactic barbara
 " tactic. `lemma` is the same case against Rocq's own `Lemma`, which `syn
 " case match` at the top already keeps apart. `exists` is the witness
 " introduction, which is why the quantifier it introduces is spelled
-" `forsome` and concealed while this word is left as written. A keyword
+" `\forsome` and concealed while this word is left as written. A keyword
 " would colour both halves of such a line; position colours the tactic and
 " leaves the argument alone. That is the line this file draws between these
 " and `dni`, `dne`, `congru`, `de morgan` and `hs`, which are declared
@@ -462,9 +460,7 @@ syn region coqProofBody keepend
 "
 " The concealed names are unaffected: their rules are defined later and win
 " the first component's column, which is what draws `Bool.and` as its symbol.
-" NOT containedin=ALL, which is the obvious spelling and the wrong one: the
-" conceal rules carry it too, so the two nested inside each other and
-" `Bool.and` came out hidden with no symbol at all instead of drawn as one.
+" A qualified name starting inside a conceal can swallow part of its symbol.
 " Listed in the proof region's contains= instead, and ordinary top-level
 " everywhere else.
 syn match coqQualified "\<[[:digit:]']\@!\k\+\%(\.[[:digit:]']\@!\k\+\)\+"

@@ -1,8 +1,7 @@
 -- Turns rows of the conceal tables into Vim syntax items.
 --
--- Three shapes of row:
+-- Two shapes of row:
 --
---   keyword  { word, codepoint }     a :syntax keyword
 --   match    { pattern, codepoint }  a :syntax match
 --   set      see Emitter:set below   a chain of matches, one glyph each
 --
@@ -13,13 +12,8 @@ local pattern = require("jwa.rocq_conceal.pattern")
 
 local M = {}
 
--- Every item made here joins this cluster, and init.lua's containedin= names
--- it after ALLBUT, so no conceal rule can begin INSIDE another. Without that,
--- `\forall` drew two glyphs: its own match took the whole word, the `forall`
--- keyword was still allowed to start at the `f` inside it, and the outer match
--- was left with only the backslash to draw. A cluster, not a name pattern,
--- because a pattern in a group list is expanded when the command runs and
--- misses every group defined after it; a cluster is looked up when matching.
+-- Coqtail's -/> colour correction is defined before these items. Referring
+-- to a cluster lets that correction exclude each arrow piece as it is added.
 M.CLUSTER = "rocqConceals"
 
 local Emitter = {}
@@ -32,7 +26,7 @@ function M.new(containment)
 end
 
 -- 'cchar' takes exactly one character, but any character: a space included,
--- which is how the arrows and the structures draw a gap. A plain U+0020
+-- which is how the arrows draw a gap. A plain U+0020
 -- survives as the value of `cchar=` at the end of the command, which was
 -- checked rather than assumed, since whitespace ends every other argument on
 -- that line.
@@ -63,19 +57,24 @@ function Emitter:next_item_name()
   return name
 end
 
--- Keywords outrank matches whatever the definition order, and only another
--- keyword can override one. Coqtail declares `forall` with :syn keyword, so
--- ours must be a keyword too.
-function Emitter:keyword(row)
-  local word, codepoint = row[1], row[2]
-  vim.cmd(("syntax keyword %s %s conceal %s cchar=%s"):format(
-    self:next_item_name(), word, self.containment, cchar(codepoint)))
-end
-
 function Emitter:match(row)
   local pat, codepoint = row[1], row[2]
   vim.cmd(('syntax match %s "%s" conceal %s cchar=%s'):format(
     self:next_item_name(), pat, self.containment, cchar(codepoint)))
+end
+
+-- Only the prefix can start this chain. It checks for a decimal exponent
+-- followed by }[ so ordinary digits and braces keep their own syntax.
+function Emitter:fixed_list()
+  local superscripts = { 0x2070, 0x00B9, 0x00B2, 0x00B3, 0x2074, 0x2075, 0x2076, 0x2077, 0x2078, 0x2079 }
+  join_cluster("rocqFixedList,rocqFixedListDigit,rocqFixedListEnd")
+  vim.cmd([[syntax match rocqFixedListEnd /}/ contained conceal]])
+  for index, codepoint in ipairs(superscripts) do
+    vim.cmd(("syntax match rocqFixedListDigit /%d/ contained conceal cchar=%s nextgroup=rocqFixedListDigit,rocqFixedListEnd")
+      :format(index - 1, cchar(codepoint)))
+  end
+  vim.cmd(([[syntax match rocqFixedList /\\List\.Fixed\^{\ze[0-9]\+}\[/ %s conceal cchar=%s nextgroup=rocqFixedListDigit]])
+    :format(self.containment, cchar(0x2112)))
 end
 
 -- A word drawn as several glyphs. 'cchar' takes one, so the word is cut into
@@ -101,7 +100,7 @@ end
 --
 -- Emitted back to front so every nextgroup target exists before it is named,
 -- and numbered per set so two sets sharing a piece spelling - "al" ends both
--- PosRational and PosReal - cannot chain into each other's tail. Piece one
+-- PRational and PReal - cannot chain into each other's tail. Piece one
 -- carries both guards and, through \ze, requires the rest of the word to
 -- follow, which is what leaves the later pieces nothing to re-check.
 function Emitter:set(set)

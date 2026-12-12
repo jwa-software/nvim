@@ -107,21 +107,18 @@ These answer in the Info panel, using the term under the cursor (or the visual s
 
 ## Symbols
 
-Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter name in both cases, written with a backslash ([below](#greek-letters)), so a statement reads closer to how it would be written on paper. It is on by default, and it applies everywhere in the file - inside theorem statements, inside definitions, and inside comments alike - with one exception: **a string**. `Notation "~ A" := (Negation A)` keeps its tilde, because that string is the literal spelling the parser accepts and the line is where a reader goes to learn what to type; drawing it as the symbol would make the declaration claim something it does not. Comments are left concealed on purpose - prose reads better with the symbols, and a comment claims nothing about what parses - with no exceptions. A word that is also ordinary **English** is the trap here: a comment explaining why one thing follows from another came out with a proof sign in the middle of it. The answer is the backslash: `\because` and `\therefore` are the spellings that draw, and the bare words are left alone everywhere. **`exists`** is left alone entirely: it is the tactic that introduces a witness, and `forsome` is the spelling that wants the quantifier. The same trap took `contains`, `All` and `Any`, which were dropped outright.
+Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter name in both cases, written with a backslash ([below](#greek-letters)), so a statement reads closer to how it would be written on paper. It is on by default, and it applies everywhere in the file - inside theorem statements, inside definitions, and inside comments alike - with one exception: **a string**. `Notation "~ A" := (Negation A)` keeps its tilde, because that string is the literal spelling the parser accepts and the line is where a reader goes to learn what to type; drawing it as the symbol would make the declaration claim something it does not. Comments are left concealed on purpose - prose reads better with the symbols, and a comment claims nothing about what parses - with no exceptions. A word that is also ordinary **English** is the trap here: a comment explaining why one thing follows from another came out with a proof sign in the middle of it. The answer is the backslash: `\because` and `\therefore` are the spellings that draw, and the bare words are left alone everywhere. **`exists`** is left alone entirely: it is the tactic that introduces a witness, and `\forsome` is the spelling that wants the quantifier. The same trap took `contains`, `All` and `Any`, which were dropped outright.
 
 **[rocq-conceal-preview.v](rocq-conceal-preview.v)** shows every rule at once: open it in Neovim and each topic has a line that is drawn and a line named `..._no` that must read exactly as written. The font samples that need the characters themselves are in [rocq-conceal-fonts.v](rocq-conceal-fonts.v).
 
 | Written | Drawn | Codepoint |
 |---------|-------|-----------|
-| `List` | script L | U+2112 |
-| `List.Plus` | script L with a superscript plus, the non-empty list | U+2112 U+207A |
-| `\List` | script L, as `List`; in `\List[A]` the brackets and `A` stay | U+2112 |
-| `\List.Plus` | as `List.Plus` | U+2112 U+207A |
+| `\List` | script L | U+2112 |
+| `\List.Plus` | script L with a superscript plus, the non-empty list | U+2112 U+207A |
+| `\List.Fixed^{7}[A]` | script L with superscript 7, followed by `[A]` | U+2112 U+2077 |
 | `Setoid.Decidable` | double-struck S with a superscript d, `\mathbb{S}^{\mathrm{d}}`; `Setoid` alone stays as written | U+1D54A U+1D48 |
-| `Type` | script U - the universe | U+1D4B0 |
-| `Prop` | script U, subscript p | U+1D4B0 U+209A |
-| `\Universe` | script U, as `Type` | U+1D4B0 |
-| `\Proposition` `\Prop` | script U, subscript p, as `Prop` | U+1D4B0 U+209A |
+| `\Universe` | script U, the universe | U+1D4B0 |
+| `\Proposition` `\Prop` | script U, subscript p | U+1D4B0 U+209A |
 | `\SProp` | script U, subscript p, superscript s for strict propositions | U+1D4B0 U+209A U+02E2 |
 | `Empty` | double-struck zero | U+1D7D8 |
 | `Unit` | double-struck one | U+1D7D9 |
@@ -129,9 +126,7 @@ Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter
 | `\pi_2` | pi with a subscript two | U+03C0 U+2082 |
 | `\iota_1` | iota with a subscript one | U+03B9 U+2081 |
 | `iota_2` | iota with a subscript two | U+03B9 U+2082 |
-| `forall` | the universal quantifier | U+2200 |
-| `forsome` | the existential quantifier | U+2203 |
-| `fun` | lower-case lambda | U+03BB |
+| `\fun` | lower-case lambda | U+03BB |
 | `\/` | logical OR | U+2228 |
 | `/\` | logical AND | U+2227 |
 | `_\/_` | exclusive OR | U+22BB |
@@ -245,8 +240,6 @@ Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter
 | `\ket` | right angle bracket | U+27E9 |
 | `\because` | because | U+2235 |
 | `\therefore` | therefore | U+2234 |
-| `Verum` | verum / top | U+22A4 |
-| `Falsum` | falsum / bottom | U+22A5 |
 | `\Alef` | alef | U+2135 |
 | `\Bet` | bet | U+2136 |
 | `\Gimel` | gimel | U+2137 |
@@ -258,7 +251,7 @@ Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter
 
 `\because` and `\therefore` are backslash words like the others (below). The bare English words are not rows, so prose keeps them as written without needing a carve-out.
 
-`\bra` and `\ket` draw the angle brackets of Dirac notation - since the [structures](#algebraic-structures) moved to round brackets, they are the only rows that still do. They are backslash words (below), and the end guard those carry keeps `\bracket` whole.
+`\bra` and `\ket` draw the angle brackets of Dirac notation. They are backslash words (below), and the end guard those carry keeps `\bracket` whole.
 
 The **equivalences** nest inside each other and inside the negation, so `~`, `~=`, `~==` and `==` only work as a set. `~` refuses a following equals, which keeps it out of the others, and a following dot, so `~.` - a spelling of its own - stays as written rather than becoming a not sign with a stray dot; `~=` refuses a second equals, which keeps it out of `~==`; and `==` needs whitespace on both sides (above), which keeps it out of the spellings a reader would otherwise meet half-drawn: `~==`, `===`, `==>` and `<==`. None of those is in the table, and uniform ASCII beats one symbol with a leftover character stuck to it. A tilde that is *not* part of an equivalence is still the negation, so `~=~` draws as two symbols side by side.
 
@@ -288,9 +281,9 @@ The **backslash words** are operators spelled as words: the set operations `\uni
 | `\clubsuit` `\diamondsuit` `\heartsuit` `\spadesuit` | card suits | U+2663 U+2662 U+2661 U+2660 |
 | `\cdots` `\vdots` `\ldots` `\ddots` | ellipses: midline, vertical, low, diagonal | U+22EF U+22EE U+2026 U+22F1 |
 | `\Im` `\Re` | black-letter I and R | U+2111 U+211C |
-| `\forall` `\exists` `\forsome` `\nexists` | quantifiers (`\forsome` as `forsome`) | U+2200 U+2203 U+2203 U+2204 |
-| `\top` `\Verum` | verum, as `Verum` | U+22A4 |
-| `\bot` `\Falsum` | falsum, as `Falsum` | U+22A5 |
+| `\forall` `\exists` `\forsome` `\nexists` | quantifiers | U+2200 U+2203 U+2203 U+2204 |
+| `\top` `\Verum` | verum / top | U+22A4 |
+| `\bot` `\Falsum` | falsum / bottom | U+22A5 |
 | `\emptyset` `\varnothing` | empty set | U+2205 |
 | `\imath` `\jmath` | dotless i and j | U+0131 U+0237 |
 | `\ell` | script small l | U+2113 |
@@ -350,7 +343,7 @@ The **membership relations** are infix, `x \in s`, so each symbol is drawn where
 
 **The bracket halves are deliberately absent.** `{|`, `|}`, `[|`, `|]`, `(|` and `|)` were drawn as white brackets for part of 2026-09-17 and taken back out. A record literal is punctuation the eye skips over; replacing both of its halves shifted every field one column and left the line saying no more than before.
 
-**These ASCII arrows are drawn**: `->`, `<->`, `|->`, `<-`, `<-|`, `=>`, `<=>` and `-/>` (above). `-->` and `<--` are not, and neither are `<=` - which in Rocq is less-than-or-equal, not an arrow - `>=` and `:=`. `-/-` is the near miss worth naming: it shares its first two characters with `-/>`, but it is a slash bar rather than an arrow and the two differ in the third character, so each has its own row. `fun` is drawn here as it is in OCaml, see [ocaml](ocaml.md), and `:=` is the interesting absence - it is explained at the end of this section.
+**These ASCII arrows are drawn**: `->`, `<->`, `|->`, `<-`, `<-|`, `=>`, `<=>` and `-/>` (above). `-->` and `<--` are not, and neither are `<=` - which in Rocq is less-than-or-equal, not an arrow - `>=` and `:=`. `-/-` is the near miss worth naming: it shares its first two characters with `-/>`, but it is a slash bar rather than an arrow and the two differ in the third character, so each has its own row. The absence of `:=` is explained at the end of this section.
 
 **Where two rules overlap, the longer one wins**, which matters twice in the table as it now stands: `||-` is one forces sign rather than a bar followed by a right tack, and `_\/_` is one exclusive-or rather than an underscore, a disjunction and another underscore. That falls out of the scan running left to right - it reaches the first character of the longer rule, matches the longest thing available there and consumes all of it - but `|-` (which needs whitespace before it) and `\/` (a lookbehind) each also refuse the character that precedes them in the longer form, so the outcome depends on neither the order of the table nor on anything a later rule might do.
 
@@ -382,83 +375,51 @@ The **arrows** are the exception: whole arrow blocks go to **Iosevka Nerd Font M
 
 Size is a separate question from coverage, and worth measuring rather than eyeballing: at the same point size, different families draw the same symbol at noticeably different heights relative to their own capitals. Rendering each candidate's glyph and comparing its ink height against the terminal font's `A` is enough to rank them.
 
-The two constants are drawn under **one spelling each**, `Verum` and `Falsum`, plus their backslash names `\top`, `\Verum`, `\bot` and `\Falsum` (in the table of LaTeX's miscellaneous symbols above). The standard library's `True` and `False` are *not* drawn, so a development that uses them shows the words.
+The backslash names `\top` and `\Verum` draw the top symbol. `\bot` and `\Falsum` draw the bottom symbol. Bare `Verum`, `Falsum`, `True` and `False` stay as written.
 
 Both are matched **case-sensitively**: `verum`, `VERUM`, `falsum` and `FALSUM` are not drawn, and neither is an identifier that merely contains one of the words - `Verum_intro`, `Falsums` and `Verums` are each one word to Vim and are left alone.
 
-They are also left alone inside a **qualified name**: `a.Verum.b` and `Nat.Falsum` stay as written, because a component of a dotted path is a reference to something in a module rather than the constant itself. A sentence-ending dot is a different thing and still works - `Lemma l : Verum.` is drawn with the symbol. The two cases are told apart by what follows the dot, since Rocq itself does the same: a `.` before whitespace or end of line ends a sentence, a `.` before an identifier character separates a qualifier. The type and number-set names are the one **exception** and are drawn even with a qualifier after them, for the reason given [below](#number-sets).
+Bare constants keep their names in qualified paths and at the end of a sentence, as in `a.Verum.b`, `Nat.Falsum` and `Lemma l : Verum.`.
 
-A **module or section name** is drawn like any other occurrence: `Module Nat.` and its closing `End Nat.` both show the symbol, as do `Section Integer.`, `Import List.`, `Export Nat.` and `Require Import Real.`, reading as the type's own module. The one exception is the command word in `Module Type T.`, where `Type` belongs to the command rather than naming the sort, and it is refused after `Module`.
+A **module or section name** follows the same rules as other occurrences. `Module Nat.` and `End Nat.` show the number-set symbol. `Import List.` and `Module Type T.` keep their spelling.
 
 Reaching the name took a correction to Coqtail rather than a rule. Coqtail wraps a module or section in a single region and puts `Module <name>` and the matching `End <name>.` in its `matchgroup`, which no rule an `after/syntax` file defines can reach - the same wall that keeps `:=` off the table. Worse, that only held while the parser knew the region was open: Coqtail sets `syn sync minlines=50`, so in a module longer than fifty lines the state is lost whenever the screen is reached by a **jump** rather than by scrolling down, and the `End` line drew the symbol or not depending on how the cursor had arrived. The three regions are redefined in `lua/jwa/rocq_conceal/coqtail.lua` with the name moved out of the match - still required, still captured for `End` to check against - so it is ordinary text in every parse state and draws the same either way. Names without a symbol keep their command colour through a match of their own.
 
 ### Number sets
 
-Type and number-set names are drawn as a letter of their own, with superscripts and subscripts where the name carries them, and the algebraic structures as bracketed ones ([below](#algebraic-structures)). `List` is listed in the main table above; the number sets are:
+Type and number-set names are drawn as a letter of their own, with superscripts and subscripts where the name carries them. `\List` is listed in the main table above; the number sets are:
 
 | Written | Drawn | | Written | Drawn |
 |---------|-------|-|---------|-------|
 | `Nat` | double-struck N | | `Rational` | double-struck Q |
-| `NatWithZero` | N with subscript zero | | `PosRational` | Q with superscript plus |
-| `Nat0` | N with subscript zero, as `NatWithZero` | | `NegRational` | Q with superscript minus |
+| `NatWithZero` | N with subscript zero | | `PRational` | Q with superscript plus |
+| `Nat0` | N with subscript zero, as `NatWithZero` | | `NRational` | Q with superscript minus |
 | `Integer` | double-struck Z | | `Real` | double-struck R |
-| `PosInteger` | Z with superscript plus | | `PosReal` | R with superscript plus |
-| `NegInteger` | Z with superscript minus | | `NegReal` | R with superscript minus |
+| `PInteger` | Z with superscript plus | | `PReal` | R with superscript plus |
+| `NInteger` | Z with superscript minus | | `NReal` | R with superscript minus |
 | `NonNegInteger` | Z, superscript plus, subscript zero | | `Complex` | double-struck C |
 
-`List` is a **type constructor** rather than a type, and only the constructor is drawn: `List Nat` reads as the script L followed by `Nat`'s own symbol, with the argument left standing beside it as written. Drawing the parameter inside brackets was tried on 2026-09-17 and dropped - a literal `A` there is not the real argument, and following the real one is not reachable, since the closing bracket would need a source character *after* the argument to hang on and the word offers only its own four.
+`\List` draws the script L and `\List.Plus` adds a superscript plus. In `\List[A]`, the brackets and the argument keep their own syntax. Bare `List` and `List.Plus` stay as written.
 
-These names, and the structures below, are the **one group drawn with a qualifier after them**: `Nat.add` and `NatWithZero.add` are drawn, where `\alpha.b` and `Verum.b` are not. The reason is that Rocq's convention puts the operations on a type in a module of the same name - `Module Nat.` holds `Nat.add` - so the word before the dot *is* the type, and hiding it there would hide the type in exactly the position where a proof mentions it most. `alpha.b` has the same shape and not the same meaning: there `alpha` names a module that merely happens to be spelled like a letter.
+For a fixed-length list, write one or more decimal digits between `^{` and `}[`. Each digit becomes a superscript, including leading zeros. The element type keeps its usual display, so fixed-length lists can nest.
+
+These names are the **one group drawn with a qualifier after them**: `Nat.add` and `NatWithZero.add` are drawn, where `\alpha.b` and `Verum.b` are not. The reason is that Rocq's convention puts the operations on a type in a module of the same name - `Module Nat.` holds `Nat.add` - so the word before the dot *is* the type, and hiding it there would hide the type in exactly the position where a proof mentions it most. `alpha.b` has the same shape and not the same meaning: there `alpha` names a module that merely happens to be spelled like a letter.
 
 A leading dot is still refused for all of them, so the right-hand side of a path is left alone - `M.Nat` and `Core.Deduction.Verum` stay as written.
 
-### Algebraic structures
-
-Some names are drawn as the structure they stand for - carrier, operation and unit in **round brackets**, with a space after each comma - rather than as a single symbol. Those that name a property go on to state it, after a models sign with a space on either side.
-
-In the table **B** and **N** stand for the double-struck letters, **N0** for N with a subscript zero, **T** and **F** for top and bottom, **(+)** for the circled plus, **.** for the dot operator, **\|=** for the models sign, **<=** for the less-than-or-equal sign, and **prec** and **preceq** for the precedes and precedes-or-equal signs. The real glyphs are not written here because this page is kept to ASCII.
-
-| Written | Drawn |
-|---------|-------|
-| `Bool_and_monoid` | `(B, &&, T)` |
-| `Bool_or_monoid` | `(B, \|\|, F)` |
-| `Bool_xor_monoid` | `(B, (+), F)` |
-| `NatWithZero_add_monoid` | `(N0, +, 0)` |
-| `Nat_add_semigroup` | `(N, +)` |
-| `Nat_mul_monoid` | `(N, ., 1)` |
-| `Nat_max_monoid` | `(N, max, 1)` |
-| `Nat_min_semigroup` | `(N, min)` |
-| `Nat_lt_strict_partial_order` | `(N, <) \|= prec` |
-| `Nat_lt_strict_total_order` | `(N, <) \|= <` |
-| `Nat_le_total_order` | `(N, <=) \|= preceq` |
-| `Nat_add_cancellative` | `(N, +) \|= Canc` |
-| `Nat_mul_cancellative` | `(N, .) \|= Canc` |
-| `Nat_add_commutative` | `(N, +) \|= Comm` |
-| `Nat_mul_commutative` | `(N, .) \|= Comm` |
-| `Nat_min_commutative` | `(N, min) \|= Comm` |
-| `Nat_max_commutative` | `(N, max) \|= Comm` |
-
-These are the same chunking as the number sets, pushed as far as it goes: every glyph is a piece of its own and needs a source character to hang on, so the one hard limit is that a drawing can never be longer than its identifier. A semigroup carries no unit, so it is a pair rather than a triple.
-
-**Every character of the drawing is a replacement character of its own, spaces included.** A replacement character is one character, but it may be *any* character, not only a symbol. A plain space survives as the value of `cchar=` at the very end of the command, which was checked rather than assumed, since whitespace ends every other argument on that line.
-
-Brackets, commas, spaces, `&&`, `||`, `+`, the digits and the letters of `Canc` and `Comm` are ASCII and so come from the terminal font like any other text; the double-struck letters, the two constants, the circled plus, the models sign and the dot operator are routed to the symbol font. Multiplication is the **dot operator** U+22C5 rather than the cross U+00D7, and unlike `+` the terminal font does not carry it, so it is routed. The **order** rows name their property with a symbol rather than an abbreviation, and the symbol says which kind of order it is: precedes for a strict partial order, `<` itself for a strict total one, precedes-or-equal for a total one on the less-than-or-equal sign. The terminal font lacks both precedes signs; it does carry less-than-or-equal, which is routed all the same so that one row is not drawn in two fonts. `min` and `max` stay as the **words**, one letter per piece, rather than becoming the lattice meet and join; a square cap and cup were tried for part of 2026-09-19 and put back. The words make the commutative rows the longest in the table, still within the length of their identifiers. Nothing here can collide with the plain `Nat` or `NatWithZero` rows, because each of those carries a trailing guard that refuses the `_` following it here. **`Bool` itself is not drawn** - the bare type is left as written - so the `Bool` structures are the one place its double-struck B still appears.
-
-The structures were drawn in **angle brackets**, without spaces after the commas, until 2026-09-19. `\bra` and `\ket` are now the only rows that draw angle brackets.
-
 ### Codepoints outside the basic plane
 
-Some substitutions have codepoints in the **supplementary plane**: `Type`, `Prop`, `Empty` and `Unit`, and the B inside the `Bool` structures.
+`\Universe`, `\Prop`, `Empty` and `Unit` use characters in the **supplementary plane**.
 
-For the double-struck B and the script U it is Unicode's history showing through. A scattering of mathematical letters went into the Letterlike Symbols block long before the full alphabets arrived at U+1D400, so each alphabet now has **holes** where its earlier spelling already lived - and whether a given letter sits in the block or in the hole depends on nothing but which side of that split it fell on. Double-struck skips C, H, N, P, Q, R and Z, which is why every number set above is under U+FFFF while the B is not. Script skips B, E, F, H, I, L, M and R, which is why `List` is U+2112 down in Letterlike while the U of `Type` and `Prop` is U+1D4B0 up in the block - two script capitals, forty-seven thousand codepoints apart, for no reason visible in the glyphs.
+Some mathematical letters already had Unicode assignments in the Letterlike Symbols block. The script L used by `\List` is U+2112, while the script U used by `\Universe` and `\Prop` is U+1D4B0.
 
-`Empty` and `Unit` have no such history. The double-struck **digits** at U+1D7D8 are a complete run of ten with no earlier spellings and so no holes, and the type is drawn as its own cardinality: nothing inhabits `Empty`, one thing inhabits `Unit`. They are these rather than a plain ASCII `0` and `1` because those would read as numerals - particularly next to the ASCII `0` that the monoid rows already draw as a unit element.
+`Empty` and `Unit` have no such history. The double-struck **digits** at U+1D7D8 are a complete run of ten with no earlier spellings and so no holes, and the type is drawn as its own cardinality: nothing inhabits `Empty`, one thing inhabits `Unit`.
 
 Vim takes any of them: `cchar` means one character, not one byte.
 
 ### Sorts
 
-`Type` is drawn as a script **U**, the universe, and `Prop` as the same U with a subscript **p**. `Set` is deliberately **absent**, though it was drawn with a subscript zero for part of 2026-09-18. `Set` is also the vernacular *command* - `Set Implicit Arguments.` - which Coqtail parses with a region that starts on the word, and a rule here wins that column by definition order and breaks the command. A guard refusing a following capitalised word kept the command whole, but the word is common enough in both roles that it was not worth carrying.
+`\Universe` draws a script **U**. `\Prop` and `\Proposition` add a subscript **p**. Bare `Type`, `Prop` and `Set` stay as written.
 
 The subscript p is **U+209A**. It is drawn from JuliaMono with every other super- and subscript ([Fonts](#fonts)), so it matches the subscript zero of the number sets.
 
@@ -466,11 +427,11 @@ Several number sets need **more than one glyph**, and `cchar` accepts exactly on
 
 The pieces are chained with `contained` and `nextgroup`, which is worth knowing if you ever extend the table, because the two obvious alternatives both fail. `\zs` does nothing here at all: it moves where a match is reported, not where the engine starts trying it, so a second rule still has to begin matching at a column the first rule already consumed, and only the leading glyph ever appears. A look-behind is correct but expensive - any `\@<=` drops Vim onto its backtracking engine and is then attempted at every column whether it can match or not, which measured 13 microseconds a call against 1 for a plain word rule and **doubled the whole buffer's syntax cost**. Bounding the look-behind with `\@N<=` changed nothing, so the cost is the engine choice rather than the scan distance. Chaining with `nextgroup` has neither problem and brought the total back to within seven percent of where it started.
 
-Substring collisions need no special handling, which is worth stating because it looks like they should: `Integer` inside `PosInteger` is not matched, since there is no word boundary after the `s`, and `Nat` inside `NatWithZero` or `Nat0` is not matched, since the trailing guard rejects the `W` and the `0` alike. Both fall out of guards that are there for other reasons.
+Substring collisions need no special handling, which is worth stating because it looks like they should: `Integer` inside `PInteger` is not matched, since there is no word boundary after the `P`, and `Nat` inside `NatWithZero` or `Nat0` is not matched, since the trailing guard rejects the `W` and the `0` alike. Both fall out of guards that are there for other reasons.
 
 ### Primed names
 
-A name followed only by apostrophes **is** drawn, as the symbol plus the apostrophes: `\beta'` becomes the small letter with a prime after it, `\alpha''` with two, and `Verum'` likewise. The convention that `x'` is "another `x`" survives the substitution, which is the point.
+A name followed only by apostrophes **is** drawn, as the symbol plus the apostrophes: `\beta'` becomes the small letter with a prime after it, `\alpha''` with two, and `PInteger'` likewise. The convention that `x'` is "another `x`" survives the substitution, which is the point.
 
 The apostrophes have to end the identifier. `beta'x` is left as written, because a name like that is its own thing rather than a derived `beta`, and reading it as a primed beta would be wrong. Everything else that merely *contains* a name is left alone for the same reason: `beta_conv`, `beta1`, `betax` and `alphabet` are all untouched.
 
@@ -493,7 +454,7 @@ alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu
 nu xi omicron pi rho sigma tau upsilon phi chi psi omega
 ```
 
-The backslash is their leading guard, and their trailing one is the same as for `Verum` and `Falsum`: `\alpha_conv` and `\alpha.b` stay as written, and the same **primed-name** rule described below applies, so `\alpha'` is the letter with a prime.
+The backslash is their leading guard, and their trailing guard checks the rest of the name: `\alpha_conv` and `\alpha.b` stay as written, and the same **primed-name** rule described below applies, so `\alpha'` is the letter with a prime.
 
 The product projections `\pi_1`, `\pi_2` and the sum injections `\iota_1`, `\iota_2` are drawn as their Greek letter with a subscript, and they are listed in the main table rather than here because a second glyph makes them chunked rules rather than generated ones. The `\pi` and `\iota` rows cannot fire inside them: the underscore that follows is an identifier character and the trailing guard refuses it, which is the same way `Nat` steps aside for `Nat_add_semigroup`. That guard is also what leaves `\pi_3`, `\pi_10`, `\pi_1_snd` and `\iota_1x` entirely alone - only the exact names are drawn.
 
@@ -503,7 +464,7 @@ The forty-eight rules are **generated** from the name list in `lua/jwa/rocq_conc
 
 This is much the largest group here, and it is worth knowing it costs almost nothing. Measured with `:syntime` over sixty full redraws of a proof file a few hundred lines long, every syntax rule in the buffer together came to 15ms per redraw of the *whole file*, with the slowest of the new rules averaging a microsecond per call. A real redraw only covers the visible window. Adding the primed-name lookahead to all the guarded rules moved that total by about eight percent, which is the scale to expect from anything added here.
 
-**Nothing is rewritten.** `conceallevel` is a window option, so the file on disk still says `forall`, and so do the buffer, `grep`, the git diff, and what Rocq reads. Open the same file in two splits with different settings and the text is identical in both - only the drawing differs.
+**Nothing is rewritten.** `conceallevel` is a window option, so the file on disk still says `\forall`, and so do the buffer, `grep`, the git diff, and what Rocq reads. Open the same file in two splits with different settings and the text is identical in both - only the drawing differs.
 
 | Command | Effect |
 |---------|--------|
@@ -512,16 +473,15 @@ This is much the largest group here, and it is worth knowing it costs almost not
 
 **The Goal and Info panels draw the same symbols.** Coqtail gives them syntaxes of their own (`coq-goals`, `coq-infos`), so `after/syntax/coq-goals.lua` and `coq-infos.lua` apply the same rules, and `lua/jwa/rocq_panels.lua` sets the window options. Those options are applied when a panel buffer **enters its window**, not when its filetype is set, and the reason is how Coqtail builds a panel: it edits the panel buffer inside the *main* window, sets the filetype there, and only then shows it in a split. Setting window options at filetype time lands them on the main window and leaves the panel at `conceallevel` 0 - which is what the panels showed before this. Both commands above act on the current window only, so toggling in the source window leaves the panels as they are.
 
-You rarely need either, because the line you are working on un-conceals itself. `concealcursor` is set to `n`, which means the cursor line joins the concealing **only in normal mode**: start typing or select a region and that line snaps back to `forall` while everything around it stays symbolic. That matters more than it sounds - a concealed word occupies one cell instead of six, so while it is drawn as a symbol the cursor's real column stops matching where it appears.
+You rarely need either, because the line you are working on un-conceals itself. `concealcursor` is set to `n`, which means the cursor line joins the concealing **only in normal mode**: start typing or select a region and that line snaps back to `\forall` while everything around it stays symbolic. That matters more than it sounds - a concealed word occupies one cell instead of six, so while it is drawn as a symbol the cursor's real column stops matching where it appears.
 
-The rules live in `lua/jwa/rocq_conceal/`, one module per table of data - `words.lua`, `operators.lua`, `latex.lua`, `greek.lua`, `sets.lua`, `arrows.lua`, `nat_fast.lua` - with `pattern.lua` building the Vim patterns, `emit.lua` turning rows into syntax items and `coqtail.lua` holding the corrections below. `after/syntax/coq.lua` and the two panel files only call `apply()`. The rules are still Vim syntax items, because Neovim has no Lua interface for defining them; the modules write the patterns in Lua long strings, so a backslash is written once. There are **two** kinds of item, and which one a new substitution belongs in is not a style choice - it decides whether the rule works at all:
+The rules live in `lua/jwa/rocq_conceal/`, one module per table of data - `operators.lua`, `latex.lua`, `greek.lua`, `sets.lua`, `arrows.lua`, `nat_fast.lua` - with `pattern.lua` building the Vim patterns, `emit.lua` turning rows into syntax items and `coqtail.lua` holding the corrections below. `after/syntax/coq.lua` and the two panel files only call `apply()`. The rules are still Vim syntax items, because Neovim has no Lua interface for defining them; the modules write the patterns in Lua long strings, so a backslash is written once.
 
-- **Word-shaped** substitutions (`forall`, `exists`) are declared with `:syn keyword`. They have to be, because Coqtail declares `forall` as a keyword too, and in Vim a keyword outranks a match no matter which was defined last. Only another keyword can override it.
-- **Everything else** is declared with `:syn match`. That covers the operators, which are not words at all, and also `Verum` and `Falsum`, which are words but need a **guard** a keyword cannot carry: unlike the reserved quantifiers they are ordinary identifiers, so they appear inside qualified names, and a bare keyword would draw `a.Verum.b` with the symbol in the middle. Match-against-match is settled by definition order, and an `after/syntax` file is sourced after the syntax file it augments, so ours wins.
+Each symbol is declared with `:syntax match`. For a multi-character display the emitter chains one match per glyph.
 
-Every rule in both tables carries `containedin=ALL`, and that is load-bearing rather than decorative. Coqtail wraps almost every interesting position in a region with an explicit `contains=` list, and a region only ever matches the items that list names; without `containedin=ALL` the rules are created, appear in `:syntax list`, and never fire. That is exactly what the first version of this file did between 2026-09-12 and 2026-09-13: it concealed nothing.
+**Where a symbol can appear** depends on the loaded syntax. Source files, goals and info panels have different regions for terms. On syntax load, the conceal rules take their `containedin=` list from the active grammar, including comments. Checking a large exclusion list for every rule during redraw could exceed Neovim's `redrawtime` limit.
 
-"All" has two exceptions. Strings are one, for the reason given above. The other is **the conceal rules themselves**: every rule joins the syntax cluster `@rocqConceals`, and that cluster is excluded too, so no rule can begin inside another. Without it a backslash word whose tail is itself a drawn word drew two glyphs - `\forall` became two universal quantifiers, because the `forall` keyword was allowed to start at the `f` inside the `\forall` match and left that match only the backslash to draw; `\Prop`, `\Verum`, `\Falsum` and `\forsome` did the same. A cluster rather than a name pattern such as `rocqConcealed.*`, because Vim expands a pattern in a group list when the command runs, and so misses every group defined after it; a cluster is looked up when matching.
+Strings keep the spelling Rocq accepts. A conceal rule can start at the top level or inside a permitted syntax group. Generated conceal groups are absent from the list, which prevents one mapping from starting inside another.
 
 The same nesting works in the other direction, so the `-/>` correction (below) is kept out of the conceal rules, and they out of it. With a plain `containedin=ALL` it began inside the struck-out arrow's first piece at the same column, ran on over `/>`, and the arrow vanished; and the arrow, allowed inside the correction, would draw `-/>` inside a notation string.
 
@@ -580,7 +540,7 @@ All the corrections above exist to work around the same thing: Coqtail's syntax 
 
 A region draws **only what its `contains=` names**, and that is what keeps a proof body in **one ink**: the groups on the list are the proof's own, which both themes draw in the text colour, and a **comment** is the only thing in a proof meant to stand out from it. **Vernacular keywords are deliberately off the list.** Their words are also names a proof uses - `End` is a constructor in `| End | Zero d` - and a keyword cannot be guarded, so listing them coloured every such name. A command written inside a proof, `Local Open Scope ...`, is drawn plain along with them. **Numbers** are off the list for the same one ink. A keyword ever added to the list must not match the region's end text: it would take that column from the region, and the region would never close.
 
-This file gives its groups **no colours** of its own - no `hi def link` at all. The active [Rocq theme](#the-rocq-themes) names every one of them directly, so a link here could never be reached in a source window, and in a proof panel it would pre-empt the theme for any group the theme forgot. Coqtail's file keeps its own links, which the theme overrides the same way. The conceal rules are unaffected either way - they are `containedin=ALL` - and the corrections above are skipped under this file, since they name groups only Coqtail defines.
+This file gives its groups **no colours** of its own - no `hi def link` at all. The active [Rocq theme](#the-rocq-themes) names every one of them directly, so a link here could never be reached in a source window, and in a proof panel it would pre-empt the theme for any group the theme forgot. Coqtail's file keeps its own links, which the theme overrides the same way. The conceal rules work with either grammar. The corrections specific to Coqtail's groups apply when its grammar is active.
 
 **The operators are one alternation, written once and used twice** - at the top level and again contained in the proof region, which is how the same character takes the term colour in a statement and the tactic colour in a proof. Longest spelling first, because Vim takes the first branch that matches at a column rather than the longest: `(||` has to be tried before the `(` in the collection at the end, `||)` before `||`, `--` before `-`. Past Rocq's own `->`, `:=`, `::` and the rest, the list carries **the user's own notations**: `(||`, `||)` for a length, `/.` and `%.` for division and remainder, `++` for append and successor, `[]` for the empty collection. The ones after the length brackets were the ones that showed: a bare `/` or `%` is in no branch and in no collection, so `/.` came out as an unmarked slash beside a sentence dot. The others already drew character by character; a branch of their own makes each **one token**, which is what stops a later rule from claiming half of it. Inside a string nothing changes - `Notation "m /. n"` keeps the spelling the parser accepts.
 
@@ -619,13 +579,13 @@ The `modus` rule over-generates on purpose: `modus tollendo aequans` is a form n
 
 **`by`, `for` and `at` are clause words too.** `by` names the hypothesis on a recursive argument, `for` the motive, `at` an occurrence. `by` and `for` are ordinary English and turn up constantly in prose, which costs nothing: a comment is a region containing only itself and a TODO, so no tactic rule reaches inside one. **`at` is the exception and needs a guard**, because Rocq spells a notation's level `(at level 99, right associativity)` - that is code, not prose, and a bare keyword reddened the declaration of every notation in a development. The tactic's `at` is followed by a number and the notation's by `level`.
 
-**These names are told apart by position**: `ipso`, `leibniz`, `mv`, `rm`, `lemma`, `exists`, `extro` and `extros`. Each is declared as an **Ltac2 notation**, which reserves nothing at term level, so the word stays free as an identifier - `ipso ipso.` with a hypothesis of that name is a legal line, `mv` is as plausible an Ltac2 variable as it is a tactic, and `lemma` differs from Rocq's own `Lemma` only by case. **`exists`** is the witness introduction, and is out of the term keywords entirely: the quantifier it introduces is spelled `forsome` here, which is the word that gets the symbol, leaving `exists` free to be a tactic at the start of a statement and a name anywhere else. A tactic opens a statement, at the start of a line, after a bullet, after `;`, `[`, `|`, `{`, or after the dot that ended the previous one; a name never does, since it stands inside an application or a binder. All of them are out of the keyword list on purpose: a keyword outranks a match, so listing one there would make its rule unreachable. That is the line drawn between these and `dni`, `dne`, `congru`, `de morgan` and `hs`, which are term notations and reserve their words outright.
+**These names are told apart by position**: `ipso`, `leibniz`, `mv`, `rm`, `lemma`, `exists`, `extro` and `extros`. Each is declared as an **Ltac2 notation**, which reserves nothing at term level, so the word stays free as an identifier - `ipso ipso.` with a hypothesis of that name is a legal line, `mv` is as plausible an Ltac2 variable as it is a tactic, and `lemma` differs from Rocq's own `Lemma` only by case. **`exists`** is the witness introduction, and is out of the term keywords entirely: the quantifier it introduces is spelled `\forsome` here, which is the word that gets the symbol, leaving `exists` free to be a tactic at the start of a statement and a name anywhere else. A tactic opens a statement, at the start of a line, after a bullet, after `;`, `[`, `|`, `{`, or after the dot that ended the previous one; a name never does, since it stands inside an application or a binder. All of them are out of the keyword list on purpose: a keyword outranks a match, so listing one there would make its rule unreachable. That is the line drawn between these and `dni`, `dne`, `congru`, `de morgan` and `hs`, which are term notations and reserve their words outright.
 
 The positional rule is **`contained`**, so its anchors are consulted only inside the proof region. They are not evidence anywhere else. A `forall` notation whose binder ends with ` . ` makes the sentence-dot anchor fire in the middle of a **type**, and a statement wrapped onto a fresh line does the same for the line-start anchor: `. rm (rm l) = l` and a wrapped `mv (mv x) = x` came out in the tactic colour while naming ordinary functions. Inside a proof the same anchors are exactly right, and a proof is the only place the word can be a tactic at all. The cost is one of these names written in an `Ltac2` notation body, which is not inside the region and comes out plain; such a body rarely opens a line with one of these names, and the bracket and dot anchors still reach the other shapes.
 
 Position alone gets one case wrong, and these names carry a second guard for it: a **declaration** whose name happens to be a tactic's. A class body writes `{ lemma : P -> Q` and `; mv : A -> B`, and a brace or a semicolon is exactly what opens a tactic; a binder on a line of its own, `{rm : list A -> list A}`, reads the same way. What tells them apart is what **follows** the name - a colon means it is being declared rather than invoked - and that one lookahead covers the class field, the binder and the `:=` of a record instance alike. The lookahead crosses a **line break**, because a field wide enough to wrap puts its name and its colon on separate lines: `{ lemma` then `: forall (x : A) . P x }`. The cost is one of these written as the **argument** of another tactic, `try ipso`, which comes out plain.
 
-A **qualified name** is shielded from the tactic list by a rule of its own. `M.symmetry` and `M.transitivity` name a lemma in a module, not the tactic spelled the same way, and a keyword cannot be guarded - `symmetry` would be coloured wherever it stood. The rule wins by **position** instead: it matches the whole dotted path, so the engine has already consumed the word by the time it would have been read as a keyword. It draws nothing itself. It is deliberately not `containedin=ALL`, which the conceal rules are: with both carrying it the two nested inside each other and `Nat.add` came out hidden with no symbol at all.
+A **qualified name** is shielded from the tactic list by a rule of its own. `M.symmetry` and `M.transitivity` name a lemma in a module, not the tactic spelled the same way, and a keyword cannot be guarded - `symmetry` would be coloured wherever it stood. The rule wins by **position** instead: it matches the whole dotted path, so the engine has already consumed the word by the time it would have been read as a keyword. It draws nothing itself. A conceal can start inside a qualified name. Allowing a qualified name to start inside a conceal could swallow the symbol in `Nat.add`.
 
 What it costs, measured rather than guessed: the **secondary word of a multi-word command**. `Set`, `Open`, `Hint`, `Declare` and the locality words are matches rather than keywords - a keyword outranks every match, so while `Set` was a keyword nothing beginning on it could fire - and each phrase is anchored to the start of a sentence, which is what keeps `Definition opened := Open.` from drawing `Open` as a command. A second command on the same line as the first is not coloured, which is rare enough to accept.
 

@@ -24,7 +24,7 @@
 Theorem quantifiers : forall x, x = x.
 Theorem quantifiers_some : forsome y, y = y.
 Theorem quantifiers_backslash : forall x, \forall y, forsome z, \forsome w, x = y.
-Definition lambda := fun x => fun y => x.
+Definition lambda := \fun x => fun y => x.
 
 (* the connectives *)
 Theorem connectives : forall a b, a /\ b -> a \/ b.
@@ -42,7 +42,7 @@ Definition xor := (a \Sejunction b) (a \sej b) (a \veebar b) (a _\/_ b).
 (* negation by name, beside ~ *)
 Definition negation := (\Negation p) (\neg p) (~ p).
 
-(* the constants: only Verum and Falsum, and their backslash names *)
+(* compare the bare constants with their backslash spellings *)
 Theorem constants : forall a, ~ a -> a -> Falsum.
 Theorem constants_and : Verum /\ ~ Falsum.
 Definition constants_backslash := (Verum) (\top) (\Verum) (Falsum) (\bot) (\Falsum).
@@ -197,7 +197,7 @@ Theorem dirac : forall v w, \bra v \ket = \bra w \ket.
 
 
 (* ================================================================== *)
-(* A6. Types, sorts, number sets and structures                       *)
+(* A6. Types, sorts, number sets                                      *)
 (* ================================================================== *)
 
 (* the sorts, bare and by name *)
@@ -214,6 +214,8 @@ Definition lists_plus := List.Plus Nat (List.Plus.cons a l).
 Definition lists_plus_qualified := List.Pluses List.Plusx List.cons.
 Definition lists_backslash := (\List[A]) (\List[Nat]) (\List A) (List A) (\List[ \List[ A ] ]).
 Definition lists_backslash_plus := (\List.Plus[A]) (List.Plus A) (\List.Plus.cons a l).
+Definition lists_fixed := \List.Fixed^{7}[A] \List.Fixed^{1002}[A].
+Definition lists_fixed_nested := \List.Fixed^{22}[\List.Fixed^{03}[B]].
 Definition lists_backslash_qualified := \List.Pluses \List.Plusx \List.cons.
 
 (* decidable setoids *)
@@ -223,45 +225,22 @@ Definition setoids := (Setoid.Decidable R) (Setoid.Decidable.T).
 Definition naturals := Nat.
 Definition naturals_zero := NatWithZero.
 Definition integers := Integer.
-Definition integers_pos := PosInteger.
-Definition integers_neg := NegInteger.
+Definition integers_pos := PInteger.
+Definition integers_neg := NInteger.
 Definition integers_nonneg := NonNegInteger.
 Definition rationals := Rational.
-Definition rationals_pos := PosRational.
-Definition rationals_neg := NegRational.
+Definition rationals_pos := PRational.
+Definition rationals_neg := NRational.
 Definition complexes := Complex.
 Definition reals := Real.
-Definition reals_pos := PosReal.
-Definition reals_neg := NegReal.
+Definition reals_pos := PReal.
+Definition reals_neg := NReal.
 (* drawn with a qualifier after them: the module of a type is the type *)
-Definition sets_qualified := Bool.and Nat.add NatWithZero.add PosInteger.of_nat.
+Definition sets_qualified := Bool.and Nat.add NatWithZero.add PInteger.of_nat.
 
 (* projections and injections *)
 Definition projections := \pi_1 \pi_2 (\pi_1 (\pi_2 p)).
 Definition injections := \iota_1 \iota_2 (\pi_1 (\iota_2 x)).
-
-(* algebraic structures, drawn whole *)
-Definition monoid_and := Bool_and_monoid.
-Definition monoid_or := Bool_or_monoid.
-Definition monoid_xor := Bool_xor_monoid.
-Definition monoid_add := NatWithZero_add_monoid.
-Definition semigroup_add := Nat_add_semigroup.
-Definition structures_mixed := Bool_and_monoid /\ Nat_add_semigroup.
-Definition structures_qualified := Bool_and_monoid.assoc.
-(* a property of a structure: the structure, the models sign, the property *)
-Definition property_cancel_add := Nat_add_cancellative.
-Definition property_cancel_mul := Nat_mul_cancellative.
-Definition monoid_mul := Nat_mul_monoid.
-Definition property_comm_add := Nat_add_commutative.
-Definition property_comm_mul := Nat_mul_commutative.
-Definition property_comm_min := Nat_min_commutative.
-Definition property_comm_max := Nat_max_commutative.
-Definition monoid_max := Nat_max_monoid.
-Definition semigroup_min := Nat_min_semigroup.
-(* orders: the property's symbol says which kind of order *)
-Definition order_strict_partial := Nat_lt_strict_partial_order.
-Definition order_strict_total := Nat_lt_strict_total_order.
-Definition order_total := Nat_le_total_order.
 
 
 (* ================================================================== *)
@@ -286,14 +265,14 @@ Definition hebrew_dalet := \Dalet.
 
 (* primes stay after the symbol *)
 Definition primes := \alpha' \beta'' \Gamma'.
-Definition primes_more := Verum' Falsum' PosInteger'.
+Definition primes_more := Verum' Falsum' PInteger'.
 
 (* module and section names, after Module, Section and End alike; the last
    two close nothing and must draw the same *)
 Module Type Nat.
 End Nat.
-Section PosInteger.
-End PosInteger.
+Section PInteger.
+End PInteger.
 End Real.
 
 
@@ -334,7 +313,8 @@ Qed.
 (* longer names, the plain word exists, and the bool constructors *)
 Definition quantifiers_no := \forsomes \forsome_of.
 Definition quantifiers_exists_no := exists existsx exists_of Exists.
-Definition lambda_no := funext fun_of my_fun Fun funs function.
+Definition lambda_no := fun funext fun_of my_fun Fun funs function \functor \fun_of.
+Definition bare_names_no := forall forsome fun Verum Falsum List List.Plus Type Prop.
 Definition junctions_no := a \conjs b \disj_all c \Conjunctions \conjunction.
 Definition junctions_words_no := Disjunction Conjunction Biimplication Implication Sejunction Abjunction.
 Definition xor_no := \sejunction \sejs \veebars \Sejunctions.
@@ -463,22 +443,20 @@ Unset Printing All.
 Set Printing All.
 
 Definition lists_backslash_no := \Lists \List_of \list[A].
+Definition lists_fixed_no := List.Fixed^{7}[A] \List.Fixed^{}[A] \List.Fixed^{n}[A] \List.Fixed^{7}.
 Definition lists_no := Lists List_map ListOf list Listed.
 Definition setoids_no := Setoid A Setoid.T Setoids Setoid.Decidables M.Setoid.Decidable Types.Typeclass.Setoid.
-Definition sets_no := NatX Integer_1 RealNumber PosRealX bool Boolean Bools.
-(* Bool alone is not drawn; its structures are *)
+Definition sets_no := NatX Integer_1 RealNumber PRealX bool Boolean Bools.
+Definition old_set_names_no := PosInteger NegInteger PosRational NegRational PosReal NegReal.
 Definition bools_no := Bool.
 Definition projections_no := \pi_3 \pi_10 \pi_1x \Pi_1 \pi_1_snd M.pi_2 \pi__1.
 Definition injections_no := \iota_3 \iota_10 \iota_1x \Iota_1 \iota_1_inl M.iota_2 \iota__1.
 
-(* names that only begin like a structure *)
-Definition structures_no := Bool_and Bool_monoid Bool_and_monoids bool_and_monoid.
-Definition structures_add_no := Nat_add Nat_add_semigroups NatWithZero_add nat_add_semigroup.
-Definition structures_cancel_no := Nat_add_cancel Nat_add_cancellatives Nat_mul_cancel Nat_div_cancellative.
-Definition structures_mul_no := Nat_mul Nat_mul_monoids Nat_mul_semigroup nat_mul_monoid.
-Definition structures_comm_no := Nat_add_comm Nat_add_commutatives Nat_div_commutative.
-Definition structures_minmax_no := Nat_min Nat_max Nat_min_commutatives Nat_max_comm Nat_max_monoids Nat_min_semigroups.
-Definition structures_order_no := Nat_lt Nat_le Nat_lt_strict Nat_le_total Nat_lt_strict_total_orders Nat_ge_total_order.
+Definition bool_structures_no := Bool_and_monoid Bool_or_monoid Bool_xor_monoid.
+Definition nat_structures_no := NatWithZero_add_monoid Nat_add_semigroup Nat_mul_monoid Nat_max_monoid Nat_min_semigroup.
+Definition cancellation_no := Nat_add_cancellative Nat_mul_cancellative.
+Definition commutativity_no := Nat_add_commutative Nat_mul_commutative Nat_min_commutative Nat_max_commutative.
+Definition orders_no := Nat_lt_strict_partial_order Nat_lt_strict_total_order Nat_le_total_order.
 
 
 (* ================================================================== *)
@@ -494,7 +472,7 @@ Definition names_longer_no := alpha_conv beta1 betax alphabet.
 Definition primes_no := \beta'x \alpha'foo.
 
 (* a qualifier before, or a dotted name after *)
-Definition qualified_no := M.alpha M.Verum M.PosInteger Core.Deduction.Verum.
+Definition qualified_no := M.alpha M.Verum M.PInteger Core.Deduction.Verum.
 Definition qualified_after_no := \alpha.b Verum.b \Alef.b \Omega.b.
 
 (* modules under names that are not drawn *)
