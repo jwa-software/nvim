@@ -231,6 +231,7 @@ M.symbols = {
   word([[\circledS]], 0x24C8),
   word([[\ast]], 0x2217),
   word([[\star]], 0x22C6),
+  word([[\verum]], 0x22C6),
   word([[\cdot]], 0x22C5),
   word([[\circ]], 0x2218),
   word([[\bullet]], 0x2219),

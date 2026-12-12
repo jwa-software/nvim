@@ -285,6 +285,7 @@ The **backslash words** are operators spelled as words: the set operations `\uni
 | `\Im` `\Re` | black-letter I and R | U+2111 U+211C |
 | `\forall` `\exists` `\forsome` `\nexists` | quantifiers | U+2200 U+2203 U+2203 U+2204 |
 | `\top` `\Verum` | verum / top | U+22A4 |
+| `\verum` | star operator, as `\star` | U+22C6 |
 | `\bot` `\Falsum` | falsum / bottom | U+22A5 |
 | `\emptyset` `\varnothing` | empty set | U+2205 |
 | `\empty` | lowercase Greek epsilon, as `\epsilon` | U+03B5 |
@@ -381,7 +382,7 @@ Size is a separate question from coverage, and worth measuring rather than eyeba
 
 The backslash names `\top` and `\Verum` draw the top symbol. `\bot` and `\Falsum` draw the bottom symbol. Bare `Verum`, `Falsum`, `True` and `False` stay as written.
 
-Both are matched **case-sensitively**: `verum`, `VERUM`, `falsum` and `FALSUM` are not drawn, and neither is an identifier that merely contains one of the words - `Verum_intro`, `Falsums` and `Verums` are each one word to Vim and are left alone.
+Matching is **case-sensitive**. Lowercase `\verum` draws the same star as `\star`. Bare names such as `verum` and longer names such as `\verums` and `\Verum_intro` keep their spelling.
 
 Bare constants keep their names in qualified paths and at the end of a sentence, as in `a.Verum.b`, `Nat.Falsum` and `Lemma l : Verum.`.
 

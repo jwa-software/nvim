@@ -45,7 +45,7 @@ Definition negation := (\Negation p) (\neg p) (~ p).
 (* compare the bare constants with their backslash spellings *)
 Theorem constants : forall a, ~ a -> a -> Falsum.
 Theorem constants_and : Verum /\ ~ Falsum.
-Definition constants_backslash := (Verum) (\top) (\Verum) (Falsum) (\bot) (\Falsum).
+Definition constants_backslash := (Verum) (\top) (\Verum) (\verum) (Falsum) (\bot) (\Falsum).
 
 (* conditional and biconditional by name, two cells wide *)
 Theorem conditionals : forall a b, (a \cond b) \iff (a -> b) <-> b.
@@ -331,7 +331,7 @@ Definition negation_no := \Negations \negation \Negation_of \negated.
 Definition constants_verum_no := True VERUM Truth.
 Definition constants_falsum_no := False FALSUM Falsehood.
 Definition constants_no := True False TRUE FALSE VERUM FALSUM Falsums VERUMS verum falsum.
-Definition constants_backslash_no := \topology \bottom \verum \falsum \Verums \bot_of.
+Definition constants_backslash_no := \topology \bottom \verums \falsum \Verums \bot_of.
 Definition constants_bool_no := if true then false else true.
 
 Definition conditionals_no := a \conds b \iffy c \cond_of \iff_intro.
