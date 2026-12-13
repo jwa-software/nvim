@@ -105,6 +105,7 @@ return {
   word([[\rightharpoonup]], 0x21C0),
   word([[\rightharpoondown]], 0x21C1),
   word([[\rightleftharpoons]], 0x21CC),
+  word([[\Isomorphic]], 0x21CC),
   word([[\leftrightharpoons]], 0x21CB),
   word([[\leadsto]], 0x2933),
   word([[\rightsquigarrow]], 0x21DD),

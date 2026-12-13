@@ -179,6 +179,7 @@ Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter
 | `\hookleftarrow` `\hookrightarrow` | hooked arrows, two cells | U+21A9 U+21AA |
 | `\leftharpoonup` `\leftharpoondown` `\rightharpoonup` `\rightharpoondown` | harpoons, two cells | U+21BC U+21BD U+21C0 U+21C1 |
 | `\rightleftharpoons` `\leftrightharpoons` | paired harpoons, two cells | U+21CC U+21CB |
+| `\Isomorphic` | paired harpoons, two cells, as `\rightleftharpoons` | U+21CC |
 | `\leadsto` `\rightsquigarrow` `\leftrightsquigarrow` | wave and squiggle arrows, two cells | U+2933 U+21DD U+21AD |
 | `\nearrow` `\searrow` `\swarrow` `\nwarrow` | diagonal arrows, two cells | U+2197 U+2198 U+2199 U+2196 |
 | `\dashrightarrow` `\dashleftarrow` | dashed arrows, two cells | U+21E2 U+21E0 |
