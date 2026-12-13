@@ -90,6 +90,7 @@ Definition mapsto_alone := \mapsto.
 Definition latex_arrows := a \leftarrow b \Leftarrow c \rightarrow d \Rightarrow e \leftrightarrow f \Leftrightarrow g \hookleftarrow h \hookrightarrow i.
 Definition latex_arrows_harpoons := a \leftharpoonup b \leftharpoondown c \rightharpoonup d \rightharpoondown e \rightleftharpoons f \leftrightharpoons g \leadsto h \rightsquigarrow i \leftrightsquigarrow j \nearrow k \searrow l \swarrow m \nwarrow n.
 Definition isomorphic := A \Isomorphic B.
+Definition into_pair := A \into B \Into C.
 Definition latex_arrows_more := a \dashrightarrow b \dashleftarrow c \leftrightarrows d \rightleftarrows e \leftleftarrows f \rightrightarrows g \upuparrows h \downdownarrows i \leftarrowtail j \rightarrowtail k \twoheadleftarrow l \twoheadrightarrow m \Lleftarrow n \Rrightarrow o \looparrowleft p \looparrowright q \curvearrowleft r \curvearrowright s \nleftarrow t \nrightarrow u \nLeftarrow v \nRightarrow w \nleftrightarrow x \nLeftrightarrow y.
 Definition latex_arrows_narrow := a \circlearrowleft b \circlearrowright c \Lsh d \Rsh e \upharpoonleft f \upharpoonright g \downharpoonleft h \downharpoonright i.
 
@@ -360,6 +361,7 @@ Definition struck_no := (a --/> b) (a -/>> b).
 Definition mapsto_no := \mapstos \mapsto_of.
 Definition latex_arrows_no := \leftarrows \rightarrowof \longrightarrow \Lshx \nearrows.
 Definition isomorphic_no := Isomorphic \isomorphic \Isomorphic_to.
+Definition into_no := into Into \INTO \into_map \IntoMap.
 Definition vertical_no := \uparrows \Up \downarrow_of \Updownarrows \UPARROW.
 
 

@@ -178,6 +178,7 @@ Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter
 | `\Leftarrow` `\Rightarrow` `\Leftrightarrow` | double arrows, two cells | U+21D0 U+21D2 U+21D4 |
 | `\hookleftarrow` `\hookrightarrow` | hooked arrows, two cells | U+21A9 U+21AA |
 | `\leftharpoonup` `\leftharpoondown` `\rightharpoonup` `\rightharpoondown` | harpoons, two cells | U+21BC U+21BD U+21C0 U+21C1 |
+| `\Into` | right harpoon, two cells, as `\rightharpoonup` | U+21C0 |
 | `\rightleftharpoons` `\leftrightharpoons` | paired harpoons, two cells | U+21CC U+21CB |
 | `\Isomorphic` | paired harpoons, two cells, as `\rightleftharpoons` | U+21CC |
 | `\leadsto` `\rightsquigarrow` `\leftrightsquigarrow` | wave and squiggle arrows, two cells | U+2933 U+21DD U+21AD |
@@ -309,6 +310,7 @@ The **backslash words** are operators spelled as words: the set operations `\uni
 | `\angle` `\measuredangle` `\sphericalangle` | angles | U+2220 U+2221 U+2222 |
 | `\complement` | complement | U+2201 |
 | `\triangle` `\vartriangle` `\triangledown` | white triangles: up, small up, small down | U+25B3 U+25B5 U+25BF |
+| `\into` | open right-pointing triangle, as in LaTeX's `\triangleright` | U+25B7 |
 | `\blacktriangle` `\blacktriangledown` | small black triangles | U+25B4 U+25BE |
 | `\circledS` | circled S | U+24C8 |
 | `\ast` `\star` | asterisk operator, star operator | U+2217 U+22C6 |

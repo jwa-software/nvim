@@ -103,6 +103,7 @@ return {
   word([[\leftharpoonup]], 0x21BC),
   word([[\leftharpoondown]], 0x21BD),
   word([[\rightharpoonup]], 0x21C0),
+  word([[\Into]], 0x21C0),
   word([[\rightharpoondown]], 0x21C1),
   word([[\rightleftharpoons]], 0x21CC),
   word([[\Isomorphic]], 0x21CC),
