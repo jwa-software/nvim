@@ -310,7 +310,7 @@ The **backslash words** are operators spelled as words: the set operations `\uni
 | `\angle` `\measuredangle` `\sphericalangle` | angles | U+2220 U+2221 U+2222 |
 | `\complement` | complement | U+2201 |
 | `\triangle` `\vartriangle` `\triangledown` | white triangles: up, small up, small down | U+25B3 U+25B5 U+25BF |
-| `\into` | open right-pointing triangle, as in LaTeX's `\triangleright` | U+25B7 |
+| `\into` | greater-than with dot, as in LaTeX's `\gtrdot` | U+22D7 |
 | `\blacktriangle` `\blacktriangledown` | small black triangles | U+25B4 U+25BE |
 | `\circledS` | circled S | U+24C8 |
 | `\ast` `\star` | asterisk operator, star operator | U+2217 U+22C6 |

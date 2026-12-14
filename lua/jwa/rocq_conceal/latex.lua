@@ -225,7 +225,7 @@ M.symbols = {
   word([[\triangledown]], 0x25BF),
   word([[\triangle]], 0x25B3),
   word([[\vartriangle]], 0x25B5),
-  word([[\into]], 0x25B7),
+  word([[\into]], 0x22D7),
   word([[\blacklozenge]], 0x29EB),
   word([[\blacksquare]], 0x25A0),
   word([[\blacktriangle]], 0x25B4),
