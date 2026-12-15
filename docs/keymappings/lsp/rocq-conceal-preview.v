@@ -168,6 +168,7 @@ Definition wreath := G \wr H.
 (* binary operators *)
 Definition binops := a \ast b \star c \cdot d \circ e \bullet f \bigcirc g \diamond h.
 Definition binops_more := a \times b \div c \pm d \mp e.
+Definition composition := f \compose g \compose.strong h.
 
 (* product and coproduct by name; capitals draw the big signs *)
 Theorem products : forall a b, a \product b -> a \coproduct b.
@@ -417,6 +418,7 @@ Definition minmax_no := \minimum \maximal \mins \cardinality_of \mid.
 Definition functor_no := \maps \apply \approx_of \binding \bind_of pure \purely.
 Definition wreath_no := \wrap \wrt \wr_of.
 Definition binops_no := \stars \times_of \pmatrix \circs \cdotp \divide.
+Definition composition_no := compose compose.strong \composes \compose_strong.
 Definition products_no := a \products b (a \coproducts b) \product_of \prods \coprod_of.
 Definition bigops_no := \sums \integral \intersection_of \bigcaps \bigoplus_of.
 Definition radicals_no := sqrt (cbrt x) Z.sqrt \sqrts \cbrt_of.

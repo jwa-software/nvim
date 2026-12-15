@@ -315,6 +315,8 @@ The **backslash words** are operators spelled as words: the set operations `\uni
 | `\circledS` | circled S | U+24C8 |
 | `\ast` `\star` | asterisk operator, star operator | U+2217 U+22C6 |
 | `\cdot` `\circ` `\bullet` | dot, ring and bullet operators | U+22C5 U+2218 U+2219 |
+| `\compose` | ring operator, as `\circ` | U+2218 |
+| `\compose.strong` | ring operator with superscript capital S | U+2218 U+A7F1 |
 | `\bigcirc` `\diamond` | large circle, diamond operator | U+25EF U+22C4 |
 | `\times` `\div` | multiplication and division signs | U+00D7 U+00F7 |
 | `\add` `\sub` `\mul` `\modulo` | the arithmetic operations: plus, the minus sign (not the hyphen), dot, percent | U+002B U+2212 U+22C5 U+0025 |
