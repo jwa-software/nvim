@@ -126,6 +126,7 @@ Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter
 | `\Bool` | double-struck B | U+1D539 |
 | `\pi_1` | pi with a subscript one | U+03C0 U+2081 |
 | `\pi_2` | pi with a subscript two | U+03C0 U+2082 |
+| `\tau_{12, 003}` or `\tau_{12,003}` | tau with two subscript decimal indices separated by a plain comma. Leading zeros are preserved. | U+03C4 U+2080-U+2089 U+002C |
 | `\iota_1` | iota with a subscript one | U+03B9 U+2081 |
 | `iota_2` | iota with a subscript two | U+03B9 U+2082 |
 | `\fun` | lower-case lambda | U+03BB |

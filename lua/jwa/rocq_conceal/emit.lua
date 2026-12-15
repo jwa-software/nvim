@@ -63,6 +63,19 @@ function Emitter:match(row)
     self:next_item_name(), pat, self.containment, cchar(codepoint)))
 end
 
+function Emitter:indexed_tau()
+  join_cluster("rocqIndexedTau,rocqTauDigit,rocqTauComma,rocqTauEnd")
+  vim.cmd([[syntax match rocqTauEnd /}/ contained conceal]])
+  vim.cmd([[syntax match rocqTauComma /,\s*/ contained conceal cchar=, nextgroup=rocqTauDigit]])
+  for digit = 0, 9 do
+    vim.cmd(([[syntax match rocqTauDigit /%d/ contained conceal cchar=%s nextgroup=rocqTauDigit,rocqTauComma,rocqTauEnd]])
+      :format(digit, cchar(0x2080 + digit)))
+  end
+  -- Check both indices and the closing brace before concealing the prefix.
+  vim.cmd(([[syntax match rocqIndexedTau /\C\\tau_{\ze[0-9]\+,\s*[0-9]\+}/ %s conceal cchar=%s nextgroup=rocqTauDigit]])
+    :format(self.containment, cchar(0x03C4)))
+end
+
 -- Validate the whole length before starting the chain. An unsupported
 -- letter (X, Y or Z) must keep the entire argument readable in its source form.
 function Emitter:fixed_list()

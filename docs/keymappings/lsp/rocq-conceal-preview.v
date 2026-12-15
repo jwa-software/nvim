@@ -263,6 +263,7 @@ Definition greek_1 := \alpha \beta \gamma \delta \epsilon \zeta.
 Definition greek_2 := \eta \theta \iota \kappa \lambda \mu.
 Definition greek_3 := \nu \xi \omicron \pi \rho \sigma.
 Definition greek_4 := \tau \upsilon \phi \chi \psi \omega.
+Definition indexed_tau := \tau_{0,9} \tau_{12, 003}.
 Definition greek_caps_1 := \Alpha \Beta \Gamma \Delta \Epsilon \Zeta.
 Definition greek_caps_2 := \Eta \Theta \Iota \Kappa \Lambda \Mu.
 Definition greek_caps_3 := \Nu \Xi \Omicron \Pi \Rho \Sigma.

@@ -82,6 +82,7 @@ function M.apply()
   each(operators, function(row) emitter:match(row) end)
   each(latex.symbols, function(row) emitter:match(row) end)
   each(greek, function(row) emitter:match(row) end)
+  emitter:indexed_tau()
 
   coqtail.corrections()
 end
