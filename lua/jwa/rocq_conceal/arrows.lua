@@ -115,6 +115,7 @@ return {
   word([[\searrow]], 0x2198),
   word([[\swarrow]], 0x2199),
   word([[\nwarrow]], 0x2196),
+  word([[\swap]], 0x2928),
   word([[\dashrightarrow]], 0x21E2),
   word([[\dashleftarrow]], 0x21E0),
   word([[\leftrightarrows]], 0x21C6),
