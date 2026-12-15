@@ -184,7 +184,7 @@ Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter
 | `\Isomorphic` | paired harpoons, two cells, as `\rightleftharpoons` | U+21CC |
 | `\leadsto` `\rightsquigarrow` `\leftrightsquigarrow` | wave and squiggle arrows, two cells | U+2933 U+21DD U+21AD |
 | `\nearrow` `\searrow` `\swarrow` `\nwarrow` | diagonal arrows, two cells | U+2197 U+2198 U+2199 U+2196 |
-| `\swap` | crossing northeast and southeast arrows, two cells | U+2928 |
+| `\swap` | crossing northeast and southeast arrows, one cell | U+2928 |
 | `\dashrightarrow` `\dashleftarrow` | dashed arrows, two cells | U+21E2 U+21E0 |
 | `\leftrightarrows` `\rightleftarrows` `\leftleftarrows` `\rightrightarrows` | paired arrows, two cells | U+21C6 U+21C4 U+21C7 U+21C9 |
 | `\upuparrows` `\downdownarrows` | paired vertical arrows, two cells | U+21C8 U+21CA |

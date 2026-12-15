@@ -62,6 +62,8 @@ M.types = {
   set({ "Assignmen", [[t\>]] }, { 0x3A, 0x3D }),
   set({ "compose" }, { 0x2218 }),
   set({ "compose", pattern.literal(".strong") }, { 0x2218, 0xA7F1 }),
+  -- The crossing arrows fit one cell in the fallback font.
+  set({ "swap" }, { 0x2928 }),
   -- Power, increment and decrement by name, drawn as the doubled ASCII
   -- operators of the C family: two glyphs each, so they sit here among the
   -- chunked rows rather than in latex.lua.
