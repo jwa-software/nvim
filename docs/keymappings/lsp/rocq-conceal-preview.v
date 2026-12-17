@@ -129,6 +129,7 @@ Definition triangles_nested := x <| (y |> z) <| w |> v.
 (* inclusions by name, beside the bracket spellings that draw the same *)
 Theorem inclusions : forall s t, s \subset t -> t \supset s.
 Theorem inclusions_eq : forall s t, s \subseteq t -> t \supseteq s -> s (= t.
+Theorem inclusion_aliases : forall s t, s \included_in t -> t \includes s.
 Theorem inclusions_square : forall s t, s \sqsubset t -> t \sqsupset s -> s [[ t.
 Theorem inclusions_square_eq : forall s t, s \sqsubseteq t -> t \sqsupseteq s -> s [= t.
 

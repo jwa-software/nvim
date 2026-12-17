@@ -233,8 +233,8 @@ Pieces of ASCII are drawn as the symbols they stand for, plus every Greek letter
 | `\smile` `\frown` | smile, frown | U+2323 U+2322 |
 | `\subset` | subset of | U+2282 |
 | `\supset` | superset of | U+2283 |
-| `\subseteq` | subset of or equal to | U+2286 |
-| `\supseteq` | superset of or equal to | U+2287 |
+| `\subseteq` `\included_in` | subset of or equal to | U+2286 |
+| `\supseteq` `\includes` | superset of or equal to | U+2287 |
 | `\sqsubset` | square image of | U+228F |
 | `\sqsupset` | square original of | U+2290 |
 | `\sqsubseteq` | square image of or equal to | U+2291 |
